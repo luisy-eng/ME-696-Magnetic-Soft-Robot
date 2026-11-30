@@ -1,0 +1,20 @@
+Category,Component,Quantity,Source,Specification / notes,Action
+Provided,Pre-programmed magnetic sheet robot,1,Professor,Measure dimensions before matching simulation,Have on hand
+Provided,N52 cube magnet,1,Professor,3/4 in = 19.05 mm each side,Have on hand
+Provided,270 degree position servo,2,Professor,MODEL/TORQUE/VOLTAGE UNKNOWN,Photograph label and measure
+Provided,Continuous-rotation servo,1,Professor,SPEED control not shaft-angle control,Photograph label and check torque
+Provided,Arduino Uno and USB cable,1,Professor,Servo signal D9 D10 D11,Have on hand
+Provided,Breadboard,1,Professor,Logic distribution only not high current servo power,Have on hand
+Print,Cube cup + lid,1 each,OpenSCAD,FDM fit prototype; bolted enclosure,Print test fit
+Print,Rotor L-saddle,1,OpenSCAD,Confirm horn position and servo attachment before use,Print after measuring
+Print,X rail and slider,1 each,OpenSCAD,Geometry demonstration; guide retention not designed yet,Print/fit test
+Print,Y rail and slider,1 each,OpenSCAD,Duplicate X axis rotated 90 degrees,Print after X fit
+Print,Crank disk,2,OpenSCAD,Must bolt to original servo horns; do not press-fit,Prototype
+Add,External regulated servo power supply,1,Lab or purchase,Match servo rated voltage/current under combined load,Verify specs
+Add,External power switch + fuse,1,Lab or purchase,Rated for servo supply and current,Acquire
+Add,Nonmagnetic transparent test surface,1,Lab,Glass or acrylic secured to bench,Acquire
+Add,Nonmagnetic fasteners/retainer,As needed,Lab,Nylon/brass near magnet preferred,Acquire
+Add,Guide retention caps and spacers,As needed,Custom,Must design after fitting actual prints,Design
+Add,Camera mount + millimeter scale,1 each,Lab,Video analysis and calibration,Acquire
+Optional,Magnetic field sensor,1,Shared Infineon,Verify sensor range and calibration,Reserve
+Optional,Encoder or marked rotor + camera,1,Add,Continuous servo lacks angle feedback,Plan

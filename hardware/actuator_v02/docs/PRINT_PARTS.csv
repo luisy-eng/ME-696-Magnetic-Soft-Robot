@@ -1,6 +1,0 @@
-part,qty,model envelope mm,priority,fit status,notes
-magnet_fit_coupon,1,28x28x8,1 urgent,unverified,Print first to check cavity size
-servo_window_coupon,1,84x40x4,1 urgent,unverified,Print first to check INJORA window and ear slots
-magnet_cup,1,39x39x28.6,2,unverified,Magnet not installed until horn interface and lid retention verified
-magnet_lid,1,39x39x3.6 plus 0.55 lip,2,unverified,Four pilot holes require appropriate fasteners
-servo_stand,1,112x103x117,3,unverified,Mount to heavy nonmagnetic base; not a containment enclosure

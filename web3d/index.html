@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("me696-theme") === "dark" ? "dark" : "light"; } catch(_) { document.documentElement.dataset.theme = "light"; }</script>
+<title>ME 696 · Magnetic Soft Robot Simulator</title>
+<script src="/plotly.min.js"></script>
+<style>
+/* ME696 v0.4 — calm, collapsible control sidebar, Basic / Advanced, optional night theme. No physics changes. */
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb; --panel: #ffffff; --panel-alt: #f8fafd; --ink: #25334a;
+  --muted: #69798d; --muted2: #8b99a9; --line: #e3e9f1;
+  --accent: #527daf; --accent-strong: #426b9d; --accent-soft: #e8f1fb;
+  --accent-border: #ccdff0; --shadow: 0 6px 24px rgba(36,56,86,.035);
+  --status-bg: #edf7f4; --status-line:#d4e9e1; --status-ink:#3e796c;
+  --notice-bg: #f2f7fc; --notice-line: #dbe7f4; --notice-ink:#5c7390;
+  --warn-bg:#fff9ee; --warn-line:#eddfbd; --warn-ink:#8e6c3c;
+  --error-bg:#fff1f0; --error-line:#ecc9c6; --error-ink:#994b4b;
+  --plot-bg:#ffffff; --plot-grid:#e7edf4; --plot-text:#6d7f91;
+  --plot-robot:#5ba8bd; --plot-sheet-line:#35819a; --plot-sheet-dot:#aee0e5;
+  --plot-path:#62ab91; --plot-path-fill:rgba(80,164,128,.12);
+  --plot-field:#91afd2; --plot-magnet:#cf9563; --plot-magnet-fill:rgba(207,149,99,.80);
+  --plot-magnet-axis:#a36f44; --plot-magnet-tip:#d7a677;
+  --plot-obstacle:#d2a46d; --plot-obstacle-fill:rgba(211,168,110,.26);
+  --plot-ground:#91a2b3; --plot-axis:#b8c4d1; --plot-annotation:#8192a4;
+  --plot-marker:#8d9bad;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#101825; --panel:#182333; --panel-alt:#1c2a3c; --ink:#e6eef8;
+  --muted:#a3b4c8; --muted2:#8698ad; --line:#293b50;
+  --accent:#83addd; --accent-strong:#668fc3; --accent-soft:#233a53;
+  --accent-border:#38556f; --shadow:0 8px 28px rgba(0,0,0,.11);
+  --status-bg:#1c383a; --status-line:#2d5658; --status-ink:#9bd7ca;
+  --notice-bg:#1b3144; --notice-line:#31506a; --notice-ink:#a8c7e2;
+  --warn-bg:#372e22; --warn-line:#6b5438; --warn-ink:#f0c995;
+  --error-bg:#3c2830; --error-line:#794c54; --error-ink:#ffbcb7;
+  --plot-bg:#182333; --plot-grid:#2a3c52; --plot-text:#a8bed1;
+  --plot-robot:#72c7d7; --plot-sheet-line:#b0e2ed; --plot-sheet-dot:#effbff;
+  --plot-path:#83cca8; --plot-path-fill:rgba(104,196,150,.13);
+  --plot-field:#8fbce9; --plot-magnet:#dca774; --plot-magnet-fill:rgba(220,167,116,.82);
+  --plot-magnet-axis:#f2d2aa; --plot-magnet-tip:#fae4c6;
+  --plot-obstacle:#d8aa74; --plot-obstacle-fill:rgba(216,170,116,.32);
+  --plot-ground:#73889d; --plot-axis:#52708e; --plot-annotation:#9eb7ce;
+  --plot-marker:#dae8f6;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; transition:background .18s ease,color .18s ease; }
+button,input,select { font-family:inherit; }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid var(--accent-border); outline-offset:3px; }
+.page { max-width:1600px; margin:0 auto; padding:28px 32px 40px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.brand { display:flex; align-items:center; gap:14px; min-width:0; }
+.logo { width:43px; height:43px; border-radius:12px; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent-border); display:grid; place-items:center; font-weight:800; font-size:20px; }
+h1 { margin:0; font-size:23px; line-height:1.25; letter-spacing:-.55px; font-weight:740; }
+h1 span { font-weight:510; color:var(--accent-strong); }
+.subtitle { color:var(--muted); margin-top:4px; font-size:12px; }
+.head-actions { display:flex; align-items:center; gap:10px; }
+.status-pill { border:1px solid var(--status-line); background:var(--status-bg); color:var(--status-ink); border-radius:100px; padding:7px 11px; font-size:11px; white-space:nowrap; font-weight:670; }
+.status-dot { width:7px; height:7px; background:currentColor; display:inline-block; border-radius:50%; margin-right:7px; vertical-align:1px; }
+.theme-toggle { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:10px; padding:8px 12px; cursor:pointer; font-size:12px; font-weight:650; display:flex; align-items:center; gap:8px; min-height:37px; box-shadow:var(--shadow); }
+.theme-toggle:hover { background:var(--panel-alt); border-color:var(--accent-border); }
+.theme-icon { font-size:17px; line-height:1; }
+.banner { display:flex; gap:15px; align-items:center; justify-content:space-between; padding:10px 15px; background:var(--notice-bg); border:1px solid var(--notice-line); color:var(--notice-ink); border-radius:11px; font-size:12px; margin-bottom:18px; }
+.banner strong { color:var(--ink); font-weight:650; }
+#loading { display:none; white-space:nowrap; font-size:12px; } #loading.show { display:inline-flex; color:var(--accent-strong); }
+#error { display:none; border:1px solid var(--error-line); background:var(--error-bg); color:var(--error-ink); border-radius:10px; padding:11px 15px; margin-bottom:14px; }
+.layout { display:grid; grid-template-columns:302px minmax(0,1fr); gap:18px; align-items:start; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); min-width:0; }
+aside { padding:20px; }
+small.caps { display:block; color:var(--ink); font-weight:730; font-size:12px; letter-spacing:0; text-transform:none; margin-bottom:13px; }
+.ctrl { margin-bottom:20px; } .ctrl-head { display:flex; justify-content:space-between; align-items:center; gap:9px; margin-bottom:8px; }
+.ctrl label { color:var(--ink); font-weight:520; font-size:12px; }
+.value { color:var(--accent-strong); font-size:12px; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
+input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; margin:1px 0 0; }
+.range-limits { display:flex; justify-content:space-between; color:var(--muted2); font-size:10px; }
+select { width:100%; background:var(--panel-alt); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; outline:none; font-size:12px; }
+hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
+.buttons { display:flex; gap:8px; }
+.btn { padding:9px 12px; border-radius:9px; border:1px solid var(--line); background:var(--panel-alt); color:var(--ink); font-size:12px; font-weight:640; cursor:pointer; transition:background .12s ease, border-color .12s ease; }
+.btn:hover { border-color:var(--accent-border); background:var(--accent-soft); }
+.btn.primary { flex:1; background:var(--accent-strong); color:#fff; border-color:transparent; }
+.btn.primary:hover { background:var(--accent); }
+.btn:disabled { opacity:.55; cursor:not-allowed; }
+.checkrow { display:flex; align-items:center; gap:9px; color:var(--ink); font-size:12px; margin:10px 0; }
+.checkrow input { accent-color:var(--accent); }
+.warning { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:9px; color:var(--warn-ink); font-size:11px; padding:10px 12px; margin-top:16px; }
+.tip { color:var(--muted); font-size:11px; margin-top:12px; } .tip strong { color:var(--ink); }
+.right { min-width:0; }
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:15px; }
+.kpi { padding:16px 17px 14px; min-height:120px; }
+.kpi .label { font-size:11px; color:var(--muted); font-weight:630; letter-spacing:0; text-transform:none; }
+.kpi .num { font-size:29px; letter-spacing:-.9px; font-weight:740; color:var(--ink); line-height:1.26; margin:10px 0 5px; font-variant-numeric:tabular-nums; }
+.kpi .unit { color:var(--muted); font-size:11px; }
+.visual { overflow:hidden; }
+.vis-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:17px 20px 0; }
+.vis-title { font-size:15px; font-weight:720; }
+.vis-small { font-size:11px; color:var(--muted); margin-top:2px; }
+.view-toggle { display:flex; align-items:center; padding:3px; background:var(--panel-alt); border:1px solid var(--line); border-radius:9px; gap:3px; }
+.view-toggle button { border:0; border-radius:6px; color:var(--muted); background:transparent; padding:6px 11px; cursor:pointer; font-size:11px; }
+.view-toggle button.selected { background:var(--panel); color:var(--accent-strong); box-shadow:0 1px 5px rgba(32,48,77,.09); font-weight:670; }
+.render-toggle { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:11px 20px 0; }
+.render-toggle button { background:var(--panel); border:1px solid var(--line); padding:6px 11px; border-radius:7px; color:var(--muted); cursor:pointer; font-size:11px; }
+.render-toggle button.selected { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent-border); font-weight:660; }
+.render-note { font-size:11px; color:var(--muted); margin-left:5px; }
+#plot3d { height:455px; width:100%; }
+.playbar { padding:12px 20px 17px; border-top:1px solid var(--line); }
+.play-controls { display:flex; gap:12px; align-items:center; }
+.play-controls input { flex:1; min-width:0; } .t { min-width:78px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; font-size:12px; }
+.readouts { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:14px; }
+.readout { background:var(--panel-alt); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.readout .name { color:var(--muted); font-size:10px; }
+.readout .reading { font-size:17px; font-weight:730; color:var(--ink); font-variant-numeric:tabular-nums; margin-top:3px; }
+.playbar .note { color:var(--muted); font-size:11px; margin-top:13px; }
+.playbar .note strong { color:var(--ink) !important; }
+.chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:15px; }
+.chart-panel { padding:17px; } .chart-head { color:var(--ink); font-size:13px; font-weight:700; }
+.mini-plot { height:220px; width:100%; }
+.foot { padding:16px 19px; margin-top:15px; color:var(--muted); font-size:11px; }
+.foot strong { color:var(--ink); font-weight:680; } .foot div+div { margin-top:7px; }
+@media (max-width:1180px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .layout { grid-template-columns:277px minmax(0,1fr); } }
+@media (max-width:780px) { .page { padding:16px; } .layout { display:flex; flex-direction:column; } .layout>aside,.right { width:100%; } header { align-items:flex-start; } .head-actions { flex-wrap:wrap; justify-content:flex-end; } .status-pill { display:none; } .chart-grid { grid-template-columns:1fr; } #plot3d { height:390px; } }
+@media (max-width:540px) { h1{font-size:18px} .subtitle{font-size:11px}.logo{width:37px;height:37px}.theme-toggle{padding:6px 9px;font-size:11px}.theme-label{display:none}.kpi{min-height:98px}.kpi .num{font-size:23px}.vis-head{padding:15px 13px 0}.render-toggle{margin:10px 13px}.playbar{padding:10px 13px 15px}.readouts{grid-template-columns:1fr 1fr}.t{min-width:68px} }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after{transition:none!important;animation:none!important;} }
+
+/* v0.4: lightweight, reversible collapsible sidebar */
+[hidden] { display:none !important; }
+.layout { transition:grid-template-columns .31s cubic-bezier(.2,.8,.2,1),column-gap .31s cubic-bezier(.2,.8,.2,1); }
+.layout.collapsed { grid-template-columns:0 minmax(0,1fr); column-gap:0; }
+.controls-panel { position:sticky; top:18px; overflow-y:auto; max-height:calc(100vh - 36px); scrollbar-width:thin; scrollbar-color:var(--line) transparent; min-width:0; padding:0; transition:opacity .24s ease,transform .31s ease, border-color .2s ease; }
+.layout.collapsed .controls-panel { opacity:0; transform:translateX(-12px); visibility:hidden; overflow:hidden; border-color:transparent; pointer-events:none; }
+.controls-trigger { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:11px; padding:9px 12px; cursor:pointer; font-size:12px; font-weight:650; display:flex; align-items:center; gap:8px; white-space:nowrap; box-shadow:var(--shadow); }
+.controls-trigger:hover, .icon-close:hover { background:var(--accent-soft); border-color:var(--accent-border); }
+.controls-trigger svg { color:var(--accent-strong); }
+.sidebar-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:21px 21px 11px; }
+.sidebar-heading h2 { margin:0; font-size:21px; font-weight:720; letter-spacing:-.55px; line-height:1.25; }
+.eyebrow { color:var(--muted2); font-size:9px; font-weight:750; letter-spacing:1.7px; margin-bottom:4px; }
+.icon-close { border:1px solid var(--line); background:var(--panel-alt); color:var(--muted); cursor:pointer; border-radius:9px; width:30px; height:30px; display:grid; place-items:center; font-size:20px; line-height:1; }
+.setup-summary { margin:3px 17px 17px; padding:12px 13px; border-radius:12px; background:var(--panel-alt); border:1px solid var(--line); display:grid; gap:2px; }
+.setup-summary>span:first-child { font-size:10px; font-weight:650; color:var(--muted); }
+.setup-summary strong { font-size:13px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+.setup-condition { color:var(--status-ink); font-size:10px; font-weight:600; }
+.setup-condition.pending { color:var(--warn-ink); }
+.sidebar-inner { padding:0 19px; }
+.preset-area { padding:0 0 18px; }
+.control-section-title { display:block; font-size:12px; font-weight:660; margin-bottom:8px; color:var(--ink); }
+.preset-area select { font-size:12px; background:var(--panel); padding:10px 11px; }
+.mode-switch { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:4px; border-radius:11px; background:var(--panel-alt); border:1px solid var(--line); margin-bottom:20px; }
+.mode-switch button { border:0; background:transparent; border-radius:8px; color:var(--muted); font-size:12px; font-weight:650; padding:8px 12px; cursor:pointer; }
+.mode-switch button.selected { background:var(--panel); color:var(--ink); box-shadow:0 1px 6px rgba(44,60,85,.09); }
+.control-group { padding-bottom:6px; margin-bottom:16px; }
+.control-group+.control-group { border-top:1px solid var(--line); padding-top:17px; }
+.control-group-title { color:var(--ink); font-size:13px; letter-spacing:-.12px; margin:0 0 16px; font-weight:730; }
+.control-tabpanel .ctrl { margin-bottom:20px; }
+.control-tabpanel .ctrl-head { margin-bottom:8px; }
+.control-tabpanel .ctrl label { font-size:12px; color:var(--ink); font-weight:550; }
+.control-tabpanel .value { color:var(--accent-strong); font-size:12px; }
+.control-tabpanel input[type=range] { height:16px; }
+.control-tabpanel .range-limits { font-size:10px; padding-top:1px; }
+.switch-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; cursor:pointer; font-size:12px; font-weight:520; color:var(--ink); }
+.switch-row input { width:17px; height:17px; accent-color:var(--accent); flex:none; }
+.muted-hint { font-size:10px; color:var(--muted); line-height:1.5; margin:8px 0; }
+.advanced-intro { color:var(--muted); background:var(--panel-alt); border-radius:9px; padding:11px 12px; font-size:11px; margin-bottom:14px; }
+.disclosure { margin:0 0 10px; border:1px solid var(--line); border-radius:11px; background:var(--panel); overflow:hidden; }
+.disclosure>summary { display:flex; align-items:center; justify-content:space-between; padding:12px 13px; cursor:pointer; list-style:none; font-size:12px; font-weight:690; color:var(--ink); }
+.disclosure>summary::-webkit-details-marker { display:none; }
+.disclosure>summary:hover { background:var(--panel-alt); }
+.disclosure-chevron { color:var(--muted); transition:transform .2s ease; font-size:18px; line-height:1; }
+.disclosure[open] .disclosure-chevron { transform:rotate(180deg); }
+.disclosure-body { padding:10px 13px 4px; border-top:1px solid var(--line); }
+.disclosure-body .ctrl:last-child { margin-bottom:15px; }
+.advanced-note { padding-left:2px; }
+.sidebar-footer { position:sticky; bottom:0; z-index:2; padding:15px 19px 19px; border-top:1px solid var(--line); background:var(--panel); box-shadow:0 -7px 14px rgba(35,54,81,.025); }
+.sidebar-footer .buttons { gap:9px; }
+.sidebar-footer .btn.primary { border-radius:10px; min-height:40px; }
+.sidebar-footer .btn { min-height:40px; }
+.secondary-action { display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:9px; border:0; background:transparent; color:var(--accent-strong); font-size:11px; font-weight:650; text-align:left; cursor:pointer; padding:7px 2px; }
+.secondary-action:hover { text-decoration:underline; }
+.small-disclaimer { color:var(--muted2); font-size:10px; line-height:1.5; margin:7px 0 0; }
+.sidebar-scrim { display:none; }
+.floating-controls { display:flex; position:fixed; bottom:25px; left:26px; z-index:29; background:var(--ink); color:var(--panel); border:1px solid transparent; border-radius:999px; box-shadow:0 7px 25px rgba(32,48,75,.22); padding:12px 17px; align-items:center; gap:10px; font-size:12px; font-weight:670; cursor:pointer; }
+.floating-controls:hover { transform:translateY(-2px); }
+.floating-controls svg { color:var(--panel); }
+@media (max-width:1180px) { .layout:not(.collapsed) { grid-template-columns:277px minmax(0,1fr); } }
+@media (max-width:780px) {
+ .layout,.layout.collapsed { display:block; }
+ .layout > .controls-panel { position:fixed; top:12px; left:12px; bottom:12px; width:min(355px,calc(100vw - 24px)); max-height:none; z-index:40; transform:translateX(0); opacity:1; visibility:visible; box-shadow:0 22px 65px rgba(22,39,61,.22); transition:transform .3s ease,opacity .25s ease,visibility .3s; }
+ .layout.collapsed > .controls-panel { transform:translateX(calc(-100% - 22px)); visibility:hidden; opacity:0; }
+ .sidebar-scrim { display:block; position:fixed; inset:0; z-index:39; background:rgba(18,30,48,.30); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+ .sidebar-scrim[hidden] { display:none !important; }
+ .floating-controls { left:16px; bottom:17px; }
+ .controls-trigger { padding:8px 10px; }
+}
+@media (max-width:540px) { .controls-trigger span { display:none; } .controls-trigger { padding:8px 10px; } }
+
+</style>
+</head>
+<body>
+<div class="page">
+<header><div class="brand"><div class="logo" aria-hidden="true">M</div><div><h1>Magnetic Soft Robot <span>Simulator</span></h1><div class="subtitle">ME 696 · Topic 1 · Numerical research prototype</div></div></div><div class="head-actions"><button id="controlsToggle" class="controls-trigger" type="button" aria-controls="controlsSidebar" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--panel)"/><circle cx="15" cy="17" r="2.5" fill="var(--panel)"/></svg><span id="controlsToggleText">Hide controls</span></button><div class="status-pill"><span class="status-dot"></span> Numerical model · Uncalibrated</div><button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Night mode</span></button></div></header>
+<div id="error"></div>
+<div class="banner"><span>Based on the <strong>Step 2F Python energy-minimization model</strong> · The physical model is planar (x–z), with uncalibrated material parameters. 3D and 2D are views of the same computed motion.</span><span id="loading" role="status" aria-live="polite">Calculating…</span></div>
+<div class="layout" id="appLayout">
+<aside class="panel controls-panel" id="controlsSidebar" aria-label="Simulation controls">
+  <div class="sidebar-heading">
+    <div><div class="eyebrow">SIMULATION</div><h2>Controls</h2></div>
+    <button id="closeControls" class="icon-close" type="button" aria-label="Hide controls" title="Hide controls">×</button>
+  </div>
+  <div class="setup-summary"><span>Current inputs</span><strong id="setupSnapshot">60 mm · +360° · 8 s</strong><span class="setup-condition" id="inputStatus">Ready</span></div>
+  <div class="sidebar-inner">
+    <section class="preset-area" aria-labelledby="presetTitle">
+      <label class="control-section-title" id="presetTitle" for="preset">Experiment preset</label>
+      <select id="preset"><option value="baseline">Reference · +360° (8 s)</option><option value="reverse">Reverse · −360° (8 s)</option><option value="far">Far magnet · 120 mm</option><option value="phase">Shifted magnetization · +90°</option></select>
+    </section>
+    <div class="mode-switch" role="tablist" aria-label="Control complexity">
+      <button id="basicTab" type="button" role="tab" aria-controls="basicPanel" aria-selected="true" class="selected">Basic</button>
+      <button id="advancedTab" type="button" role="tab" aria-controls="advancedPanel" aria-selected="false">Advanced</button>
+    </div>
+    <div id="basicPanel" role="tabpanel" aria-labelledby="basicTab" class="control-tabpanel">
+      <section class="control-group" aria-labelledby="actuationTitle">
+        <h3 class="control-group-title" id="actuationTitle">Actuation</h3>
+        <div class="ctrl"><div class="ctrl-head"><label for="distance_mm">Magnet distance</label><span class="value" id="distance_mm_val"></span></div><input id="distance_mm" type="range" min="60" max="130" step="5" value="60"><div class="range-limits"><span>60 mm</span><span>130 mm</span></div></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="turn_deg">Magnet rotation</label><span class="value" id="turn_deg_val"></span></div><input id="turn_deg" type="range" min="-720" max="720" step="30" value="360"><div class="range-limits"><span>−720°</span><span>+720°</span></div></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="duration_s">Duration</label><span class="value" id="duration_s_val"></span></div><input id="duration_s" type="range" min="2" max="20" step="1" value="8"><div class="range-limits"><span>2 s</span><span>20 s</span></div></div>
+      </section>
+      <section class="control-group" aria-labelledby="obstacleTitle">
+        <h3 class="control-group-title" id="obstacleTitle">Obstacle</h3>
+        <div class="ctrl"><div class="ctrl-head"><label for="obstacle_ratio">Height ratio</label><span class="value" id="obstacle_ratio_val"></span></div><input id="obstacle_ratio" type="range" min="10" max="30" step="1" value="10"><div class="range-limits"><span>10 × thickness</span><span>30 ×</span></div></div>
+        <label class="switch-row" for="obstacle"><span>Show reference obstacle</span><input type="checkbox" id="obstacle" checked></label>
+        <div class="muted-hint">Geometry only · no collision physics yet</div>
+      </section>
+    </div>
+    <div id="advancedPanel" role="tabpanel" aria-labelledby="advancedTab" class="control-tabpanel" hidden>
+      <div class="advanced-intro">Research parameters are assumptions until calibrated against physical measurements.</div>
+      <details class="disclosure" open>
+        <summary><span>Material assumptions</span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="disclosure-body">
+          <div class="ctrl"><div class="ctrl-head"><label for="modulus_kpa">Young's modulus (E)</label><span class="value" id="modulus_kpa_val"></span></div><input id="modulus_kpa" type="range" min="30" max="400" step="10" value="100"></div>
+          <div class="ctrl"><div class="ctrl-head"><label for="magnetization_ka_m">Magnetization</label><span class="value" id="magnetization_ka_m_val"></span></div><input id="magnetization_ka_m" type="range" min="0" max="150" step="5" value="60"></div>
+          <div class="ctrl"><div class="ctrl-head"><label for="phase_deg">Magnetization phase</label><span class="value" id="phase_deg_val"></span></div><input id="phase_deg" type="range" min="-180" max="180" step="15" value="0"></div>
+          <div class="ctrl"><div class="ctrl-head"><label for="thickness_mm">Sheet thickness (t)</label><span class="value" id="thickness_mm_val"></span></div><input id="thickness_mm" type="range" min="0.10" max="0.35" step="0.005" value="0.185"></div>
+        </div>
+      </details>
+      <details class="disclosure" open>
+        <summary><span>Display options</span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="disclosure-body">
+          <label class="switch-row" for="field"><span>Magnetic field arrows</span><input type="checkbox" id="field" checked></label>
+          <label class="switch-row" for="profile"><span>Magnetization vectors</span><input type="checkbox" id="profile"></label>
+        </div>
+      </details>
+      <p class="muted-hint advanced-note">To change obstacle height and actuation, return to Basic.</p>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="buttons"><button class="btn primary" id="solve">Run simulation</button><button class="btn" id="reset">Reset</button></div>
+    <button class="secondary-action" id="csv" type="button">Export simulation CSV <span aria-hidden="true">↗</span></button>
+    <p class="small-disclaimer">Numerical predictions only. Experimentally uncalibrated.</p>
+  </div>
+</aside>
+<div class="right">
+<div class="kpis">
+<div class="panel kpi"><div class="label">Predicted travel</div><div class="num" id="kTravel">—</div><div class="unit">mm · centerline approximation</div></div>
+<div class="panel kpi"><div class="label">Final rotation</div><div class="num" id="kRotation">—</div><div class="unit">degrees · torque-responsive</div></div>
+<div class="panel kpi"><div class="label">Shape extension</div><div class="num" id="kShape">—</div><div class="unit">mm · end-to-end distance</div></div>
+<div class="panel kpi"><div class="label">Obstacle height</div><div class="num" id="kObstacle">—</div><div class="unit" id="kRatio">h / t = 10 · visual only</div></div>
+</div>
+<section class="panel visual">
+<div class="vis-head"><div><div class="vis-title">Model view</div><div class="vis-small">Drag to rotate · scroll to zoom · double-click to reset camera</div></div><div class="view-toggle"><button data-view="close" class="selected">Robot close-up</button><button data-view="full">Full apparatus</button></div></div>
+<div class="render-toggle" aria-label="Rendering mode"><button data-render="3d">3D view</button><button data-render="2d">2D view</button><span class="render-note" id="renderStatus" aria-live="polite"></span></div>
+<div id="plot3d" aria-label="Robot model visualization"></div>
+<div class="playbar"><div class="play-controls"><button class="btn" id="play">▶ Play</button><input id="frame" type="range" min="0" max="40" value="0"><span class="t" id="time">t = 0.00 s</span></div>
+<div class="readouts"><div class="readout"><div class="name">Magnet orientation</div><div class="reading" id="rMagnet">—</div></div><div class="readout"><div class="name">Body angle</div><div class="reading" id="rBody">—</div></div><div class="readout"><div class="name">End-to-end distance</div><div class="reading" id="rShape">—</div></div></div>
+<div class="note"><strong>Coordinate system:</strong> x = travel, y = sheet width, z = height above floor. The magnet lies below z = 0; see full-apparatus view. The robot close-up is a magnified spatial crop, not a scaled-up robot.</div>
+</div>
+</section>
+<div class="chart-grid"><section class="panel chart-panel"><div class="chart-head">Rotation response</div><div id="anglePlot" class="mini-plot"></div></section><section class="panel chart-panel"><div class="chart-head">Predicted displacement</div><div id="travelPlot" class="mini-plot"></div></section></div>
+<div class="panel foot"><div><strong>Model:</strong> 16 rigid segments with compliant bending joints. Minimize elastic + magnetic + gravitational potential for each commanded magnet angle; calculate generalized torque and approximate overdamped body rotation/translation. Field: N52 cube point-dipole approximation.</div><div><strong>Limitations:</strong> 3.7 × 1.5 × 0.185 mm sample dimensions are reference assumptions, E / magnetization / damping are unmeasured, profile is a hypothesized one-cycle pattern, friction and obstacle collisions are omitted. This is not an experimental prediction claim.</div><div><strong>Course requirement:</strong> obstacle study requires h ≥ 10t, complete collision-resolved traversal, and physical-versus-model error after experimental calibration. Showing the obstacle alone does not meet that requirement.</div><div><strong>Sources:</strong> Hu et al. (2018), <em>Nature</em> 554:81–85; ME696 course project description; existing project Step 2A–2F Python models.</div></div>
+</div>
+</div>
+</div>
+<div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+<button type="button" id="floatingControls" class="floating-controls" aria-controls="controlsSidebar" aria-label="Show simulation controls" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--panel)"/><circle cx="15" cy="17" r="2.5" fill="var(--panel)"/></svg> Show controls</button>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const controls=['distance_mm','turn_deg','duration_s','modulus_kpa','magnetization_ka_m','phase_deg','thickness_mm','obstacle_ratio'];
+const defaults={distance_mm:60,turn_deg:360,duration_s:8,modulus_kpa:100,magnetization_ka_m:60,phase_deg:0,thickness_mm:0.185,obstacle_ratio:10};
+
+// v0.4 sidebar and Basic / Advanced are presentation state only.
+function safeRead(key){try{return localStorage.getItem(key)}catch(_){return null}}
+function safeWrite(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+const appLayout=$('appLayout');
+let controlsOpen=safeRead('me696-sidebar')==='open' || (safeRead('me696-sidebar')===null && !matchMedia('(max-width:780px)').matches);
+function resizeCharts(){for(const id of ['plot3d','anglePlot','travelPlot']){const e=$(id);if(e && e.data && typeof Plotly!=='undefined' && Plotly.Plots && Plotly.Plots.resize){try{Plotly.Plots.resize(e)}catch(_){}}}}
+function setControlsOpen(open){
+ controlsOpen=Boolean(open);appLayout.classList.toggle('collapsed',!controlsOpen);
+ $('controlsToggle').setAttribute('aria-expanded',String(controlsOpen));
+ $('controlsToggle').setAttribute('aria-label',controlsOpen?'Hide simulation controls':'Show simulation controls');
+ $('controlsToggleText').textContent=controlsOpen?'Hide controls':'Show controls';
+ $('controlsSidebar').inert=!controlsOpen;
+ $('controlsSidebar').setAttribute('aria-hidden',String(!controlsOpen));
+ $('floatingControls').hidden=controlsOpen;
+ $('sidebarScrim').hidden=!(controlsOpen && matchMedia('(max-width:780px)').matches);
+ safeWrite('me696-sidebar',controlsOpen?'open':'closed');
+ setTimeout(resizeCharts,360);
+}
+$('controlsToggle').addEventListener('click',()=>setControlsOpen(!controlsOpen));
+$('closeControls').addEventListener('click',()=>setControlsOpen(false));
+$('floatingControls').addEventListener('click',()=>setControlsOpen(true));
+$('sidebarScrim').addEventListener('click',()=>setControlsOpen(false));
+window.addEventListener('keydown',e=>{if(e.key==='Escape' && controlsOpen && matchMedia('(max-width:780px)').matches)setControlsOpen(false)});
+window.addEventListener('resize',()=>{$('sidebarScrim').hidden=!(controlsOpen && matchMedia('(max-width:780px)').matches)});
+const tabButtons={basic:$('basicTab'),advanced:$('advancedTab')};
+function setControlTab(mode){
+ const isAdvanced=mode==='advanced';
+ $('basicPanel').hidden=isAdvanced;$('advancedPanel').hidden=!isAdvanced;
+ for(const [id,button] of Object.entries(tabButtons)){
+  button.classList.toggle('selected',id===mode);button.setAttribute('aria-selected',String(id===mode));button.tabIndex=id===mode?0:-1;
+ }
+ safeWrite('me696-control-tab',mode);
+}
+for(const [mode,button] of Object.entries(tabButtons)) button.addEventListener('click',()=>setControlTab(mode));
+setControlTab(safeRead('me696-control-tab')==='advanced'?'advanced':'basic');
+setControlsOpen(controlsOpen);
+function updateSetupSnapshot(){
+ const v=k=>Number($(k).value);
+ const turn=v('turn_deg');
+ $('setupSnapshot').textContent=`${v('distance_mm')} mm  ·  ${turn>0?'+':''}${turn}°  ·  ${v('duration_s')} s`;
+ const status=$('inputStatus');status.textContent=dirty?'Changes pending · run simulation':'Inputs match current model';status.classList.toggle('pending',dirty);
+}
+
+function supportsWebGL(){try{const canvas=document.createElement('canvas');const gl=canvas.getContext('webgl',{failIfMajorPerformanceCaveat:true})||canvas.getContext('experimental-webgl',{failIfMajorPerformanceCaveat:true});if(!gl)return false;gl.getExtension('WEBGL_lose_context')?.loseContext();return true;}catch(e){return false;}}
+const webGLAvailable=supportsWebGL();
+let renderMode=webGLAvailable?'3d':'2d';
+let sim=null, idx=0, playing=false, timer=null, view='close', requestNumber=0;
+function updateRenderStatus(){document.querySelectorAll('[data-render]').forEach(b=>{b.classList.toggle('selected',b.dataset.render===renderMode);b.setAttribute('aria-pressed',String(b.dataset.render===renderMode))});$('renderStatus').textContent=renderMode==='2d'?(webGLAvailable?'Planar x–z model view.':'WebGL unavailable: SVG fallback active.'): 'Interactive 3D uses your graphics processor.';document.querySelector('.vis-title').textContent=renderMode==='2d'?'Model view · 2D':'Model view · 3D';document.querySelector('.vis-small').textContent=renderMode==='2d'?'Pan and zoom · x–z beam model, no WebGL required':'Drag to rotate · scroll to zoom · double-click to reset camera';}
+function setRenderMode(next){if(next==='3d' && !webGLAvailable){$('renderStatus').textContent='WebGL is unavailable here. Try Chrome graphics acceleration or Safari.';return;}if(next===renderMode)return;renderMode=next;try{Plotly.purge('plot3d')}catch(e){};updateRenderStatus();drawFrame();}
+for(const b of document.querySelectorAll('[data-render]'))b.addEventListener('click',()=>setRenderMode(b.dataset.render));
+$('plot3d').addEventListener('webglcontextlost',()=>{if(renderMode==='3d')setRenderMode('2d')},true);
+updateRenderStatus();
+const c={};
+function refreshPlotPalette(){
+ const cs=getComputedStyle(document.documentElement);
+ const vals={bg:'--plot-bg',grid:'--plot-grid',text:'--plot-text',cyan:'--plot-robot',sheetLine:'--plot-sheet-line',sheetDot:'--plot-sheet-dot',orange:'--plot-magnet',mint:'--plot-path',mintFill:'--plot-path-fill',field:'--plot-field',magnetFill:'--plot-magnet',magnetFillRGBA:'--plot-magnet-fill',magnetAxis:'--plot-magnet-axis',magnetTip:'--plot-magnet-tip',magnetOutline:'--plot-magnet-axis',obstacle:'--plot-obstacle',obstacleFill:'--plot-obstacle-fill',ground:'--plot-ground',axis:'--plot-axis',anno:'--plot-annotation',marker:'--plot-marker'};
+ for(const [name,css] of Object.entries(vals)) c[name]=cs.getPropertyValue(css).trim();
+}
+function applyTheme(theme,remember=true){
+ const isDark=theme==='dark';
+ document.documentElement.dataset.theme=isDark?'dark':'light';
+ const btn=$('themeToggle');
+ btn.querySelector('.theme-icon').textContent=isDark?'☀':'☾';
+ btn.querySelector('.theme-label').textContent=isDark?'Day mode':'Night mode';
+ btn.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to night mode');
+ btn.setAttribute('aria-pressed',String(isDark));
+ document.querySelector('meta[name="theme-color"]').content=isDark?'#101825':'#f5f7fb';
+ if(remember) try{localStorage.setItem('me696-theme',isDark?'dark':'light')}catch(_){}
+ refreshPlotPalette();
+ if(sim){ drawCurves(); drawFrame(); }
+}
+$('themeToggle').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+applyTheme(document.documentElement.dataset.theme,false);
+const params=()=>Object.fromEntries(controls.map(k=>[k,Number($(k).value)]));
+function valueText(k,v){const unit={distance_mm:' mm',turn_deg:'°',duration_s:' s',modulus_kpa:' kPa',magnetization_ka_m:' kA/m',phase_deg:'°',thickness_mm:' mm',obstacle_ratio:'× t'}[k];return (k==='thickness_mm'?Number(v).toFixed(3):v)+unit}
+function labels(){controls.forEach(k=>$(k+'_val').textContent=valueText(k,$(k).value));if(sim && !dirty) updateObstacleMetric();updateSetupSnapshot();}
+let dirty=false;
+function markDirty(){dirty=true;$('solve').textContent='Update simulation';labels()}
+controls.forEach(k=>$(k).addEventListener('input',markDirty));
+function setVals(v){controls.forEach(k=>{$(k).value=v[k];}); dirty=true;labels();}
+$('preset').addEventListener('change',()=>{const v={...defaults};if($('preset').value==='reverse')v.turn_deg=-360;if($('preset').value==='far')v.distance_mm=120;if($('preset').value==='phase')v.phase_deg=90;setVals(v)});
+$('reset').onclick=()=>{stopPlay();$('preset').value='baseline';setVals(defaults);$('frame').value=0;view='close';setActiveView();$('obstacle').checked=true;$('field').checked=true;$('profile').checked=false;runModel();};
+$('solve').onclick=()=>runModel();
+$('play').onclick=()=>{if(!sim)return;if(playing)stopPlay();else startPlay()};
+$('frame').addEventListener('input',()=>{stopPlay();idx=Number($('frame').value);drawFrame();});
+['obstacle','field','profile'].forEach(k=>$(k).addEventListener('change',drawFrame));
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;setActiveView();drawFrame();};
+function setActiveView(){document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('selected',b.dataset.view===view));}
+function startPlay(){if(!sim)return;if(idx>=sim.frames.length-1)idx=0;playing=true;$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{idx++;if(idx>=sim.frames.length){stopPlay();idx=sim.frames.length-1;}drawFrame()},260)}
+function stopPlay(){playing=false;clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function updateObstacleMetric(){const v=params();$('kObstacle').textContent=(v.thickness_mm*v.obstacle_ratio).toFixed(2)+' mm';$('kRatio').textContent='h/t = '+v.obstacle_ratio+' · geometry only';}
+const plotConfig={responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendDataToCloud','lasso3d','select3d'],scrollZoom:true};
+async function runModel(){stopPlay();$('loading').classList.add('show');$('solve').disabled=true;$('error').style.display='none';const number=++requestNumber;try{
+ const res=await fetch('/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params())});const data=await res.json();if(!res.ok)throw new Error(data.error||res.statusText);if(number!==requestNumber)return;
+ sim=data;idx=0;dirty=false;updateSetupSnapshot();$('solve').textContent='Run simulation';$('frame').max=sim.frames.length-1;$('frame').value='0';$('kTravel').textContent=(data.results.travel_mm>=0?'+':'')+data.results.travel_mm.toFixed(3);$('kRotation').textContent=data.results.final_body_deg.toFixed(1)+'°';$('kShape').textContent=data.results.min_end_to_end_mm.toFixed(2)+'–'+data.results.max_end_to_end_mm.toFixed(2);updateObstacleMetric();drawCurves();drawFrame();
+ }catch(err){$('error').textContent='Model could not complete: '+err.message+'. Try a different parameter combination.';$('error').style.display='block';}finally{$('loading').classList.remove('show');$('solve').disabled=false;}}
+function ribbon(nodes,width,mat='robot'){
+ const x=[],y=[],z=[],I=[],J=[],K=[];for(const p of nodes){for(const yy of [-width/2,width/2]){x.push(p[0]);y.push(yy);z.push(p[1]);}}
+ for(let k=0;k<nodes.length-1;k++){const a=2*k;I.push(a,a+1);J.push(a+1,a+3);K.push(a+2,a+2)}
+ return{type:'mesh3d',x,y,z,i:I,j:J,k:K,color:c.cyan,opacity:0.9,flatshading:true,hoverinfo:'skip',lighting:{ambient:.75,diffuse:.8,specular:.5,roughness:.45},name:'Flexible sheet',showlegend:false};}
+function boxMesh(x0,x1,y0,y1,z0,z1,color,opacity,name){const x=[x0,x1,x1,x0,x0,x1,x1,x0],y=[y0,y0,y1,y1,y0,y0,y1,y1],z=[z0,z0,z0,z0,z1,z1,z1,z1];return {type:'mesh3d',x,y,z,i:[0,0,0,1,2,3,4,4,4,5,6,7],j:[1,2,4,2,3,0,5,6,7,6,7,4],k:[2,3,5,6,7,7,6,7,5,7,4,0],color,opacity,flatshading:true,hoverinfo:'skip',name,showlegend:false};}
+function magnetCube(a,d,s){const x=[],y=[],z=[],si=s/2,rad=a*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
+ for(const xx of [-si,si])for(const yy of [-si,si])for(const zz of [-si,si]){x.push(xx*cs+zz*sn);y.push(yy);z.push(-d-xx*sn+zz*cs)}
+ return{type:'mesh3d',x,y,z,i:[0,0,0,1,1,2,2,3,4,4,5,5],j:[1,2,4,3,5,3,6,7,5,6,6,7],k:[2,3,5,5,7,7,7,6,6,7,7,6],color:c.magnetFill,opacity:.91,flatshading:true,hoverinfo:'skip',name:'Rotating N52 cube',showlegend:false};}
+function magnetAxis(a,d){const rad=a*Math.PI/180,x=Math.sin(rad),z=Math.cos(rad),len=17;return{type:'scatter3d',mode:'lines+markers',x:[-x*len/2,x*len/2],y:[0,0],z:[-d-z*len/2,-d+z*len/2],line:{color:c.magnetAxis,width:9},marker:{size:[2,5],color:c.magnetTip},name:'Magnetic dipole axis',showlegend:false,hoverinfo:'skip'}}
+function linePoints(frame,key,shown){if(!shown)return null;const arr=frame[key],xx=[],yy=[],zz=[];
+ if(key==='field')for(const v of arr){const norm=Math.hypot(v.bx,v.bz);if(norm<1e-9)continue;const factor=1.02/norm;xx.push(v.x,v.x+v.bx*factor,null);yy.push(0,0,null);zz.push(v.z,v.z+v.bz*factor,null)}
+ else for(let k=0;k<arr.length;k+=2){const v=arr[k];xx.push(v.x,v.x+v.mx*.50,null);yy.push(0,0,null);zz.push(v.z,v.z+v.mz*.50,null)}
+ return{type:'scatter3d',mode:'lines',x:xx,y:yy,z:zz,line:{color:key==='field'?c.field:c.orange,width:key==='field'?7:5},name:key==='field'?'Dipole field directions':'Assumed magnetization profile',showlegend:false,hoverinfo:'skip'};}
+function drawFrame(){if(!sim)return;const f=sim.frames[idx],g=sim.geometry,p=sim.settings;const nodes=f.nodes_mm;
+ if(renderMode==='2d'){drawFrame2d(f,g,p,nodes);updateFrameReadouts(f);return;}
+ const traces=[];
+ const size=view==='full'?32:10;
+ traces.push(boxMesh(-size,size,-size,size,-.06,0,c.ground,.18,'Ground (z=0)'));
+ if($('obstacle').checked)traces.push(boxMesh(3.1,4.45,-1.10,1.10,0,g.obstacle_height_mm,c.obstacle,.48,'Reference obstacle — not collision solved'));
+ traces.push(ribbon(nodes,g.width_mm));
+ traces.push({type:'scatter3d',mode:'lines+markers',x:nodes.map(n=>n[0]),y:nodes.map(()=>0),z:nodes.map(n=>n[1]),line:{color:c.sheetLine,width:6},marker:{color:c.sheetDot,size:2},name:'Sheet centerline',showlegend:false,hovertemplate:'x=%{x:.3f} mm<br>z=%{z:.3f} mm<extra></extra>'});
+ traces.push({type:'scatter3d',mode:'lines',x:sim.frames.slice(0,idx+1).map(f=>f.x_mm),y:sim.frames.slice(0,idx+1).map(()=>0),z:sim.frames.slice(0,idx+1).map(()=>.095),line:{color:c.mint,width:5},name:'Approximate rolling path',showlegend:false,hoverinfo:'skip'});
+ const field=linePoints(f,'field',$('field').checked);if(field)traces.push(field);
+ const profile=linePoints(f,'profile',$('profile').checked);if(profile)traces.push(profile);
+ if(view==='full'){traces.push(magnetCube(f.magnet_deg,p.distance_mm,g.cube_side_mm));traces.push(magnetAxis(f.magnet_deg,p.distance_mm));}
+ const range=view==='full'?{x:[-24,24],y:[-18,18],z:[-p.distance_mm-g.cube_side_mm/2-3,7]}:{x:[-5,6.5],y:[-2.8,2.8],z:[-.2,5.4]};
+ const scene={xaxis:{title:'x · mm',range:range.x,showbackground:false,gridcolor:c.grid,zerolinecolor:c.axis,color:c.text,tickfont:{size:10}},yaxis:{title:'y · mm',range:range.y,showbackground:false,gridcolor:c.grid,color:c.text,tickfont:{size:10}},zaxis:{title:'z · mm',range:range.z,showbackground:false,gridcolor:c.grid,color:c.text,tickfont:{size:10}},bgcolor:c.bg,aspectmode:'manual',aspectratio:view==='full'?{x:1,y:.75,z:1.75}:{x:2,y:1,z:1},camera:view==='full'?{eye:{x:1.65,y:1.6,z:.95}}:{eye:{x:1.58,y:1.85,z:.78}}};
+ const p3=Plotly.react('plot3d',traces,{margin:{l:0,r:0,t:5,b:5},paper_bgcolor:c.bg,font:{color:c.text},scene,uirevision:view+'-persistent-camera',showlegend:false},plotConfig);
+ Promise.resolve(p3).catch(()=>{if(renderMode==='3d')setRenderMode('2d')});
+ updateFrameReadouts(f);
+}
+function updateFrameReadouts(f){$('frame').value=idx;$('time').textContent='t = '+f.t_s.toFixed(2)+' s';$('rMagnet').textContent=f.magnet_deg.toFixed(1)+'°';$('rBody').textContent=f.body_deg.toFixed(2)+'°';$('rShape').textContent=f.end_to_end_mm.toFixed(3)+' mm';markerPlot('anglePlot',f.t_s);markerPlot('travelPlot',f.t_s);}
+// The Step 2F physical model is planar (x–z). This renderer is a genuine
+// SVG projection of the same solver output, not a pre-recorded animation.
+function drawFrame2d(f,g,p,nodes){
+ const plots=[];
+ const line=(xs,ys,color,width=2,name='')=>({type:'scatter',mode:'lines',x:xs,y:ys,line:{color,width},name,showlegend:false,hoverinfo:'skip'});
+ plots.push(line(view==='full'?[-27,27]:[-6.2,7.3],[0,0],c.ground,2,'Ground'));
+ if($('obstacle').checked){const x0=3.1,x1=4.45,z1=g.obstacle_height_mm;plots.push({type:'scatter',mode:'lines',x:[x0,x1,x1,x0,x0],y:[0,0,z1,z1,0],fill:'toself',fillcolor:c.obstacleFill,line:{color:c.obstacle,width:2},hoverinfo:'skip',showlegend:false,name:'Reference obstacle (geometry only)'});}
+ if($('field').checked){const xx=[],yy=[];for(const v of f.field){const norm=Math.hypot(v.bx,v.bz);if(norm<1e-9)continue;const scale=1.02/norm;xx.push(v.x,v.x+v.bx*scale,null);yy.push(v.z,v.z+v.bz*scale,null);}plots.push(line(xx,yy,c.field,2,'Dipole field directions'));}
+ if($('profile').checked){const xx=[],yy=[];for(let k=0;k<f.profile.length;k+=2){const v=f.profile[k];xx.push(v.x,v.x+v.mx*.50,null);yy.push(v.z,v.z+v.mz*.50,null);}plots.push(line(xx,yy,c.orange,2,'Magnetization vectors'));}
+ plots.push({type:'scatter',mode:'lines+markers',x:nodes.map(n=>n[0]),y:nodes.map(n=>n[1]),line:{color:c.cyan,width:7},marker:{size:4,color:c.sheetDot},name:'Sheet centerline',showlegend:false,hovertemplate:'x=%{x:.3f} mm<br>z=%{y:.3f} mm<extra></extra>'});
+ plots.push(line(sim.frames.slice(0,idx+1).map(x=>x.x_mm),sim.frames.slice(0,idx+1).map(()=>.09),c.mint,3,'Rolling path'));
+ if(view==='full'){
+   const half=g.cube_side_mm/2,r=f.magnet_deg*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
+   const base=[[-half,-half],[half,-half],[half,half],[-half,half]];
+   const cor=base.map(([x,z])=>[x*co+z*si,-p.distance_mm-x*si+z*co]);
+   plots.push({type:'scatter',mode:'lines',x:[...cor.map(a=>a[0]),cor[0][0]],y:[...cor.map(a=>a[1]),cor[0][1]],fill:'toself',fillcolor:c.magnetFillRGBA,line:{color:c.magnetOutline,width:2},showlegend:false,hoverinfo:'skip',name:'N52 magnet'});
+   plots.push(line([-8*Math.sin(r),8*Math.sin(r)],[-p.distance_mm-8*Math.cos(r),-p.distance_mm+8*Math.cos(r)],c.magnetAxis,3,'Magnet polarization'));
+ }
+ const full=view==='full';
+ const layout={margin:{l:60,r:20,t:24,b:48},paper_bgcolor:c.bg,plot_bgcolor:c.bg,font:{color:c.text,family:'Inter,Arial,sans-serif',size:12},showlegend:false,uirevision:'2d-'+view,dragmode:'pan',xaxis:{title:'x · mm',range:full?[-27,27]:[-6.2,7.3],gridcolor:c.grid,zeroline:false,showline:true,linecolor:c.axis},yaxis:{title:'z · mm',range:full?[-p.distance_mm-g.cube_side_mm/2-6,8]:[-.5,5.5],gridcolor:c.grid,zeroline:false,showline:true,linecolor:c.axis,scaleanchor:'x',scaleratio:1},annotations:full?[{x:0,y:3.8,text:'Robot at floor (z = 0)',font:{color:c.anno},showarrow:false}]:[{x:5.3,y:4.7,text:'Planar numerical model · not collision solved',font:{size:11,color:c.anno},showarrow:false}]};
+ const pp=Plotly.react('plot3d',plots,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['lasso2d','select2d']});
+ Promise.resolve(pp).catch(err=>{$('renderStatus').textContent='2D rendering error: '+err.message});
+}
+const basic={paper_bgcolor:c.bg,plot_bgcolor:c.bg,margin:{l:47,r:16,t:10,b:34},font:{family:'Inter,Arial,sans-serif',size:11,color:c.text},xaxis:{title:'Time (s)',gridcolor:c.grid,zeroline:false},yaxis:{gridcolor:c.grid,zeroline:false},showlegend:true,legend:{orientation:'h',y:1.2,x:0,font:{size:10}},hovermode:'x unified'};
+function drawCurves(){const frames=sim.frames,t=frames.map(x=>x.t_s);Plotly.react('anglePlot',[{type:'scatter',mode:'lines',x:t,y:frames.map(x=>x.magnet_deg),line:{color:c.orange,width:2.5},name:'Magnet input'},{type:'scatter',mode:'lines',x:t,y:frames.map(x=>x.body_deg),line:{color:c.cyan,width:2.5},name:'Body prediction'}],{...basic,yaxis:{...basic.yaxis,title:'Angle (°)'},shapes:[]},{responsive:true,displaylogo:false});Plotly.react('travelPlot',[{type:'scatter',mode:'lines',x:t,y:frames.map(x=>x.x_mm),line:{color:c.mint,width:2.6},fill:'tozeroy',fillcolor:c.mintFill,name:'Center x (mm)'}],{...basic,yaxis:{...basic.yaxis,title:'Center x (mm)'},showlegend:false,shapes:[]},{responsive:true,displaylogo:false})}
+function markerPlot(id,t){const el=$(id);if(!el||!el.data)return;Plotly.relayout(id,{'shapes':[{type:'line',xref:'x',x0:t,x1:t,yref:'paper',y0:0,y1:1,line:{color:c.marker,width:1,dash:'dash'}}]});}
+$('csv').onclick=()=>{if(!sim){alert('Run the model first.');return;}const cols=['t_s','magnet_deg','body_deg','x_mm','z_mm','end_to_end_mm','torque_n_m'];const values=[cols.join(','),...sim.frames.map(f=>cols.map(k=>f[k]).join(','))];const meta='# Step 2F numerical prediction; not experimental\n# Parameters: '+JSON.stringify(sim.settings)+'\n';const blob=new Blob([meta+values.join('\n')+'\n'],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='me696_step4a_simulation.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+labels();runModel();
+</script>
+</body></html>
