@@ -6,6 +6,9 @@ CLI: python -m web3d.server
 from __future__ import annotations
 
 import argparse
+import os
+import mimetypes
+from urllib.parse import urlsplit, unquote
 import json
 import math
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -24,24 +27,41 @@ if str(ROOT) not in sys.path:
 from simulator.models.deformation import SheetParameters, magnetization_moments
 from simulator.models.coupled_rolling import CoupledSettings, simulate_coupled_rolling
 from simulator.models.magnetic_field import DEFAULT_BR_T, SIDE_M, dipole_field, magnet_moment
+from simulator.models.obstacle_exploration import solve_obstacle_study
+from simulator.models.soft_obstacle import solve_flexible_study
+from simulator.models.n52_inertial import solve_n52_inertial
+from simulator.models.literature_reference import (
+    HU_2018_LENGTH_M, HU_2018_WIDTH_M, HU_2018_THICKNESS_M,
+    parameter_provenance,
+)
 
 WEB = Path(__file__).resolve().parent
+SITE = ROOT / "site"
 
 DEFAULTS = {
     'distance_mm': 60.0,
+    'magnet_x_mm': 0.0,
+    'br_t': 1.43,
     'turn_deg': 360.0,
     'duration_s': 8.0,
     'modulus_kpa': 100.0,
     'magnetization_ka_m': 60.0,
     'phase_deg': 0.0,
-    'thickness_mm': 0.185,
+    'thickness_mm': HU_2018_THICKNESS_M * 1e3,
     'obstacle_ratio': 10.0,
     'n_steps': 41,
+    'study_mode': 'flat',
+    'lift_gradient_t_m': 4.5,
+    'drive_gradient_t_m': 1.4,
+    'bend_field_mt': 4.0,
+    'integration_dt_s': 0.001,
 }
 
 # Numerical validity guardrails; these are UI exploration bounds, not hardware limits.
 BOUNDS = {
     'distance_mm': (60.0, 130.0),
+    'magnet_x_mm': (-20.0, 20.0),
+    'br_t': (1.42, 1.48),
     'turn_deg': (-720.0, 720.0),
     'duration_s': (2.0, 30.0),
     'modulus_kpa': (30.0, 500.0),
@@ -50,6 +70,10 @@ BOUNDS = {
     'thickness_mm': (0.10, 0.35),
     'obstacle_ratio': (10.0, 30.0),
     'n_steps': (11, 101),
+    'lift_gradient_t_m': (0.0, 8.0),
+    'drive_gradient_t_m': (0.0, 4.0),
+    'bend_field_mt': (0.0, 12.0),
+    'integration_dt_s': (0.0002, 0.003),
 }
 
 
@@ -57,6 +81,10 @@ def read_parameters(obj):
     if not isinstance(obj, dict):
         raise ValueError('Parameters must be a JSON object')
     d = dict(DEFAULTS)
+    if 'study_mode' in obj:
+        if obj['study_mode'] not in ('flat','obstacle','soft_obstacle','physical_obstacle'):
+            raise ValueError('study_mode must be flat, obstacle, soft_obstacle or physical_obstacle')
+        d['study_mode'] = obj['study_mode']
     for name, (lo, hi) in BOUNDS.items():
         if name in obj:
             try:
@@ -74,7 +102,7 @@ def calculate(raw=None):
     v = read_parameters(raw or {})
     p = SheetParameters(
         n_segments=16,
-        length_m=3.7e-3, width_m=1.5e-3,
+        length_m=HU_2018_LENGTH_M, width_m=HU_2018_WIDTH_M,
         thickness_m=v['thickness_mm'] * 1e-3,
         youngs_modulus_pa=v['modulus_kpa'] * 1e3,
         magnetization_a_per_m=v['magnetization_ka_m'] * 1e3,
@@ -87,6 +115,14 @@ def calculate(raw=None):
         n_steps=v['n_steps'],
         solver_maxiter=120,
     )
+    if v['study_mode'] in ('obstacle','soft_obstacle','physical_obstacle'):
+        start = time.perf_counter()
+        output = (solve_obstacle_study(p, v) if v['study_mode']=='obstacle' else
+                  solve_flexible_study(p,v) if v['study_mode']=='soft_obstacle' else solve_n52_inertial(v))
+        output['settings'] = v
+        output['parameter_provenance'] = parameter_provenance(v)
+        output['results']['solve_s'] = round(time.perf_counter() - start,3)
+        return output
     start = time.perf_counter()
     result = simulate_coupled_rolling(p, settings)
     solve_seconds = round(time.perf_counter() - start, 3)
@@ -141,13 +177,16 @@ def calculate(raw=None):
             'profile': profile_rows[i],
         })
     return {
+        'study': 'flat',
         'model': 'Step 2F — coupled quasi-static 16-link planar model',
         'mode': 'NUMERICAL PREDICTION — NOT EXPERIMENTAL',
         'settings': v,
-        'geometry': {'length_mm': 3.7, 'width_mm': 1.5,
+        'parameter_provenance':parameter_provenance(v),
+        'geometry': {'length_mm': HU_2018_LENGTH_M * 1e3, 'width_mm': HU_2018_WIDTH_M * 1e3,
                      'thickness_mm': v['thickness_mm'],
                      'cube_side_mm': round(SIDE_M * 1e3, 2),
-                     'obstacle_height_mm': round(v['obstacle_ratio'] * v['thickness_mm'], 5)},
+                     'obstacle_height_mm': round(v['obstacle_ratio'] * v['thickness_mm'], 5),
+                     'obstacle_x0_mm':3.1,'obstacle_x1_mm':4.45},
         'results': {
             'travel_mm': round(float(result['travel_mm']), 6),
             'final_body_deg': round(float(result['body_angle_deg'][-1]), 6),
@@ -157,7 +196,7 @@ def calculate(raw=None):
             'solve_s': solve_seconds,
         },
         'limitations': [
-            'Nominal dimensions and material properties are illustrative; sample not measured.',
+            'Reference geometry is from Hu et al. (2018), Fig. 1a; supplied sample not measured. Material properties remain uncalibrated.',
             'N52 cube approximated by far-field point dipole.',
             'Floor placed at lowest mesh node, with no friction/slip or collisions.',
             'Rigid-roll-only translation omits deformation-driven contact motion.',
@@ -186,12 +225,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_bytes(code, data, 'application/json; charset=utf-8')
 
     def do_GET(self):
-        if self.path in ('/', '/index.html'):
+        path = unquote(urlsplit(self.path).path)
+        if path in ('/', '/index.html'):
+            self.send_bytes(200, (SITE/'index.html').read_bytes(), 'text/html; charset=utf-8')
+        elif path in ('/simulator', '/simulator/'):
             self.send_bytes(200, (WEB/'index.html').read_bytes(), 'text/html; charset=utf-8')
-        elif self.path == '/plotly.min.js':
+        elif path == '/plotly.min.js':
             self.send_bytes(200, (WEB/'plotly.min.js').read_bytes(), 'application/javascript; charset=utf-8')
-        elif self.path == '/api/health':
-            self.send_json(200, {'status':'ok','model':'Step 2F','defaults':DEFAULTS})
+        elif path == '/api/health':
+            self.send_json(200, {'status':'ok','model':'Step 2F / 4B / 4C / 4D','defaults':DEFAULTS})
+        elif path.startswith('/site/'):
+            # Strictly serve assets under the website directory. No directory traversal.
+            rel = path.removeprefix('/site/')
+            requested = (SITE/rel).resolve()
+            if not requested.is_relative_to(SITE.resolve()) or not requested.is_file():
+                self.send_json(404, {'error':'File not found'})
+                return
+            mime, _ = mimetypes.guess_type(str(requested))
+            self.send_bytes(200, requested.read_bytes(), mime or 'application/octet-stream')
         else:
             self.send_json(404, {'error':'Not found'})
 
@@ -213,14 +264,15 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description='ME696 Step4A interactive 3D simulator')
-    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--port', type=int, default=int(os.environ.get('PORT', '8765')))
+    parser.add_argument('--host', default=os.environ.get('HOST', '127.0.0.1'))
     parser.add_argument('--no-browser', action='store_true')
     args = parser.parse_args()
-    address = ('127.0.0.1', args.port)
+    address = (args.host, args.port)
     with ThreadingHTTPServer(address, Handler) as httpd:
         url = f'http://127.0.0.1:{args.port}'
-        print(f'\nME696 Interactive 3D simulator: {url}\nStop: Ctrl+C\n')
-        if not args.no_browser:
+        print(f'\nME696 Project Website: {url}\nFull simulator: {url}/simulator\nStop: Ctrl+C\n')
+        if not args.no_browser and args.host in ('127.0.0.1','localhost'):
             webbrowser.open(url)
         try:
             httpd.serve_forever()

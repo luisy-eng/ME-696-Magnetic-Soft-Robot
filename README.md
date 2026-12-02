@@ -1,31 +1,30 @@
-# ME 696 — Step 4A modern light/dark interface patch (v0.3)
+# ME 696 — Step 4B obstacle simulation add-on
 
-This patch changes **only `web3d/index.html`**, starting from the WebGL-fallback version. It leaves the Python Step 2F solver, equations, controls, data output, and Arduino firmware unchanged.
+This add-on targets the **existing Step 4A / v0.4 simulator**. It does not include or replace `simulator/models/coupled_rolling.py` or your other Step 2A–2F source files.
 
-## Install (macOS)
+Files in this patch:
 
-1. Stop the running simulator in Terminal with **Control+C**.
-2. Download and extract `ME696_Step4A_Modern_UI_Patch.zip` into the repository root:
+- `web3d/index.html` — preserves v0.4 sidebar and themes; adds a mode selector, hypothetical gradient controls, crossing/failure results, trajectory charts, and mode-specific field/obstacle visualizations.
+- `web3d/server.py` — adds validated `study_mode` and gradients to the existing HTTP API, dispatching Step 4B without changing the default Step 2F solver.
+- `simulator/models/obstacle_exploration.py` — numerical translation, force and sampled collision solver.
+- `tests/test_obstacle.py` — nine tests; together with existing six tests, fifteen pass.
+- `docs/STEP_4B_OBSTACLE_STUDY.md` — full modeling assumptions, governing equations, feasibility and limitations.
+- `preview/` — rendered trajectory snapshots and MP4 from numerical frames.
+
+## Installation
+
+Stop your simulator (`Ctrl+C` in the terminal), then:
 
 ```bash
 cd ~/Documents/Masters/ME-696-Magnetic-Soft-Robot
-unzip -o ~/Downloads/ME696_Step4A_Modern_UI_Patch.zip -d .
+cp web3d/index.html web3d/index_v04_backup.html
+cp web3d/server.py web3d/server_v04_backup.py
+unzip -o ~/Downloads/ME696_Step4B_Obstacle_Patch.zip -d .
 python3 -m web3d.server
 ```
 
-3. Open `http://127.0.0.1:8765` and hard-refresh with **Cmd+Shift+R**.
+Open `http://127.0.0.1:8765` and hard-refresh (`Cmd + Shift + R`). In Controls choose **Obstacle traversal · Step 4B**.
 
-## What's improved
+If an older server is still running on port 8765, stop it before starting this version, or use `python3 -m web3d.server --port 8766` and open `http://127.0.0.1:8766`.
 
-- **Light mode by default** with soft gray background, white cards, quiet blue accent.
-- **Night mode** toggle in top-right; saves choice locally in your browser.
-- Theme-aware 2D/3D viewport and response graphs (not just recolored page chrome).
-- Cleaner title, sentence-case section headings, quieter cards and labels, consistent slider buttons, improved mobile layout.
-- Existing **2D fallback** remains available if WebGL is blocked.
-- Existing model caveats remain prominently labeled; obstacle is still geometry-only.
-
-## Checks
-
-If the UI doesn't change, verify that the ZIP was extracted **at the repository root** so `web3d/index.html` is replaced. Stop/restart server and hard-refresh in the browser.
-
-CSS theme colors can be edited near the top of `web3d/index.html`. Theme selection uses browser `localStorage` key `me696-theme` (default light on first visit).
+**Scientific status:** Sim-only virtual programmable gradient, not achievable by directly commanding the supplied N52 cube and servos, not experimentally calibrated. Do not submit as physical actuator prediction or as evidence of physically demonstrated jumping.

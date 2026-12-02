@@ -1,0 +1,1 @@
+trial_id,date_local,source_video,condition,replicate,servo_id,pulse_us,magnet_center_distance_mm,magnet_x_offset_mm,magnet_turn_command_deg,duration_s,camera_fps,scale_mm_per_pixel,room_surface,notes
