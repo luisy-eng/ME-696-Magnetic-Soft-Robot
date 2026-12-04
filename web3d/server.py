@@ -98,6 +98,10 @@ def read_parameters(obj):
             if not math.isfinite(number) or not lo <= number <= hi:
                 raise ValueError(f'{name} must be in [{lo}, {hi}]')
             d[name] = int(round(number)) if name == 'n_steps' else number
+    # Keep the legacy reference model's magnet below the floor at -distance
+    # unless a signed magnet height is explicitly supplied.
+    if 'magnet_z_mm' not in obj:
+        d['magnet_z_mm'] = -d['distance_mm']
     return d
 
 
