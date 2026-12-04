@@ -1,0 +1,194 @@
+{
+  "x_base": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 392621.4,
+    "bounds_mm": [
+      [
+        -110.0,
+        -99.0,
+        0.0
+      ],
+      [
+        110.0,
+        99.0,
+        30.3
+      ]
+    ],
+    "size_mm": [
+      220.0,
+      198.0,
+      30.3
+    ],
+    "component_count": 1,
+    "faces": 1756
+  },
+  "x_carriage": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 306363.3,
+    "bounds_mm": [
+      [
+        -91.0,
+        -86.0,
+        0.0
+      ],
+      [
+        91.0,
+        86.0,
+        30.3
+      ]
+    ],
+    "size_mm": [
+      182.0,
+      172.0,
+      30.3
+    ],
+    "component_count": 1,
+    "faces": 1124
+  },
+  "y_carriage": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 126399.6,
+    "bounds_mm": [
+      [
+        -69.0,
+        -73.0,
+        0.0
+      ],
+      [
+        69.0,
+        73.0,
+        14.0
+      ]
+    ],
+    "size_mm": [
+      138.0,
+      146.0,
+      14.0
+    ],
+    "component_count": 1,
+    "faces": 1800
+  },
+  "crank_adapter": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 4387.7,
+    "bounds_mm": [
+      [
+        -18.0,
+        -18.0,
+        0.0
+      ],
+      [
+        18.0,
+        18.0,
+        5.0
+      ]
+    ],
+    "size_mm": [
+      36.0,
+      36.0,
+      5.0
+    ],
+    "component_count": 1,
+    "faces": 1396
+  },
+  "foot": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 21737.1,
+    "bounds_mm": [
+      [
+        -13.5,
+        -13.5,
+        0.0
+      ],
+      [
+        13.5,
+        13.5,
+        53.0
+      ]
+    ],
+    "size_mm": [
+      27.0,
+      27.0,
+      53.0
+    ],
+    "component_count": 1,
+    "faces": 768
+  },
+  "guide_fit_base": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 59469.6,
+    "bounds_mm": [
+      [
+        -30.0,
+        -29.0,
+        0.0
+      ],
+      [
+        30.0,
+        29.0,
+        30.3
+      ]
+    ],
+    "size_mm": [
+      60.0,
+      58.0,
+      30.3
+    ],
+    "component_count": 1,
+    "faces": 84
+  },
+  "guide_fit_slider": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 8280.0,
+    "bounds_mm": [
+      [
+        -23.0,
+        -15.0,
+        0.0
+      ],
+      [
+        23.0,
+        15.0,
+        6.0
+      ]
+    ],
+    "size_mm": [
+      46.0,
+      30.0,
+      6.0
+    ],
+    "component_count": 1,
+    "faces": 12
+  },
+  "motor_fit_coupon": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 17082.2,
+    "bounds_mm": [
+      [
+        -30.0,
+        -23.0,
+        0.0
+      ],
+      [
+        55.0,
+        23.0,
+        6.0
+      ]
+    ],
+    "size_mm": [
+      85.0,
+      46.0,
+      6.0
+    ],
+    "component_count": 1,
+    "faces": 848
+  }
+}

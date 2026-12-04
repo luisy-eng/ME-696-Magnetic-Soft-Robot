@@ -15,9 +15,9 @@ const uint8_t PIN_ROTOR = 11;
 const int ROTOR_NEUTRAL_US = 1500;  // CALIBRATE for your continuous servo unloaded
 const int POS_MIN_US = 1400;       // intentionally narrow starter range
 const int POS_MAX_US = 1600;
-const int ROTOR_MIN_US = 1450;     // slow rotation for unloaded bench test
-const int ROTOR_MAX_US = 1550;
-const unsigned long ROTOR_TIMEOUT_MS = 1200;
+const int ROTOR_MIN_US = 1400;     // slow rotation for unloaded bench test
+const int ROTOR_MAX_US = 1600;
+const unsigned long ROTOR_TIMEOUT_MS = 2000;
 Servo servoX, servoY, rotor;
 bool armed=false;
 int xPulse=1500, yPulse=1500, rotorPulse=ROTOR_NEUTRAL_US;
