@@ -373,7 +373,7 @@ setControlsOpen(controlsOpen);
 function updateSetupSnapshot(){
  const v=k=>Number($(k).value);
  const turn=v('turn_deg');
- $('setupSnapshot').textContent=isPhysical()?`N52 cube · x=${v('magnet_x_mm')} mm, z=${v('magnet_z_mm')} mm · ${v('magnet_initial_deg')===0?'N↑':'S↑'} · ${turn}°`:(isObstacle()?`10t+ obstacle  ·  ${v('lift_gradient_t_m').toFixed(2)} / ${v('drive_gradient_t_m').toFixed(2)} T/m`:`${v('distance_mm')} mm  ·  ${turn>0?'+':''}${turn}°  ·  ${v('duration_s')} s`);
+ $('setupSnapshot').textContent=isPhysical()?`N52 cube · x=${v('magnet_x_mm')} mm, z=${$('studyMode').value==='physical_obstacle'?-v('distance_mm'):v('magnet_z_mm')} mm · ${v('magnet_initial_deg')===0?'N↑':'S↑'} · ${turn}°`:(isObstacle()?`10t+ obstacle  ·  ${v('lift_gradient_t_m').toFixed(2)} / ${v('drive_gradient_t_m').toFixed(2)} T/m`:`${v('distance_mm')} mm  ·  ${turn>0?'+':''}${turn}°  ·  ${v('duration_s')} s`);
  const status=$('inputStatus');status.textContent=dirty?'Changes pending · run simulation':'Inputs match current model';status.classList.toggle('pending',dirty);
 }
 
@@ -413,7 +413,7 @@ const physicalResult=()=>sim && ['physical_obstacle','physical_flat'].includes(s
 const physicalZ=p=>physicalResult()?p.magnet_z_mm:-p.distance_mm;
 const fullBounds=p=>({x:[Math.min(-26,(p.magnet_x_mm||0)-17),Math.max(26,(p.magnet_x_mm||0)+17)],z:[Math.min(-6,physicalZ(p)-17),Math.max(9,physicalZ(p)+17)]});
 const isFlexible=()=> $('studyMode').value==='soft_obstacle';
-const params=()=>({...Object.fromEntries(controls.map(k=>[k,Number($(k).value)])),study_mode:$('studyMode').value});
+const params=()=>{const out={...Object.fromEntries(controls.map(k=>[k,Number($(k).value)])),study_mode:$('studyMode').value};if(out.study_mode==='physical_obstacle')out.magnet_z_mm=-out.distance_mm;return out;};
 function valueText(k,v){const unit={distance_mm:' mm',magnet_x_mm:' mm',magnet_z_mm:' mm',magnet_initial_deg:'°',turn_deg:'°',duration_s:' s',modulus_kpa:' kPa',magnetization_ka_m:' kA/m',phase_deg:'°',thickness_mm:' mm',obstacle_ratio:'× t',lift_gradient_t_m:' T/m',drive_gradient_t_m:' T/m',bend_field_mt:' mT'}[k];return k==='magnet_initial_deg'?(Number(v)===0?'N up':'S up'):(k==='thickness_mm'?Number(v).toFixed(3):v)+unit}
 function labels(){controls.forEach(k=>$(k+'_val').textContent=valueText(k,$(k).value));if(sim && !dirty) updateObstacleMetric();updateSetupSnapshot();}
 let dirty=false;
@@ -428,7 +428,9 @@ function setStudyMode(){
  const obstacle=isObstacle(),flex=isFlexible();
  document.body.dataset.studyMode=isPhysical()?'physical':(obstacle?'obstacle':'flat');
  $('physicalOffsetControl').hidden=!isPhysical();
- $('distanceControl').hidden=isPhysical();
+ $('magnet_z_mm').disabled=$('studyMode').value==='physical_obstacle';
+ $('magnet_z_mm').parentElement.hidden=$('studyMode').value==='physical_obstacle';
+ $('distanceControl').hidden=$('studyMode').value==='physical_flat';
  $('obstacleControls').hidden=$('studyMode').value==='physical_flat';
  $('bendFieldControl').hidden=!flex;
  $('fieldPulseNote').textContent=flex?'Independent virtual gradient and a rotating uniform bending field (0.85 s). Overdamped shape evolution, not inertial FEM.':'Lift pulse: 0.18 s · Travel pulse: 0.85 s. Fixed sheet curvature in Step 4B.';
