@@ -37,6 +37,8 @@ class Parameters:
     density_kg_m3:float=1500.
     magnet_distance_m:float=.060
     magnet_x_m:float=0.
+    magnet_z_m:float|None=None       # signed magnet center z relative to floor; default remains below
+    obstacle_enabled:bool=True
     total_turn_deg:float=360.
     duration_s:float=2.
     obstacle_ratio:float=10.
@@ -129,7 +131,7 @@ def magnet_load(q,p:Parameters,t:float,mids,Jmid,alpha_override=None):
     mom=p.segment_moment*np.column_stack((np.cos(theta+beta),np.sin(theta+beta)))
     deg=p.magnet_initial_deg+p.total_turn_deg*t/p.duration_s if alpha_override is None else alpha_override
     pt=np.column_stack((mids[:,0],np.zeros(n),mids[:,1]))
-    center=(p.magnet_x_m,0.,-p.magnet_distance_m)
+    center=(p.magnet_x_m,0.,-p.magnet_distance_m if p.magnet_z_m is None else p.magnet_z_m)
     B,G=cube_field_gradient(pt,center,deg,p.br_t)
     Bxz=B[:,[0,2]];Gxz=G[:,[0,2]][:,:,[0,2]]
     F=np.einsum('ijk,ik->ij',Gxz,mom)
@@ -151,7 +153,7 @@ def contact_load(nodes,Jnode,qd,p:Parameters,enable=True):
         cases=[]
         gap=radius-z
         if gap>0:cases.append((gap,np.array([0.,1.]),'floor'))
-        if x0-radius<x<x1+radius and z<h+radius:
+        if p.obstacle_enabled and x0-radius<x<x1+radius and z<h+radius:
             # node inside expanded rectangle: closest escape face.
             distances=(x-(x0-radius),(x1+radius)-x,(h+radius)-z)
             ix=int(np.argmin(distances))
@@ -218,6 +220,9 @@ def solve_n52_inertial(v:dict):
         phase_deg=float(v.get('phase_deg',0)),
         magnet_distance_m=float(v.get('distance_mm',60))*1e-3,
         magnet_x_m=float(v.get('magnet_x_mm',0))*1e-3,
+        magnet_z_m=float(v['magnet_z_mm'])*1e-3 if 'magnet_z_mm' in v else None,
+        magnet_initial_deg=float(v.get('magnet_initial_deg',0)),
+        obstacle_enabled=v.get('study_mode','physical_obstacle')!='physical_flat',
         total_turn_deg=float(v.get('turn_deg',360)),
         duration_s=float(v.get('duration_s',2)),
         obstacle_ratio=float(v.get('obstacle_ratio',10)),
@@ -226,7 +231,10 @@ def solve_n52_inertial(v:dict):
         frames=int(v.get('physical_frames',101)),
     )
     if not 60<=p.magnet_distance_m*1e3<=130:raise ValueError('Outside validated magnet distance range')
-    if not -20<=p.magnet_x_m*1e3<=20:raise ValueError('Magnet x offset outside [-20,20] mm')
+    if not -130<=p.magnet_x_m*1e3<=130:raise ValueError('Magnet x offset outside [-130,130] mm')
+    source_z=(-p.magnet_distance_m if p.magnet_z_m is None else p.magnet_z_m)
+    if not -130<=source_z*1e3<=130:raise ValueError('Magnet height outside [-130,130] mm')
+    if np.hypot(p.magnet_x_m,source_z)<.030:raise ValueError('Magnet center too close to the robot; adjust X/Z (>=30 mm)')
     if not 0<=p.Ms_a_m<=150000:raise ValueError('Magnetization must be 0..150 kA/m')
     if not 10<=p.obstacle_ratio<=30:raise ValueError('Obstacle height needs >=10t')
     if not .0002<=p.dt<=.003:raise ValueError('dt outside supported interval')
@@ -254,7 +262,7 @@ def solve_n52_inertial(v:dict):
         radius=p.thickness_m/2
         x0=p.obstacle_x0_m;x1=x0+p.obstacle_width_m
         inarea=(nodes[:,0]>x0-radius)&(nodes[:,0]<x1+radius)
-        if np.any(inarea) and np.all(nodes[inarea,1]>=p.obstacle_h+radius-2e-5):above=True
+        if p.obstacle_enabled and np.any(inarea) and np.all(nodes[inarea,1]>=p.obstacle_h+radius-2e-5):above=True
         if above and float(nodes[:,0].min())>=x1+radius-2e-5 and not crossed:
             crossed=True;clearance_t=t
         contact_q,contact_k,pen,cc,lab=contact_load(nodes,Jnode,qd,p)
@@ -305,19 +313,22 @@ def solve_n52_inertial(v:dict):
     ee=np.array([fr['end_to_end_mm'] for fr in frames])
     pen=max(fr['penetration_mm'] for fr in frames)
     bmax=max(fr['B_mean_mT'] for fr in frames)
-    return {'study':'physical_obstacle',
+    return {'study':'physical_obstacle' if p.obstacle_enabled else 'physical_flat',
             'model':'Step 4D - inertial 16-link planar sheet, finite-N52 cube field, compliant contact',
             'mode':'HARDWARE-CONSTRAINED NUMERICAL MODEL — UNCALIBRATED; NOT AN EXPERIMENTAL RESULT',
             'parameter_provenance':parameter_provenance(v),
             'geometry':{'length_mm':p.length_m*1e3,'width_mm':p.width_m*1e3,
                         'thickness_mm':p.thickness_m*1e3,'cube_side_mm':CUBE_SIDE_M*1e3,
-                        'obstacle_height_mm':p.obstacle_h*1e3,
+                        'obstacle_height_mm':p.obstacle_h*1e3 if p.obstacle_enabled else 0.,
+                         'magnet_center_x_mm':round(p.magnet_x_m*1e3,4),
+                         'magnet_center_z_mm':round(source_z*1e3,4),
+                         'magnet_initial_deg':p.magnet_initial_deg,
                         'obstacle_x0_mm':p.obstacle_x0_m*1e3,
                         'obstacle_x1_mm':(p.obstacle_x0_m+p.obstacle_width_m)*1e3},
             'results':{'travel_mm':frames[-1]['x_mm'],'final_body_deg':frames[-1]['body_deg'],
                        'min_end_to_end_mm':float(ee.min()),'max_end_to_end_mm':float(ee.max()),
                        'max_B_mT':bmax,'crossing':bool(crossed),
-                       'crossing_status':'Cleared in this model' if crossed else 'Not cleared in this model',
+                       'crossing_status':('Cleared in this model' if crossed else 'Not cleared in this model') if p.obstacle_enabled else 'Flat surface: no obstacle',
                        'clearance_time_s':round(clearance_t,5) if clearance_t is not None else None,
                        'peak_height_mm':round(peak*1e3,6),
                        'max_contact_penetration_mm':pen,
@@ -339,5 +350,6 @@ def solve_n52_inertial(v:dict):
                 'Inextensible segmented planar beam: no sheet self-contact, twisting, 3D motion, fluid coupling, magnetic hysteresis, or measured impact elasticity.',
                 'Penalty contact is approximate and may allow penetration. Collision resolution is not exact.',
                 'Actuator position is fixed while cube turns. X/Y servos do not independently generate field-gradient commands.',
+                'Signed magnet-center X/Z and pole direction are user-entered, not automatically calibrated from photographs.',
                 'A failed crossing is informative only under assumed properties; success would not establish physical feasibility.'
             ]}

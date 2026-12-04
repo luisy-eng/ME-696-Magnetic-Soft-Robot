@@ -41,6 +41,8 @@ SITE = ROOT / "site"
 DEFAULTS = {
     'distance_mm': 60.0,
     'magnet_x_mm': 0.0,
+    'magnet_z_mm': -60.0,
+    'magnet_initial_deg': 0.0,
     'br_t': 1.43,
     'turn_deg': 360.0,
     'duration_s': 8.0,
@@ -60,7 +62,9 @@ DEFAULTS = {
 # Numerical validity guardrails; these are UI exploration bounds, not hardware limits.
 BOUNDS = {
     'distance_mm': (60.0, 130.0),
-    'magnet_x_mm': (-20.0, 20.0),
+    'magnet_x_mm': (-130.0, 130.0),
+    'magnet_z_mm': (-130.0, 130.0),
+    'magnet_initial_deg': (0.0, 180.0),
     'br_t': (1.42, 1.48),
     'turn_deg': (-720.0, 720.0),
     'duration_s': (2.0, 30.0),
@@ -82,8 +86,8 @@ def read_parameters(obj):
         raise ValueError('Parameters must be a JSON object')
     d = dict(DEFAULTS)
     if 'study_mode' in obj:
-        if obj['study_mode'] not in ('flat','obstacle','soft_obstacle','physical_obstacle'):
-            raise ValueError('study_mode must be flat, obstacle, soft_obstacle or physical_obstacle')
+        if obj['study_mode'] not in ('flat','obstacle','soft_obstacle','physical_obstacle','physical_flat'):
+            raise ValueError('study_mode must be flat, obstacle, soft_obstacle, physical_obstacle or physical_flat')
         d['study_mode'] = obj['study_mode']
     for name, (lo, hi) in BOUNDS.items():
         if name in obj:
@@ -115,7 +119,7 @@ def calculate(raw=None):
         n_steps=v['n_steps'],
         solver_maxiter=120,
     )
-    if v['study_mode'] in ('obstacle','soft_obstacle','physical_obstacle'):
+    if v['study_mode'] in ('obstacle','soft_obstacle','physical_obstacle','physical_flat'):
         start = time.perf_counter()
         output = (solve_obstacle_study(p, v) if v['study_mode']=='obstacle' else
                   solve_flexible_study(p,v) if v['study_mode']=='soft_obstacle' else solve_n52_inertial(v))
