@@ -53,3 +53,11 @@ _Modeling_Cleanup_Backup_*/
 
 # Local website backup
 .local_backup/
+
+# Legacy root-level directories
+/ME696_Hardware_Prototype/
+/ME696_Nov30_Print_Settings_and_Arduino_Prep/
+/ME696_XY_Lite_v04/
+/results/
+/simulator/
+/.local_backup/
