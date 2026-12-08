@@ -10,6 +10,9 @@ SITE=ROOT/'05_Website/site'
 LIVE=os.environ.get('ME696_ENABLE_LIVE','0')=='1'
 # Static files explicitly allowed; never expose repository or raw logs.
 STATIC={'/': 'index.html','/index.html':'index.html','/style.css':'style.css','/sim.js':'sim.js','/model_states.json':'model_states.json','/obstacle_states.json':'obstacle_states.json','/favicon.svg':'favicon.svg','/favicon.ico':'favicon.ico'}
+# BEGIN V32 ASSETS
+STATIC.update({'/assets/system-top.jpg': 'assets/system-top.jpg', '/assets/strip-flat.jpg': 'assets/strip-flat.jpg', '/assets/strip-curled.jpg': 'assets/strip-curled.jpg', '/assets/cad-exploded.png': 'assets/cad-exploded.png', '/assets/cad-assembled.png': 'assets/cad-assembled.png', '/assets/stage-front.jpg': 'assets/stage-front.jpg', '/assets/wiring.jpg': 'assets/wiring.jpg', '/assets/speed-calibration.png': 'assets/speed-calibration.png', '/assets/traversal.png': 'assets/traversal.png', '/assets/calibration.mp4': 'assets/calibration.mp4', '/assets/curling.mp4': 'assets/curling.mp4', '/assets/rolling.mp4': 'assets/rolling.mp4', '/assets/c01.mp4': 'assets/c01.mp4', '/assets/c02.mp4': 'assets/c02.mp4', '/assets/c03.mp4': 'assets/c03.mp4'})
+# END V32 ASSETS
 class Handler(sim.Handler):
     def file(self,p):
         if not p.is_file(): return self.reply({'error':'Not found'},404)

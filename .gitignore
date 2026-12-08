@@ -61,3 +61,7 @@ _Modeling_Cleanup_Backup_*/
 /results/
 /simulator/
 /.local_backup/
+
+# v3.2 curated website videos
+!/05_Website/site/assets/*.mp4
+/.local_backup/
