@@ -1,0 +1,98 @@
+{
+  "kind": "deformation",
+  "model": "v2.0 grounded equilibrium; dipole field; fixed first-node x",
+  "params": {
+    "angle_deg": 90.0,
+    "gap_mm": 41.02,
+    "offset_mm": 0.0,
+    "phase_deg": 45.0,
+    "profile": "harmonic",
+    "stiffness_kpa": 84.5
+  },
+  "nodes_mm": [
+    [
+      -1.85,
+      0.41419035363336076
+    ],
+    [
+      -1.5473519462262466,
+      0.4731276083319277
+    ],
+    [
+      -1.2390876094354022,
+      0.46660510058220067
+    ],
+    [
+      -0.94393847266343,
+      0.37740626927144755
+    ],
+    [
+      -0.6726494309026056,
+      0.23087401935717758
+    ],
+    [
+      -0.3971214316188367,
+      0.09247688768484894
+    ],
+    [
+      -0.08878809905496521,
+      0.09249867073919785
+    ],
+    [
+      0.08497067362920901,
+      0.3472089637383894
+    ],
+    [
+      0.032579506267494104,
+      0.6510586141033704
+    ],
+    [
+      -0.08882921102203287,
+      0.9344829740489407
+    ],
+    [
+      -0.1813151813506021,
+      1.2286186395790282
+    ],
+    [
+      -0.20547015609974653,
+      1.536004360846807
+    ],
+    [
+      -0.170020284551594,
+      1.842293033591432
+    ]
+  ],
+  "magnet_mm": [
+    0.0,
+    -41.02
+  ],
+  "length_mm": 3.7,
+  "width_mm": 1.5,
+  "thickness_mm": 0.185,
+  "tip_mm": [
+    -0.170020284551594,
+    1.842293033591432
+  ],
+  "com_mm": [
+    -0.5214176250627468,
+    0.6298836501579778
+  ],
+  "height_mm": 1.9347930335914318,
+  "end_to_end_mm": 2.2049510445407927,
+  "mean_field_mt": 21.871478022379698,
+  "strain_proxy": 0.29161754351486036,
+  "ground_penetration_mm": 2.3112315151058724e-05,
+  "self_overlap_mm": 0.0,
+  "residual_scaled": 9.462511283177138e-12,
+  "friction_screen_pass": true,
+  "equilibrium_screen_pass": true,
+  "seed": "horizontal",
+  "energy_J": -5.262227480766902e-07,
+  "limitations": [
+    "Fixed first-node horizontal coordinate; not free rolling.",
+    "Point-dipole approximation of cube; material and gap not calibrated.",
+    "Static candidate selected from three seeds; global minimum not established.",
+    "Nominal centered hardware setup; exact experimental magnet phase and shape not measured."
+  ]
+}

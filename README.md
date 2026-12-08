@@ -47,9 +47,7 @@ Open http://127.0.0.1:8765
 The simulator calculates planar magnetoelastic dynamics
 and provides a rotatable three-dimensional visualization.
 
-The public deployment supports interactive playback of
-reference trajectories. Local execution additionally
-supports custom numerical calculations.
+The public deployment supports reference playback and bounded new calculations. Full-resolution calculations are available locally.
 
 ## Obstacle Traversal
 
@@ -78,3 +76,10 @@ AI assistance was used in software development,
 numerical analysis, troubleshooting and documentation.
 Simulation results are distinguished from physical
 experimental observations.
+
+## Live predictions (v3.4)
+
+- [Live deformation](https://me696-magnetic-soft-robot.onrender.com/deformation/): a new grounded static shape from magnet direction, position, magnetization pattern and stiffness.
+- [Dynamic simulator](https://me696-magnetic-soft-robot.onrender.com/simulator/): saved full traversal plus bounded public calculations (12 links, 4 µs, 20–100 ms).
+- Public jobs share one slot, expire and must be exported to retain them. Use `ME696_SOLVER_MODE=off` to disable new jobs or `ME696_ENABLE_LIVE=1` on a loopback-bound local server for full research runs.
+- See `04_Obstacle_Traversal/simulator/README_v34.md` for verification and limitations. The nominal deformation example is not phase-matched to the physical recording.
