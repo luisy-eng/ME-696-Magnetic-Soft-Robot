@@ -1,0 +1,25 @@
+{
+  "calibration_type": "manual outside-rim ellipse; orthographic tilt approximation",
+  "rim_diameter_mm": 59.66,
+  "video_resolution_px": [
+    2160,
+    3840
+  ],
+  "calibration_frame_time_s": 2.0,
+  "rim_clicks": 11,
+  "fit_major_diameter_px": 1418.5758056640625,
+  "fit_minor_diameter_px": 1074.3553466796875,
+  "ellipse_axis_ratio": 0.7573478571888946,
+  "major_mm_per_px": 0.04205626499605498,
+  "minor_mm_per_px": 0.055530975095325945,
+  "outer_rim_radial_fit_rms_mm": 6.41762661011423,
+  "tracked_count": 17,
+  "net_displacement": {
+    "first_time_s": 1.5,
+    "last_time_s": 9.5,
+    "major_axis_dx_mm": 1.2059181579928815,
+    "minor_axis_dy_mm": -20.859533977878563,
+    "net_image_plane_mm_approx": 20.894362789471405
+  },
+  "warning": "Approximate 2D projected displacement of a manually picked feature; NOT verified COM or per-revolution displacement. Camera perspective, lens distortion and dish rim vs strip height are not calibrated. Magnet phase unknown. Do not compute model error yet."
+}

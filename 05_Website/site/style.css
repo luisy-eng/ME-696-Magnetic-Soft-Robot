@@ -3,3 +3,81 @@
 #play{background:#20776d;border-color:#48c3b4;font-weight:750}#viewer{min-height:260px}.controls button{flex-shrink:0}.controls button:hover{filter:brightness(1.18)}
 
 .sim-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:10px 13px;border:1px solid #36536d;border-radius:9px;background:#0b1b2d}.sim-status strong{color:#75e2d0}.sim-status span{font-size:13px;color:var(--muted)}.sim-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.sim-metrics>div{background:#0c1b2b;padding:12px;border:1px solid #30435b;border-radius:9px}.sim-metrics small{display:block;color:var(--muted);font-size:12px}.sim-metrics strong{font-size:19px;font-variant-numeric:tabular-nums}.note{line-height:1.6}@media(max-width:700px){.sim-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ME696 v3.6 — Measurement and calibration */
+.measurement-block{margin-top:20px}
+.measurement-block h3{margin-top:20px}
+.measurement-block h4{color:var(--accent);margin:0 0 8px}
+.measurement-gallery{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;margin:18px 0 26px
+}
+.measurement-gallery figure{
+ margin:0;padding:10px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px
+}
+.measurement-gallery img{
+ width:100%;height:240px;
+ object-fit:contain;
+ border-radius:6px
+}
+.measurement-gallery figcaption{
+ color:var(--muted);font-size:13px;
+ padding-top:8px;line-height:1.45
+}
+.measurement-tools,.measurement-metrics{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin:18px 0
+}
+.measurement-tools>div,.measurement-metrics>div{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;padding:15px
+}
+.measurement-metrics small{
+ display:block;color:var(--muted);font-size:13px
+}
+.measurement-metrics strong{
+ display:block;color:var(--accent);
+ font-size:26px;font-variant-numeric:tabular-nums
+}
+.measurement-equation{
+ padding:15px;text-align:center;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;color:var(--accent)
+}
+.measurement-diagram svg{
+ width:100%;max-width:650px;
+ display:block;margin:auto
+}
+.measurement-plot{
+ width:100%;max-width:800px;
+ display:block;margin:auto
+}
+.measurement-bars{margin:20px 0}
+.measurement-bar{
+ height:18px;background:var(--bg);
+ border-radius:5px;overflow:hidden
+}
+.measurement-bar span{
+ display:block;height:100%;
+ background:var(--accent);border-radius:5px
+}
+@media(max-width:800px){
+ .measurement-gallery{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+}
+@media(max-width:500px){
+ .measurement-gallery,.measurement-tools{
+  grid-template-columns:1fr
+ }
+ .measurement-gallery img{height:260px}
+ .measurement-metrics strong{font-size:20px}
+}
