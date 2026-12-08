@@ -1,0 +1,13 @@
+{
+  "method": "LK multiple fixed landmarks + RANSAC planar homography, manually reviewed strip centers",
+  "selected_landmarks": 8,
+  "total_samples": 17,
+  "accepted_samples": 1,
+  "scale_factor_for_processing": 0.5,
+  "limitations": [
+    "Reference features must be on same stationary plane as strip; parallax otherwise biases results",
+    "Tracking errors, rolling deformation, and optical distortion remain",
+    "Magnet angular phase and one-revolution interval unverified",
+    "No certified mm displacement or model error"
+  ]
+}

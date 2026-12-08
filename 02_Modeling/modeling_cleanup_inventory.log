@@ -1,0 +1,60 @@
+ME696 Modeling Cleanup Inventory: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling
+Default is dry-run. Results and validation are NEVER moved by this script.
+Python files: 41 | Protected: 33 | Eligible legacy entrypoints: 8
+
+PROTECTED SOURCE MODULES:
+  model/analyze_geometry_v20.py
+  model/angular_convergence_v23.py
+  model/auto_adjacent_transfer_v19.py
+  model/automatic_contact_transfer_v10_before_failure_diagnostic.py
+  model/check_strip_geometry_v03.py
+  model/contact_equilibrium_v08.py
+  model/contact_equilibrium_v08_before_constraint_fix.py
+  model/contact_transfer_v09.py
+  model/free_contact_strip.py
+  model/free_translation_strip.py
+  model/friction_locomotion_audit_v24.py
+  model/full_cycle_reconstruction_v21.py
+  model/local_convergence_v23.py
+  model/magnetic_strip.py
+  model/mesh_convergence_v03.py
+  model/multi_event_contact_v13.py
+  model/multicontact_friction_v11.py
+  model/node0_release_v16.py
+  model/node11_to10_transfer_v18.py
+  model/node12_to11_transfer_v17.py
+  model/parameter_sensitivity_v03.py
+  model/physical_consistency_audit_v22.py
+  model/plot_consistency_v22.py
+  model/rolling_contact_v04.py
+  model/rolling_contact_v05.py
+  model/rolling_contact_v06.py
+  model/rolling_contact_v06_before_contact_fix.py
+  model/rolling_contact_v06_before_gap_diagnostic.py
+  model/sliding_trial_v15.py
+  model/test_free_contact.py
+  model/test_free_translation.py
+  model/test_model.py
+  model/trajectory_geometry_export_v20.py
+
+ELIGIBLE TO ARCHIVE (not referenced from protected sources):
+  model/automatic_contact_transfer_v10.py
+  model/contact_geometry_audit_v14.py
+  model/contact_reactions_v07.py
+  model/contact_transfer_continuity_audit.py
+  model/node0_release_v16_before_361_diagnostic.py
+  model/node10_contact_diagnostic.py
+  model/node11_contact_diagnostic.py
+  model/second_contact_transfer_v12.py
+
+OTHER FOLDERS (inventory, no changes):
+  results: 223 files, 5.53 MiB
+  validation: 12 files, 263.14 MiB
+
+IMPORTANT: Retain v20_geometry_states.csv for v21 reconstruction;
+retain v21_full_cycle_geometry.csv and v21_full_cycle_summary.csv;
+retain v22, v23, v24 final audit files, modeling_baseline_v24, and validation/.
+This tool does not remove any results or model dependencies.
+
+REPORT: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/MODELING_CLEANUP_REPORT_20261207_032543.txt
+DRY RUN ONLY. No files moved. To archive eligible sources, rerun with --apply.

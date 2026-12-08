@@ -1,0 +1,387 @@
+{
+  "version": "2.0",
+  "records": [
+    {
+      "n": 12,
+      "hardening12": 0.0,
+      "hardening_actual": 0.0,
+      "static": {
+        "gradient_norm_scaled": 1.6487116666961976e-11,
+        "optimizer_reported_norm_scaled": 1.6487116666961976e-11,
+        "max_ground_penetration_mm": 1.976383883078316e-05,
+        "max_self_overlap_mm": 0.0,
+        "min_self_clearance_mm": 0.12333333333333321,
+        "max_hinge_deg": 51.79740493389698,
+        "bending_strain_proxy": 0.27121057802557735,
+        "bending_screen_pass": false,
+        "friction_bound_pass": true,
+        "normal_force_N": 7.074989693888834e-05,
+        "stationary_screen_pass": true,
+        "self_contact_screen_pass": true,
+        "self_contact_force_magnitude_N_generalized": 0.0,
+        "total_energy_J": -5.11034579248858e-07
+      },
+      "optimizer": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+        "optimizer_iterations": 11,
+        "polish_success": true,
+        "polish_message": "`xtol` termination condition is satisfied.",
+        "energy_J": -5.11034579248858e-07,
+        "fixed_node0_x_m": 0.0,
+        "equilibrium_gradient_norm_scaled": 1.6487116666961976e-11,
+        "max_free_coordinate_force_residual_N_or_Nm": 1.2770546339163635e-16,
+        "required_horizontal_stiction_N": 1.9116654647337265e-06,
+        "available_friction_bound_N": 2.476246392861092e-05,
+        "required_stiction_within_bound": true,
+        "max_penetration_mm": 1.976383883078316e-05,
+        "total_normal_reaction_N": 7.074989693888834e-05,
+        "max_free_acceleration_unconstrained_m_s2_or_rad_s2": 93560.42612272657,
+        "max_hinge_angle_deg": 51.79740493389697,
+        "max_bending_outer_fiber_strain_proxy": 0.27121057802557735
+      },
+      "dynamics": [
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 8e-06,
+          "delta_com_x_mm": 0.0034986293419574533,
+          "delta_com_z_mm": 0.02159869224204272,
+          "maximum_upward_com_speed_m_s": 0.01821694677491842,
+          "maximum_strain_proxy": 0.579557342722384,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": -0.007784645845128265,
+          "maximum_self_overlap_mm": 0.007784645845128265,
+          "self_contact_screen_pass": false,
+          "maximum_floor_penetration_mm": 8.548751501057605e-05,
+          "ground_normal_impulse_Ns": 6.156371340655353e-08,
+          "self_normal_impulse_Ns": 2.071545287230651e-07,
+          "flight_intervals_s": [
+            [
+              0.000696,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        },
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 4e-06,
+          "delta_com_x_mm": 0.00010859264361427062,
+          "delta_com_z_mm": 0.02148449336608952,
+          "maximum_upward_com_speed_m_s": 0.018215283812279562,
+          "maximum_strain_proxy": 0.5798427031976909,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": -0.007835056388963061,
+          "maximum_self_overlap_mm": 0.007835056388963061,
+          "self_contact_screen_pass": false,
+          "maximum_floor_penetration_mm": 8.559323827708894e-05,
+          "ground_normal_impulse_Ns": 6.159054559132616e-08,
+          "self_normal_impulse_Ns": 1.9054520828789353e-07,
+          "flight_intervals_s": [
+            [
+              0.000692,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "hardening12": 0.0,
+      "hardening_actual": 0.0,
+      "static": {
+        "gradient_norm_scaled": 8.832990385547975e-12,
+        "optimizer_reported_norm_scaled": 8.832990385547975e-12,
+        "max_ground_penetration_mm": 4.183417335102183e-05,
+        "max_self_overlap_mm": 0.0,
+        "min_self_clearance_mm": 0.1155055373790196,
+        "max_hinge_deg": 25.876184798846797,
+        "bending_strain_proxy": 0.2709747735566299,
+        "bending_screen_pass": false,
+        "friction_bound_pass": true,
+        "normal_force_N": 6.955069236055694e-05,
+        "stationary_screen_pass": true,
+        "self_contact_screen_pass": true,
+        "self_contact_force_magnitude_N_generalized": 0.0,
+        "total_energy_J": -5.013978798508409e-07
+      },
+      "optimizer": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+        "optimizer_iterations": 322,
+        "polish_success": true,
+        "polish_message": "`xtol` termination condition is satisfied.",
+        "energy_J": -5.013978798508409e-07,
+        "fixed_node0_x_m": 0.0,
+        "equilibrium_gradient_norm_scaled": 8.832990385547975e-12,
+        "max_free_coordinate_force_residual_N_or_Nm": 8.353777739000812e-17,
+        "required_horizontal_stiction_N": 1.7795476473912045e-06,
+        "available_friction_bound_N": 2.434274232619493e-05,
+        "required_stiction_within_bound": true,
+        "max_penetration_mm": 4.183417335102183e-05,
+        "total_normal_reaction_N": 6.955069236055694e-05,
+        "max_free_acceleration_unconstrained_m_s2_or_rad_s2": 373878.4690631479,
+        "max_hinge_angle_deg": 25.876184798846797,
+        "max_bending_outer_fiber_strain_proxy": 0.2709747735566299
+      },
+      "dynamics": [
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 2e-06,
+          "delta_com_x_mm": -0.009425850264567926,
+          "delta_com_z_mm": -0.010578602182220124,
+          "maximum_upward_com_speed_m_s": 0.002373398034072244,
+          "maximum_strain_proxy": 0.5852160173963163,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": -0.011830556902822713,
+          "maximum_self_overlap_mm": 0.011830556902822713,
+          "self_contact_screen_pass": false,
+          "maximum_floor_penetration_mm": 9.30911804585021e-05,
+          "ground_normal_impulse_Ns": 2.6016920228947985e-08,
+          "self_normal_impulse_Ns": 1.7973584106216843e-07,
+          "flight_intervals_s": [
+            [
+              0.00057,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        },
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 1e-06,
+          "delta_com_x_mm": -0.009414048090320261,
+          "delta_com_z_mm": -0.010572685867890511,
+          "maximum_upward_com_speed_m_s": 0.0023763584745738245,
+          "maximum_strain_proxy": 0.5851995095232422,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": -0.011870117904441426,
+          "maximum_self_overlap_mm": 0.011870117904441426,
+          "self_contact_screen_pass": false,
+          "maximum_floor_penetration_mm": 9.309538863072424e-05,
+          "ground_normal_impulse_Ns": 2.5986179793465395e-08,
+          "self_normal_impulse_Ns": 1.7955402104270273e-07,
+          "flight_intervals_s": [
+            [
+              0.00057,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "hardening12": 1.0,
+      "hardening_actual": 1.0,
+      "static": {
+        "gradient_norm_scaled": 6.670760924218064e-11,
+        "optimizer_reported_norm_scaled": 6.670760924218064e-11,
+        "max_ground_penetration_mm": 2.4089690991204718e-05,
+        "max_self_overlap_mm": 0.0,
+        "min_self_clearance_mm": 0.12333333333333325,
+        "max_hinge_deg": 38.396368812015396,
+        "bending_strain_proxy": 0.2010429169739197,
+        "bending_screen_pass": false,
+        "friction_bound_pass": true,
+        "normal_force_N": 6.518003317233702e-05,
+        "stationary_screen_pass": true,
+        "self_contact_screen_pass": true,
+        "self_contact_force_magnitude_N_generalized": 0.0,
+        "total_energy_J": -4.757788615846521e-07
+      },
+      "optimizer": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+        "optimizer_iterations": 212,
+        "polish_success": true,
+        "polish_message": "`xtol` termination condition is satisfied.",
+        "energy_J": -4.757788615846521e-07,
+        "fixed_node0_x_m": 0.0,
+        "equilibrium_gradient_norm_scaled": 6.670760924218064e-11,
+        "max_free_coordinate_force_residual_N_or_Nm": 5.842629982252823e-16,
+        "required_horizontal_stiction_N": 1.911154489042184e-06,
+        "available_friction_bound_N": 2.281301161031796e-05,
+        "required_stiction_within_bound": true,
+        "max_penetration_mm": 2.4089690991204718e-05,
+        "total_normal_reaction_N": 6.518003317233702e-05,
+        "max_free_acceleration_unconstrained_m_s2_or_rad_s2": 91279.03308949491,
+        "max_hinge_angle_deg": 38.396368812015396,
+        "max_bending_outer_fiber_strain_proxy": 0.2010429169739197
+      },
+      "dynamics": [
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 8e-06,
+          "delta_com_x_mm": -0.0030975060448946556,
+          "delta_com_z_mm": 0.008071237018483519,
+          "maximum_upward_com_speed_m_s": 0.010979717880402196,
+          "maximum_strain_proxy": 0.35175817988957736,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": 0.12333333333333266,
+          "maximum_self_overlap_mm": 0.0,
+          "self_contact_screen_pass": true,
+          "maximum_floor_penetration_mm": 6.929583135287915e-05,
+          "ground_normal_impulse_Ns": 4.4749400121984816e-08,
+          "self_normal_impulse_Ns": 0.0,
+          "flight_intervals_s": [
+            [
+              0.0006479999999999999,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        },
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 4e-06,
+          "delta_com_x_mm": -0.0031363334114056264,
+          "delta_com_z_mm": 0.00802390671466311,
+          "maximum_upward_com_speed_m_s": 0.010964021083836558,
+          "maximum_strain_proxy": 0.3517638825066599,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": 0.12333333333333282,
+          "maximum_self_overlap_mm": 0.0,
+          "self_contact_screen_pass": true,
+          "maximum_floor_penetration_mm": 6.938560064752449e-05,
+          "ground_normal_impulse_Ns": 4.473520851837095e-08,
+          "self_normal_impulse_Ns": 0.0,
+          "flight_intervals_s": [
+            [
+              0.0006439999999999999,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "hardening12": 1.0,
+      "hardening_actual": 4.0,
+      "static": {
+        "gradient_norm_scaled": 2.365038466008331e-11,
+        "optimizer_reported_norm_scaled": 2.365038466008331e-11,
+        "max_ground_penetration_mm": 5.492478943888517e-05,
+        "max_self_overlap_mm": 0.0,
+        "min_self_clearance_mm": 0.11905022017267274,
+        "max_hinge_deg": 19.12234656921239,
+        "bending_strain_proxy": 0.2002487450041187,
+        "bending_screen_pass": false,
+        "friction_bound_pass": true,
+        "normal_force_N": 6.440743089520607e-05,
+        "stationary_screen_pass": true,
+        "self_contact_screen_pass": true,
+        "self_contact_force_magnitude_N_generalized": 0.0,
+        "total_energy_J": -4.684484351373039e-07
+      },
+      "optimizer": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+        "optimizer_iterations": 315,
+        "polish_success": true,
+        "polish_message": "`xtol` termination condition is satisfied.",
+        "energy_J": -4.684484351373039e-07,
+        "fixed_node0_x_m": 0.0,
+        "equilibrium_gradient_norm_scaled": 2.365038466008331e-11,
+        "max_free_coordinate_force_residual_N_or_Nm": 2.2142118867585214e-16,
+        "required_horizontal_stiction_N": 1.7903360402851364e-06,
+        "available_friction_bound_N": 2.2542600813322124e-05,
+        "required_stiction_within_bound": true,
+        "max_penetration_mm": 5.492478943888517e-05,
+        "total_normal_reaction_N": 6.440743089520607e-05,
+        "max_free_acceleration_unconstrained_m_s2_or_rad_s2": 367043.7484883024,
+        "max_hinge_angle_deg": 19.122346569212386,
+        "max_bending_outer_fiber_strain_proxy": 0.2002487450041187
+      },
+      "dynamics": [
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 2e-06,
+          "delta_com_x_mm": -0.010861616985781506,
+          "delta_com_z_mm": -0.016184866309168423,
+          "maximum_upward_com_speed_m_s": 0.0005635847884151741,
+          "maximum_strain_proxy": 0.3528593837617046,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": 0.11009906918368863,
+          "maximum_self_overlap_mm": 0.0,
+          "self_contact_screen_pass": true,
+          "maximum_floor_penetration_mm": 7.691290175048152e-05,
+          "ground_normal_impulse_Ns": 1.849738379801605e-08,
+          "self_normal_impulse_Ns": 0.0,
+          "flight_intervals_s": [
+            [
+              0.00053,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        },
+        {
+          "case": "rapid_switch",
+          "duration_s": 0.002,
+          "dt_s": 1e-06,
+          "delta_com_x_mm": -0.010857897272741751,
+          "delta_com_z_mm": -0.016182990882502787,
+          "maximum_upward_com_speed_m_s": 0.0005647314710608784,
+          "maximum_strain_proxy": 0.35286012585455684,
+          "strain_limit_screen": 0.15,
+          "strain_screen_pass": false,
+          "minimum_self_clearance_mm": 0.11009901391977235,
+          "maximum_self_overlap_mm": 0.0,
+          "self_contact_screen_pass": true,
+          "maximum_floor_penetration_mm": 7.691770021484175e-05,
+          "ground_normal_impulse_Ns": 1.8467805923852765e-08,
+          "self_normal_impulse_Ns": 0.0,
+          "flight_intervals_s": [
+            [
+              0.000529,
+              0.002
+            ]
+          ],
+          "numerical_liftoff": true,
+          "physically_validated_jump": false,
+          "obstacle_traversal": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Uncalibrated material and contact",
+    "Fixed arc exclusion may miss local folding",
+    "Pair-count normalization heuristic; not certified contact convergence",
+    "No obstacle or physical validation"
+  ]
+}

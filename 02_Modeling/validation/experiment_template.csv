@@ -1,0 +1,4 @@
+trial_id,video_file,date,strip_length_mm_reference,strip_width_mm_reference,strip_thickness_mm_reference,x_command_us,y_command_us,rotor_command_us,magnet_angle_deg_manual,magnet_center_x_mm,magnet_center_z_mm,magnet_to_strip_gap_mm,tip_x_mm_measured,tip_z_mm_measured,displacement_mm_measured,tip_x_mm_predicted,tip_z_mm_predicted,displacement_mm_predicted,measurement_notes
+T01,,,3.7,1.5,0.185,,,,,,,,,,,,,,
+T02,,,3.7,1.5,0.185,,,,,,,,,,,,,,
+T03,,,3.7,1.5,0.185,,,,,,,,,,,,,,

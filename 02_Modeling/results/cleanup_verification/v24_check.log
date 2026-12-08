@@ -1,0 +1,23 @@
+=== v0.24 READ-ONLY FRICTION / LOCOMOTION AUDIT ===
+States: 428  angle: 90.000000–450.000000°  baseline mu=0.35
+COM net X: +4.172159 mm
+DISPLACEMENT ATTRIBUTION (classified by destination state):
+  fixed_anchor_equilibria        signed_dx=+3.932687 mm abs_dx=3.932687 mm steps=384
+  prescribed_node0_sliding       signed_dx=+0.165155 mm abs_dx=0.165155 mm steps=26
+  support_transitions            signed_dx=+0.074317 mm abs_dx=0.074317 mm steps=17
+  attribution sum = +4.172159 mm
+Fixed-anchor maximum X-change at same anchor (non-sliding states): 1.6429e-07 µm
+Fixed anchor changes >0.5 µm: 0 []
+Sliding within-branch node0-X increments: count= 26 min= -8.378224005880108 max= -4.077417642214982 all_negative= True
+Sliding signed-force rows: 27 signed residual max= 0.0003200208222350037
+Sliding node0 positive signed normals: 27 / 27
+Sliding node12 sticking-cone feasible: 27 / 27
+Baseline cone fit passes: 428 / 428 max residual= 0.00032002082223500617
+  mu=0.25: force-refit pass 416/428; not full sensitivity
+  mu=0.35: force-refit pass 428/428; not full sensitivity
+  mu=0.45: force-refit pass 428/428; not full sensitivity
+  mu=0.6: force-refit pass 428/428; not full sensitivity
+LIMITATIONS: forces post-fit only; no coupled dynamics, no work/dissipation balance, no full-cycle parameter re-solves.
+WARNING: fixed anchor does not imply no COM translation; deformation changes COM with anchor held fixed.
+WARNING: motion attribution depends on interval classification; sliding/transition edge contributions are separated.
+SAVED: results/cleanup_verification

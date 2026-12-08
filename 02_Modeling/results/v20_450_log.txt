@@ -1,0 +1,92 @@
+v0.20 TRAJECTORY GEOMETRY EXPORT | v0.19 physics unchanged | NOT ROLLING
+REFERENCE v0.18 REPLAY (in memory; previous CSV preserved):
+  EVENT bracket [367.609375, 367.613281] trial=367.611328° signedN11=-0.019279uN signedN10=+66.301694uN gap10=-0.000000um signedres=2.592e-06
+  TRANSFER 11->10 reset=9.6974e-13um jump=0.0177348um N10=+66.283uN N11=+0.000uN cone=2.758e-06 candidate=True
+  378.000 deg node11 gap=+92.0552um N10=+18.783uN cone=2.133e-06 candidate=True
+  378.500 deg node11 gap=+93.6327um N10=+7.758uN cone=6.148e-06 candidate=True
+  379.000 deg node11 gap=+95.2035um N10=+0.000uN cone=3.525e-03 candidate=False
+  STOP: node10-supported mode failed acceptance screen
+EVENT 10->9 [378.851562, 378.855469] at 378.853516° incoming signedN10=-0.0062uN signedN9=+73.660uN signedres=1.17e-06
+TRANSFER 10->9 reset=4.316e-11um jump=0.00102413um N9=+73.654uN cone=3.424e-06 candidate=True
+379.000° anchor=9 N=+73.773uN near=[] signedN=+nanuN cone=3.278e-06 candidate=True
+380.000° anchor=9 N=+74.591uN near=[] signedN=+nanuN cone=5.543e-08 candidate=True
+381.000° anchor=9 N=+75.426uN near=[] signedN=+nanuN cone=1.089e-07 candidate=True
+382.000° anchor=9 N=+76.276uN near=[] signedN=+nanuN cone=5.708e-07 candidate=True
+383.000° anchor=9 N=+77.139uN near=[] signedN=+nanuN cone=7.742e-08 candidate=True
+384.000° anchor=9 N=+78.013uN near=[] signedN=+nanuN cone=1.130e-07 candidate=True
+385.000° anchor=9 N=+78.897uN near=[] signedN=+nanuN cone=1.486e-06 candidate=True
+386.000° anchor=9 N=+79.790uN near=[] signedN=+nanuN cone=3.297e-07 candidate=True
+387.000° anchor=9 N=+80.689uN near=[] signedN=+nanuN cone=8.390e-08 candidate=True
+388.000° anchor=9 N=+81.594uN near=[] signedN=+nanuN cone=7.501e-08 candidate=True
+389.000° anchor=9 N=+82.503uN near=[] signedN=+nanuN cone=1.001e-07 candidate=True
+390.000° anchor=9 N=+83.414uN near=[] signedN=+nanuN cone=1.223e-07 candidate=True
+391.000° anchor=9 N=+84.327uN near=[] signedN=+nanuN cone=5.447e-08 candidate=True
+392.000° anchor=9 N=+85.240uN near=[] signedN=+nanuN cone=8.702e-08 candidate=True
+393.000° anchor=9 N=+86.153uN near=[] signedN=+nanuN cone=4.043e-07 candidate=True
+394.000° anchor=9 N=+87.063uN near=[8] signedN=+87.063uN cone=1.343e-06 candidate=True
+395.000° anchor=9 N=+71.084uN near=[8] signedN=+71.084uN cone=3.099e-07 candidate=True
+396.000° anchor=9 N=+55.065uN near=[8] signedN=+55.065uN cone=8.717e-08 candidate=True
+397.000° anchor=9 N=+39.221uN near=[8] signedN=+39.221uN cone=1.334e-07 candidate=True
+398.000° anchor=9 N=+23.549uN near=[8] signedN=+23.549uN cone=6.579e-08 candidate=True
+399.000° anchor=9 N=+8.049uN near=[8] signedN=+8.049uN cone=6.303e-08 candidate=True
+400.000° anchor=9 N=+0.000uN near=[8] signedN=-7.284uN cone=6.454e-03 candidate=False
+EVENT 9->8 [399.523438, 399.527344] at 399.525391° incoming signedN9=-0.0284uN signedN8=+91.547uN signedres=3.20e-06
+TRANSFER 9->8 reset=6.50521e-13um jump=0.0173326um N8=+91.518uN cone=1.003e-06 candidate=True
+400.000° post-transfer anchor=8 cone=1.994e-07
+401.000° anchor=8 N=+92.749uN near=[] signedN=+nanuN cone=9.747e-08 candidate=True
+402.000° anchor=8 N=+93.573uN near=[] signedN=+nanuN cone=1.115e-07 candidate=True
+403.000° anchor=8 N=+94.388uN near=[] signedN=+nanuN cone=6.529e-07 candidate=True
+404.000° anchor=8 N=+95.191uN near=[] signedN=+nanuN cone=2.557e-06 candidate=True
+405.000° anchor=8 N=+95.984uN near=[] signedN=+nanuN cone=2.039e-07 candidate=True
+406.000° anchor=8 N=+96.765uN near=[] signedN=+nanuN cone=1.174e-07 candidate=True
+407.000° anchor=8 N=+97.534uN near=[] signedN=+nanuN cone=9.637e-08 candidate=True
+408.000° anchor=8 N=+98.290uN near=[] signedN=+nanuN cone=3.204e-07 candidate=True
+409.000° anchor=8 N=+99.032uN near=[] signedN=+nanuN cone=5.934e-07 candidate=True
+410.000° anchor=8 N=+99.760uN near=[] signedN=+nanuN cone=3.410e-07 candidate=True
+411.000° anchor=8 N=+100.474uN near=[] signedN=+nanuN cone=2.887e-07 candidate=True
+412.000° anchor=8 N=+101.172uN near=[] signedN=+nanuN cone=7.757e-08 candidate=True
+413.000° anchor=8 N=+101.855uN near=[] signedN=+nanuN cone=6.319e-07 candidate=True
+414.000° anchor=8 N=+102.522uN near=[] signedN=+nanuN cone=5.839e-07 candidate=True
+415.000° anchor=8 N=+103.172uN near=[] signedN=+nanuN cone=1.488e-07 candidate=True
+416.000° anchor=8 N=+103.805uN near=[] signedN=+nanuN cone=2.291e-07 candidate=True
+417.000° anchor=8 N=+104.421uN near=[] signedN=+nanuN cone=5.511e-08 candidate=True
+418.000° anchor=8 N=+105.019uN near=[] signedN=+nanuN cone=8.310e-08 candidate=True
+419.000° anchor=8 N=+105.599uN near=[] signedN=+nanuN cone=1.248e-07 candidate=True
+420.000° anchor=8 N=+106.161uN near=[] signedN=+nanuN cone=5.786e-08 candidate=True
+421.000° anchor=8 N=+106.704uN near=[] signedN=+nanuN cone=6.788e-08 candidate=True
+422.000° anchor=8 N=+107.227uN near=[] signedN=+nanuN cone=7.973e-08 candidate=True
+423.000° anchor=8 N=+107.731uN near=[] signedN=+nanuN cone=1.118e-07 candidate=True
+424.000° anchor=8 N=+108.216uN near=[] signedN=+nanuN cone=3.749e-07 candidate=True
+425.000° anchor=8 N=+108.680uN near=[] signedN=+nanuN cone=2.615e-07 candidate=True
+426.000° anchor=8 N=+109.124uN near=[] signedN=+nanuN cone=3.010e-07 candidate=True
+427.000° anchor=8 N=+109.547uN near=[] signedN=+nanuN cone=2.330e-06 candidate=True
+428.000° anchor=8 N=+109.950uN near=[] signedN=+nanuN cone=1.175e-07 candidate=True
+429.000° anchor=8 N=+110.331uN near=[] signedN=+nanuN cone=4.567e-08 candidate=True
+430.000° anchor=8 N=+110.692uN near=[] signedN=+nanuN cone=1.015e-07 candidate=True
+431.000° anchor=8 N=+111.031uN near=[] signedN=+nanuN cone=1.563e-07 candidate=True
+432.000° anchor=8 N=+111.348uN near=[] signedN=+nanuN cone=1.581e-06 candidate=True
+433.000° anchor=8 N=+111.644uN near=[] signedN=+nanuN cone=9.335e-07 candidate=True
+434.000° anchor=8 N=+107.740uN near=[7] signedN=+107.740uN cone=1.311e-07 candidate=True
+435.000° anchor=8 N=+97.791uN near=[7] signedN=+97.791uN cone=6.907e-08 candidate=True
+436.000° anchor=8 N=+87.860uN near=[7] signedN=+87.860uN cone=1.014e-07 candidate=True
+437.000° anchor=8 N=+77.949uN near=[7] signedN=+77.949uN cone=7.765e-08 candidate=True
+438.000° anchor=8 N=+68.054uN near=[7] signedN=+68.054uN cone=1.190e-07 candidate=True
+439.000° anchor=8 N=+58.177uN near=[7] signedN=+58.177uN cone=8.708e-08 candidate=True
+440.000° anchor=8 N=+48.317uN near=[7] signedN=+48.317uN cone=9.691e-08 candidate=True
+441.000° anchor=8 N=+38.472uN near=[7] signedN=+38.472uN cone=6.128e-08 candidate=True
+442.000° anchor=8 N=+28.643uN near=[7] signedN=+28.643uN cone=1.747e-07 candidate=True
+443.000° anchor=8 N=+18.829uN near=[7] signedN=+18.829uN cone=1.811e-07 candidate=True
+444.000° anchor=8 N=+9.029uN near=[7] signedN=+9.029uN cone=9.328e-08 candidate=True
+445.000° anchor=8 N=+0.000uN near=[7] signedN=-0.756uN cone=5.492e-04 candidate=False
+EVENT 8->7 [444.921875, 444.925781] at 444.923828° incoming signedN8=-0.0113uN signedN7=+113.070uN signedres=1.91e-07
+TRANSFER 8->7 reset=4.33681e-13um jump=0.00557336um N7=+113.058uN cone=9.089e-08 candidate=True
+445.000° post-transfer anchor=7 cone=1.099e-07
+446.000° anchor=7 N=+113.034uN near=[] signedN=+nanuN cone=7.689e-08 candidate=True
+447.000° anchor=7 N=+112.989uN near=[] signedN=+nanuN cone=1.372e-07 candidate=True
+448.000° anchor=7 N=+112.920uN near=[] signedN=+nanuN cone=1.479e-07 candidate=True
+449.000° anchor=7 N=+112.829uN near=[] signedN=+nanuN cone=1.083e-07 candidate=True
+450.000° anchor=7 N=+112.715uN near=[] signedN=+nanuN cone=6.258e-08 candidate=True
+GEOMETRY: 75 accepted states from 378.853516 to 450.000000 deg
+COM DELTA OVER EXPORTED INTERVAL: dx=+0.553789 mm dz=-0.027834 mm (not 90-to-450 full-cycle displacement)
+SAVED v20 state/event and geometry/summary CSVs | Accepted events: 3
+LIMITATION: only final interval exported; prior 90-to-378 deg trajectory is missing; NOT rolling.

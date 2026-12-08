@@ -1,0 +1,24 @@
+=== v0.23 LOCAL CONSTRAINED EQUILIBRIUM RE-SOLVES ===
+Angle 260°, fixed support material fraction 1/12, x=2.437190 mm
+  mesh 12: solved=True gap=+0µm COMdiff=-0.00µm clearance=183.630µm
+  mesh 24: solved=True gap=-7.91e-12µm COMdiff=+4.50µm clearance=200.939µm
+  young_pa 0.9×: solved=True COMdiff=-6.69µm clearance=144.029µm
+  young_pa 1.1×: solved=True COMdiff=+8.11µm clearance=229.366µm
+  magnetization_a_m 0.9×: solved=True COMdiff=+8.36µm clearance=231.470µm
+  magnetization_a_m 1.1×: solved=True COMdiff=-6.14µm clearance=147.871µm
+Angle 262°, fixed support material fraction 1/12, x=2.437190 mm
+  mesh 12: solved=True gap=+0µm COMdiff=+0.00µm clearance=183.374µm
+  mesh 24: solved=True gap=-2.71e-14µm COMdiff=+2.42µm clearance=192.299µm
+  young_pa 0.9×: solved=True COMdiff=-7.94µm clearance=141.512µm
+  young_pa 1.1×: solved=True COMdiff=+8.38µm clearance=228.724µm
+  magnetization_a_m 0.9×: solved=True COMdiff=+8.66µm clearance=230.871µm
+  magnetization_a_m 1.1×: solved=True COMdiff=-6.72µm clearance=146.986µm
+Angle 264°, fixed support material fraction 1/12, x=2.437190 mm
+  mesh 12: solved=True gap=+0µm COMdiff=+0.00µm clearance=183.502µm
+  mesh 24: solved=True gap=-5.15e-13µm COMdiff=+0.19µm clearance=184.618µm
+  young_pa 0.9×: solved=True COMdiff=-8.22µm clearance=142.034µm
+  young_pa 1.1×: solved=True COMdiff=+8.66µm clearance=228.531µm
+  magnetization_a_m 0.9×: solved=True COMdiff=+8.97µm clearance=230.722µm
+  magnetization_a_m 1.1×: solved=True COMdiff=-6.97µm clearance=147.393µm
+SAVED: results/v23_local/v23_local_resolves.csv
+LIMITATIONS: local re-solves only; nonmultiples of 12 change the material support station; not full-cycle mesh or parameter convergence.

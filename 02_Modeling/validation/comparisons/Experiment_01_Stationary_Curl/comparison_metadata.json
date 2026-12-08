@@ -1,0 +1,29 @@
+{
+  "video": "IMG_6054.MOV",
+  "requested_timestamp_s": 10.0,
+  "extracted_timestamp_s": 9.99625,
+  "assumption_magnet_stationary": true,
+  "north_pole_up": true,
+  "magnet_horizontal_alignment_measured": false,
+  "absolute_image_scale_calibrated": false,
+  "geometry_experimental_trace_method": "manual user click centerline, subject to perspective and occlusion",
+  "alignment": "arc-length normalization, centroid translation, best planar rotation, no reflection; reverse endpoint order allowed",
+  "model_segments": 32,
+  "model_magnet_angle_deg": 90,
+  "model_magnet_z_mm": -41.02,
+  "model_equilibrium_x_mm": 1.4931288181511653,
+  "model_max_height_mm": 1.3527030203671455,
+  "model_total_arclength_mm": 3.7000000000000015,
+  "experimental_trace_arclength_px": 148.53214839000808,
+  "shape_normalized_rmse": 0.06748256721606372,
+  "shape_rmse_units": "fraction of traced contour arc length",
+  "model_order_used": "reverse",
+  "number_clicked_points": 30,
+  "limitations": [
+    "Absolute height not measurable without scale",
+    "Unmatched physical magnet x position",
+    "Image through acrylic causes refraction/reflection",
+    "Manual clicked points uncertainty",
+    "Equilibrium of selected frame not independently confirmed"
+  ]
+}

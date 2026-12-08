@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Research archives
+_Archive/
+_Modeling_Cleanup_Backup_*/
+08_Final_Submission/
+*.zip
+
+# Raw experimental video
+*.MOV
+*.mov
+*.MP4
+*.mp4
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# User-generated simulator runs
+04_Obstacle_Traversal/results/v30_*/
+04_Obstacle_Traversal/figures/v30_*/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local website backup
+.local_backup/

@@ -1,0 +1,4 @@
+condition,spin_command_us,voltage_V,five_revolutions_s,rpm_from_calibration,nominal_period_s,preliminary_projected_feature_displacement_mm,displacement_status,model_predicted_COM_dx_mm,percent_error_valid
+01 / Slow,1625,5,50.0,6.0,10.0,20.81759,HIGH - camera moved,4.172158692140321,NO - mismatched measurement and phase
+02 / Medium,1650,5,35.0,8.571429,7.0,2.46733,UNCERTIFIED,4.172158692140321,NO - mismatched measurement and phase
+03 / Fast,1700,5,20.35,14.742015,4.07,5.35387,UNCERTIFIED,4.172158692140321,NO - mismatched measurement and phase

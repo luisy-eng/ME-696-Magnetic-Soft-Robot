@@ -1,0 +1,29 @@
+{
+  "condition": "Condition_01",
+  "spin_us": 1625,
+  "voltage_v": 5,
+  "nominal_rpm": 6.0,
+  "start_s": 1.5,
+  "end_s": 11.5,
+  "strip_start_px": [
+    675.6,
+    1998.6
+  ],
+  "strip_end_px": [
+    1147.0,
+    2149.6
+  ],
+  "rim_diameter_mm": 59.66,
+  "calibrated_major_px": 1418.5758056640625,
+  "calibration": "C01 v02 dish ellipse at 2s; single major-axis length scale; assumes unchanged camera scale",
+  "camera_registration": false,
+  "phase_verified": false,
+  "result_status": "preliminary_uncertified",
+  "warning": "Projected tracked feature, not COM X. Camera moves; scale is from different frame; nominal rotor period not phase verified.",
+  "dx_px": 471.4,
+  "dy_px": 151.0,
+  "approx_mm_per_px": 0.04205626,
+  "approx_dx_mm": 19.82532,
+  "approx_dy_mm": 6.3505,
+  "approx_magnitude_mm": 20.81759
+}

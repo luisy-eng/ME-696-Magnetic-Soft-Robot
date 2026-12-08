@@ -1,9 +1,0 @@
-file,quantity,priority,notes
-stl/x_base.stl,1,REQUIRED,large; 220x198 mm; integrated X rail + DS X mounting
-stl/x_carriage.stl,1,REQUIRED,large; 182x172 mm; integrated Y rail + DS Y mounting
-stl/y_carriage.stl,1,REQUIRED,large; 138x146 mm; four integral stand risers
-stl/crank_adapter.stl,2,REQUIRED*,two original horn interfaces; use only if stock horns need adapters
-stl/foot.stl,4,CONDITIONAL,print if no stable rigid elevated support / standoffs
-stl/guide_fit_base.stl,1,TEST RECOMMENDED,test 45 degree guide clearance first
-stl/guide_fit_slider.stl,1,TEST RECOMMENDED,mate to guide fit base
-stl/motor_fit_coupon.stl,1,TEST RECOMMENDED,verify body and mounting ear hole pattern first

@@ -1,0 +1,32 @@
+{
+  "model": "Hu S4A dynamic obstacle extension",
+  "segments": 24,
+  "dt_s": 1e-06,
+  "duration_s": 0.1,
+  "obstacle_mm": [
+    2.5281648125088485,
+    1.0,
+    1.85
+  ],
+  "field_off_ms": 37.0,
+  "initial_gap_mm": 1.8,
+  "peak_com_rise_mm": 6.161559271623865,
+  "final_dx_mm": 7.843743605036585,
+  "sampled_clearance_lower_bound_mm": 0.6100123407784819,
+  "peak_ground_penetration_mm": 0.010748734456735406,
+  "peak_obstacle_penetration_mm": 0.0,
+  "peak_self_overlap_mm": 0.025388750900198324,
+  "first_full_crossing_s": 0.039958,
+  "far_side_ground_contact_s": 0.071702,
+  "final_entirely_beyond": true,
+  "final_com_speed_m_s": 0.06847352636752443,
+  "peak_strain_proxy": 0.5323826511963772,
+  "sampled_crossing_and_landing": true,
+  "certified": false,
+  "limitations": [
+    "Uncalibrated contact and damping; high strain",
+    "Spatial clearance bound only at sampled times",
+    "No mesh/time convergence or settling verification",
+    "Uniform field, not supplied servo hardware"
+  ]
+}

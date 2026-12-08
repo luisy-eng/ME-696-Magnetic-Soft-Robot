@@ -1,0 +1,11 @@
+parameter,symbol,value_mm,uncertainty_mm,source,status,notes
+strip_length,L,3.7,,Hu et al Figure 1a,reference,not physically measured specimen
+strip_width,w,1.5,,Hu et al Figure 1a,reference,not physically measured specimen
+strip_thickness,t_strip,0.185,,Hu et al Figure 1a,reference,not physically measured specimen
+cube_side,a_cube,19.05,,nominal 3/4 inch N52 cube,nominal,verify magnet geometry
+assembly_span,H,27.84,,IMG_6033 caliper,ambiguous,do not use as actual magnet gap
+dish_edge,t_dish_edge,0.92,,IMG_6034 caliper,edge only,not established dish floor thickness
+large_acrylic_thickness,t_acrylic,,,,missing,measure at accessible edge
+dish_floor_thickness,t_dish_floor,,,,missing,measure floor rather than rim
+underside_plate_to_cube_center,h_under_to_center,,,,missing,priority side view with clear endpoints
+magnet_center_to_strip_support,d_center,,,,to calculate,not yet verified

@@ -1,0 +1,2 @@
+start_deg,end_deg,states,min_gap_um,max_sample_angle_step_deg,tail_seam_um,start_com_x_mm,end_com_x_mm,delta_com_x_mm,delta_com_z_mm,conditional_model,physics_certified,caveat
+90.0,450.0,664,-1.5635236703427646e-06,1.0,0.003528967744961063,0.40965348914793454,4.581812181288255,4.172158692140321,0.013021153857458168,True,False,Prescribed sliding/sticking branches; no validated rolling dynamics

@@ -1,0 +1,19 @@
+v0.19 AUTOMATIC ADJACENT TRANSFER SCREEN | NOT ROLLING
+REFERENCE v0.18 REPLAY (in memory; previous CSV preserved):
+  EVENT bracket [367.609375, 367.613281] trial=367.611328° signedN11=-0.019279uN signedN10=+66.301694uN gap10=-0.000000um signedres=2.592e-06
+  TRANSFER 11->10 reset=9.6974e-13um jump=0.0177348um N10=+66.283uN N11=+0.000uN cone=2.758e-06 candidate=True
+  378.000 deg node11 gap=+92.0552um N10=+18.783uN cone=2.133e-06 candidate=True
+  378.500 deg node11 gap=+93.6327um N10=+7.758uN cone=6.148e-06 candidate=True
+  379.000 deg node11 gap=+95.2035um N10=+0.000uN cone=3.525e-03 candidate=False
+  STOP: node10-supported mode failed acceptance screen
+EVENT 10->9 [378.851562, 378.855469] at 378.853516° incoming signedN10=-0.0062uN signedN9=+73.660uN signedres=1.17e-06
+TRANSFER 10->9 reset=4.316e-11um jump=0.00102413um N9=+73.654uN cone=3.424e-06 candidate=True
+379.000° anchor=9 N=+73.773uN near=[] signedN=+nanuN cone=3.278e-06 candidate=True
+379.500° anchor=9 N=+74.179uN near=[] signedN=+nanuN cone=1.670e-06 candidate=True
+380.000° anchor=9 N=+74.591uN near=[] signedN=+nanuN cone=1.138e-06 candidate=True
+380.500° anchor=9 N=+75.006uN near=[] signedN=+nanuN cone=9.577e-07 candidate=True
+381.000° anchor=9 N=+75.426uN near=[] signedN=+nanuN cone=6.849e-07 candidate=True
+381.500° anchor=9 N=+75.849uN near=[] signedN=+nanuN cone=6.423e-08 candidate=True
+382.000° anchor=9 N=+76.276uN near=[] signedN=+nanuN cone=1.128e-07 candidate=True
+SAVED v19 state/event CSVs | Accepted events: 1
+LIMITATION: fixed-anchor quasi-static equilibria, post-fit Coulomb cones; NOT physical rolling.

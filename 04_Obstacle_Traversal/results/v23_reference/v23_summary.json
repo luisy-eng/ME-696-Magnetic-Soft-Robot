@@ -1,0 +1,86 @@
+{
+  "model": "Hu S4.9 conditional straight jump; not directional or traversal",
+  "mass_mg": 1.9097549999999996,
+  "EI_N_m2": 6.68777890625e-11,
+  "trace": "manual approximate last displayed ground-contact frame 827, supplementary video S5 (MOESM6); zero-based decoded index",
+  "smoothing": 8.0,
+  "reference_case": {
+    "B_mT": 18.9,
+    "magnetic_work_nJ": 385.12975965602845,
+    "bending_energy_nJ": 22.070103584340462,
+    "available_energy_nJ": 363.05965607168804,
+    "Hmax_mm": 19.378998485656716,
+    "ideal_vz_m_s": 0.6166165342322445
+  },
+  "shape_sensitivity": [
+    {
+      "smoothing": 0,
+      "B_mT": 18.9,
+      "magnetic_work_nJ": 393.2775906329999,
+      "bending_energy_nJ": 58.38630583850934,
+      "available_energy_nJ": 334.89128479449056,
+      "Hmax_mm": 17.87545818533637,
+      "ideal_vz_m_s": 0.5922132129531557
+    },
+    {
+      "smoothing": 8,
+      "B_mT": 18.9,
+      "magnetic_work_nJ": 385.12975965602845,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 363.05965607168804,
+      "Hmax_mm": 19.378998485656716,
+      "ideal_vz_m_s": 0.6166165342322445
+    },
+    {
+      "smoothing": 25,
+      "B_mT": 18.9,
+      "magnetic_work_nJ": 387.59029367759683,
+      "bending_energy_nJ": 20.679622913344744,
+      "available_energy_nJ": 366.9106707642521,
+      "Hmax_mm": 19.584553706809416,
+      "ideal_vz_m_s": 0.6198781684553835
+    }
+  ],
+  "fixed_shape_sweep": [
+    {
+      "B_mT": 13.5,
+      "magnetic_work_nJ": 275.0926854685918,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 253.0225818842514,
+      "Hmax_mm": 13.505560723066603,
+      "ideal_vz_m_s": 0.5147612081213645
+    },
+    {
+      "B_mT": 16.0,
+      "magnetic_work_nJ": 326.0357753701829,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 303.96567178584246,
+      "Hmax_mm": 16.22474487241388,
+      "ideal_vz_m_s": 0.5642069606064429
+    },
+    {
+      "B_mT": 18.5,
+      "magnetic_work_nJ": 376.97886527177394,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 354.9087616874335,
+      "Hmax_mm": 18.943929021761154,
+      "ideal_vz_m_s": 0.6096555481638414
+    },
+    {
+      "B_mT": 21.0,
+      "magnetic_work_nJ": 427.921955173365,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 405.8518515890246,
+      "Hmax_mm": 21.663113171108428,
+      "ideal_vz_m_s": 0.6519434641264128
+    },
+    {
+      "B_mT": 23.5,
+      "magnetic_work_nJ": 478.8650450749561,
+      "bending_energy_nJ": 22.070103584340462,
+      "available_energy_nJ": 456.79494149061566,
+      "Hmax_mm": 24.382297320455702,
+      "ideal_vz_m_s": 0.6916506874335779
+    }
+  ]
+}

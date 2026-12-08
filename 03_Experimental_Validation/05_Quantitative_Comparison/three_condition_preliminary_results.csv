@@ -1,0 +1,4 @@
+condition,spin_us,rpm,nominal_period_s,projected_displacement_mm,measurement_limitation
+1,1625,6.0,10.0,20.81759,High camera-motion uncertainty
+2,1650,8.571428571428571,7.0,2.46733,Uncertified projected displacement
+3,1700,14.74201474201474,4.07,5.35387,Uncertified projected displacement

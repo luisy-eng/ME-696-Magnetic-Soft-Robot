@@ -1,0 +1,12 @@
+{
+  "video": "03_Experimental_Validation/02_Experimental_Data/Condition_01/IMG_6065.MOV",
+  "fps": 119.95022812111158,
+  "source_width_px": 2160,
+  "source_height_px": 3840,
+  "sampled_count": 20,
+  "tracked_count": 17,
+  "calibration_mm_per_pixel": null,
+  "notes": "Manual image feature coordinates; top-down projected 2D; not automatically center of mass. Angle phase not calibrated.",
+  "first_to_last_dx_px": 366.90200000000004,
+  "first_to_last_dy_px": 85.49200000000019
+}

@@ -1,9 +1,0 @@
-metric,v03_modular,v04_lite,note
-required count incl four feet,21,9,four printed feet on both stages
-required count without feet,17,5,four alternative stable supports in both cases
-largest flat part X mm,240,220,Bambu X1C build nominal 256mm
-largest flat part Y mm,226,198,
-solid mesh volume incl feet cm3,1092.3,921.1,"solid geometric material, not slicer filament consumption"
-solid mesh volume without feet cm3,1005.2,834.2,"solid geometric material, not slicer filament consumption"
-separate runners or cap rails,8,0,integrated capture rails may be harder to service
-separate servo mounting cassettes,2,0,direct mounts need servo fit test

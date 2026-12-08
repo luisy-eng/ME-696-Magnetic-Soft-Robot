@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: me696-magnetic-soft-robot
-    runtime: python
-    plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: python -m web3d.server --host 0.0.0.0 --no-browser
-    healthCheckPath: /api/health

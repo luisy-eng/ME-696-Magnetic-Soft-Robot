@@ -1,0 +1,14 @@
+Running independent v0.21 early-stage solver in isolated folder: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v23_angular_05/isolated_replay
+COMMAND: /Users/luis_ceng/anaconda3/bin/python3 /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v23_angular_05/isolated_replay/model/full_cycle_reconstruction_v21.py --tail-csv results/v20_geometry_states.csv --early-step-deg 0.5
+early_step_deg: 0.5
+baseline_geometry_states: 428
+rerun_geometry_states: 664
+baseline_delta_com_x_mm: 4.172158692140321
+rerun_delta_com_x_mm: 4.172158692140321
+full_cycle_delta_difference_mm: 0.0
+early_phase_max_abs_com_x_difference_um: 0.0059068044684362775
+early_phase_rms_com_x_difference_um: 0.0004831317586553495
+fully_independent_tail: False
+full_cycle_mesh_converged: False
+SAVED: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v23_angular_05/v23_angular_summary.csv /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v23_angular_05/v23_angular_comparison.csv
+NOTE: early-phase step convergence only; later phases share original tail and step policies.

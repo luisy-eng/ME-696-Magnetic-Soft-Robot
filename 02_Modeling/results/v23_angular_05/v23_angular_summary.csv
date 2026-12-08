@@ -1,0 +1,11 @@
+metric,value
+early_step_deg,0.5
+baseline_geometry_states,428
+rerun_geometry_states,664
+baseline_delta_com_x_mm,4.172158692140321
+rerun_delta_com_x_mm,4.172158692140321
+full_cycle_delta_difference_mm,0.0
+early_phase_max_abs_com_x_difference_um,0.0059068044684362775
+early_phase_rms_com_x_difference_um,0.0004831317586553495
+fully_independent_tail,False
+full_cycle_mesh_converged,False

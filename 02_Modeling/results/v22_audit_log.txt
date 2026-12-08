@@ -1,0 +1,36 @@
+=== ME696 v0.22 READ-ONLY CONSISTENCY AUDIT ===
+states: 428
+start_angle_deg: 90.0
+end_angle_deg: 450.0
+com_delta_x_mm: 4.172158692140321
+com_delta_z_mm: 0.01302115385745839
+max_com_reconstruction_error_um: 1.7901808365247238e-12
+minimum_centerline_clearance_um: 183.3742093180703
+closest_pair: 0-11
+closest_pair_angle_deg: 262.0
+centerline_intersection_states: 0
+below_nominal_thickness_states: 12
+min_floor_gap_um: -1.4192556574421644e-06
+max_segment_length_error_um: 1.4432899320127035e-12
+max_corresponding_node_step_um: 61.303683992686196
+max_node_step_at_angle_deg: 186.0
+negative_angle_step_count: 0
+elastic_energy_nJ_min: 165.3511406430413
+elastic_energy_nJ_max: 255.29859196246468
+magnetic_energy_nJ_min: -1345.8284114949895
+magnetic_energy_nJ_max: -626.2629339378232
+gravity_energy_nJ_min: 11.733546944799977
+gravity_energy_nJ_max: 15.827727674914225
+total_potential_nJ_start: -1091.6105498512034
+total_potential_nJ_end: -1083.4944928406512
+no_work_balance_available: True
+friction_coeff_assumed: 0.35
+friction_force_history_available: False
+finite_thickness_collision_certified: False
+mesh_convergence_tested: False
+parameter_sensitivity_tested: False
+rolling_physics_validated: False
+WARNING: nonlocal clearance tests centerline segments >=3 apart; not full finite-thickness shell collision.
+WARNING: potential components are state functions, NOT an energy/work dissipation balance.
+WARNING: friction coefficient and material/magnet parameters are assumed; no mesh convergence tested.
+SAVED: results/v22_consistency_states.csv results/v22_consistency_summary.csv

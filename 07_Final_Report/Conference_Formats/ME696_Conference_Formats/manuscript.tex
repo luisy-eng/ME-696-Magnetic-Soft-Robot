@@ -1,0 +1,156 @@
+% Shared technical manuscript for ME 696 course report.
+% This is not a NeurIPS or IEEE conference submission.
+\begin{abstract}
+A rotating permanent-magnet platform with horizontal X--Y positioning was constructed to actuate a millimeter-scale magnetic soft strip. We report the stage architecture, a reduced-order quasi-static magnetoelastic model, command-level rotor-speed measurements at three actuation settings, and an obstacle-constrained numerical study. A prescribed-contact rolling candidate predicts a center-of-mass (COM) displacement of $4.172\,\mathrm{mm}$ over a modeled $360^\circ$ rotation. Its contact mechanics and experimental accuracy remain unverified. The three filmed trials yield preliminary camera-projected feature displacements, not phase-matched COM measurements. For a $1.850\,\mathrm{mm}$ step ($10$ nominal strip thicknesses), obstacle-aware continuation generated 305 accepted increments, but only $0.219\,\mathrm{mm}$ forward COM motion and no completed crossing. An interactive website replays the two computed trajectories. This report separates supported numerical findings from unresolved validation and graduate-level refinement requirements.
+\end{abstract}
+
+\section{Introduction and Objectives}\label{sec:intro}
+Remote magnetic actuation permits compliant structures to deform without onboard motors or power electronics. Small, magnetically programmed soft robots have exhibited multiple locomotion modes~\cite{hu2018}. Our course project examines whether a rotating permanent magnet, mounted on a low-cost X--Y actuator stage, can reproduce controlled bending and translational behavior of a supplied magnetic strip and whether a reduced-order physical model can characterize the observed motion.
+
+The required work encompasses a functional actuation system; a physically justified, numerically checked model; comparison with measured data under at least three actuation conditions; complete \emph{simulated} traversal of a step of height $h\geq10t$; an interactive website; and a reproducible technical package~\cite{course2026}. The graduate ME~696 standard additionally requires identifying a baseline limitation, implementing a justified refinement, quantifying its effect on \emph{prediction accuracy}, and critically explaining its performance. These criteria provide the framework for reporting both achievements and gaps.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/cad_isometric_x_y_stage_assembly.png}
+\caption{Design visualization of the student-developed X--Y magnet-positioning stage. Illustration is not proof of the final as-built dimensions.}\label{fig:stage}
+\end{figure}
+
+\section{Actuation System and Fabrication}\label{sec:hardware}
+The specimen remains on a stationary acrylic support in a transparent dish; the \emph{magnet}, rather than the sample platform, translates in X and Y. The rotating actuator carries a nominal $19.05\,\mathrm{mm}$ N52 cube below the sample plane. Two DS3245SG position servos command X and Y stage coordinates (Arduino Uno R3 pins D9/D10), and an INJORA INJS035-360 continuous-rotation servo rotates the cube (D11). The controller sends servo-pulse commands, which are neither direct measurements of stage displacement nor magnetic-pole phase. The tested supply was nominally $5\,\mathrm{V}$.
+
+\begin{table}[t]\centering\caption{Nominal mechanical and physical model parameters. Unmeasured entries are assumptions, not new specimen measurements.}\label{tab:params}
+\begin{tabular}{@{}ll@{}}\toprule
+Parameter & Nominal value \\\midrule
+Strip length $L$ & $3.7\,\mathrm{mm}$ \\
+Strip width $w$ & $1.5\,\mathrm{mm}$ \\
+Strip thickness $t$ & $0.185\,\mathrm{mm}$ \\
+Elastic modulus $E$ & $84.5\,\mathrm{kPa}$ (assumed) \\
+Magnetization $M$ & $62\,\mathrm{kA/m}$ (assumed) \\
+Density $\rho$ & $1800\,\mathrm{kg/m^3}$ (assumed) \\
+Friction coefficient $\mu$ & $0.35$ (assumed) \\
+Link count $N$ & $12$ in the adopted baseline \\
+Magnet--sample vertical gap & $41.02\,\mathrm{mm}$ (estimated) \\
+Dish outside diameter & $59.66\,\mathrm{mm}$ (measured) \\\bottomrule
+\end{tabular}\end{table}
+
+The vertical center-to-specimen-plane estimate combines $34.73\,\mathrm{mm}$ from magnet center to acrylic underside, $5.37\,\mathrm{mm}$ acrylic thickness, and an assumed $0.92\,\mathrm{mm}$ dish floor. Its total has not been independently verified. The supplied magnetic composite strip was not fabricated or magnetically characterized by the project team. Mechanical work included 3D-printed servo fixtures and X--Y stage supports; final CAD/STL revisions and firmware belong in the reproducibility package.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/xy_actual_parts_montage.png}
+\caption{Project-development montage of printed parts and stage hardware.}\label{fig:parts}
+\end{figure}
+
+\section{Physics-Based Magnetoelastic Model}\label{sec:model}
+The strip is approximated as a planar chain of $N=12$ inextensible segments of length $\Delta s=L/N$, parameterized by local tangent angles $\theta_i$:
+\begin{equation}
+\mathbf r_{i+1}-\mathbf r_i=\Delta s\begin{bmatrix}\cos\theta_i\\\sin\theta_i\end{bmatrix}.
+\label{eq:kinematics}
+\end{equation}
+With rectangular area moment $I=wt^3/12$, the discrete bending energy is
+\begin{equation}
+U_b=\frac{EI}{2\Delta s}\sum_{i=1}^{N-1}(\theta_{i+1}-\theta_i)^2.
+\label{eq:bend}
+\end{equation}
+The prescribed magnetization direction varies with arclength, $\beta(s)=2\pi s/L+\beta_0$. The magnetic energy is approximated by
+\begin{equation}
+U_m=-Mwt\Delta s\sum_{i=1}^{N}\mathbf u(\theta_i+\beta_i)\cdot\mathbf B(\mathbf r_{i,\mathrm{mid}}),
+\label{eq:mag}
+\end{equation}
+where $\mathbf u(\phi)=[\cos\phi,\sin\phi]^T$. For magnet-center separation vector $\mathbf R$ and dipole moment $\mathbf m$, the cube is approximated by
+\begin{equation}
+\mathbf B(\mathbf R)=\frac{\mu_0}{4\pi\|\mathbf R\|^3}\left[3(\mathbf m\cdot\hat{\mathbf R})\hat{\mathbf R}-\mathbf m\right].
+\label{eq:dipole}
+\end{equation}
+Quasi-static configurations minimize the discrete elastic and magnetic energies under geometry/support constraints. The model does not represent the full finite-cube field, experimentally identified material constants, velocity-dependent dissipation, or a dynamically determined rolling contact law. It therefore cannot predict the effect of rotor RPM on locomotion without additional mechanics.
+
+The saved v0.21 baseline sequence comprises 428 configurations over $90^\circ$--$450^\circ$ and predicts $\Delta x_{\mathrm{COM}}=+4.172\,\mathrm{mm}$. This is a \emph{conditional candidate trajectory}; prescribed support switches and sliding modes prevent interpreting it as experimentally validated force-consistent rolling.
+
+\section{Numerical Checks and Graduate-Level Refinement}\label{sec:numerics}
+The model archive includes repeatability checks, nonlocal centerline collision screening, mesh studies, local sensitivities, and a post-fit Coulomb-cone diagnostic. In v0.22, 428 modeled configurations passed a centerline-intersection test, while some nonlocal gaps approached the nominal strip thickness. The v0.24 friction screening passed its assumed post-fit cone but did not couple contact reactions to the equilibrium solve. These tests are diagnostic, not a complete verification of finite-thickness self-contact.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/v03_mesh_convergence.png}
+\caption{Selected static-equilibrium mesh comparison from the archived numerical study. Convergence of one benchmark is not convergence of the entire rolling trajectory.}\label{fig:mesh}
+\end{figure}
+
+Two physical/numerical refinements were attempted. First, a constrained static calculation was modified to permit horizontal equilibrium translation rather than prescribing $x=0$. In that benchmark, the optimized offset was $+1.513\,\mathrm{mm}$, accompanied by an approximately $3.52\times10^{-9}\,\mathrm J$ energy reduction (about $0.319\%$ of the fixed-position energy magnitude). Second, step nonpenetration constraints and alternative prescribed contact-support candidates were introduced. Continuation over $164.75^\circ$--$180^\circ$ then produced 305 accepted increments. The former quantifies sensitivity to an artificial constraint and the latter quantifies feasibility of \emph{sampled} contact poses; \textbf{neither is a measured improvement in predictive accuracy}. A separate static mesh benchmark gave an RMS shape difference of $0.001538\,\mathrm{mm}$ between 24 and 32 links and approximately $0.043\%$ relative energy difference; convergence was not established for all cases.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/v03_translation_comparison.png}
+\caption{Fixed-position versus horizontally relaxed static-equilibrium comparison. This is not experimentally measured locomotion.}\label{fig:translate}
+\end{figure}
+
+\section{Experimental Protocol and Three Actuation Conditions}\label{sec:experiment}
+The continuous servo was calibrated by timing five cube rotations at each pulse-width setting. Trials at $1625$, $1650$, and $1700\,\mathrm{\mu s}$ used nominal X/Y-neutral commands, the same approximate supply, and separate approximately $120$-fps phone videos. The counts give average rotor speed, not an encoder-derived pole-angle trajectory.
+
+\begin{table}[t]\centering\caption{Actuation settings and preliminary video-derived feature motion. Projected values are not robot COM measurements.}\label{tab:trials}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Condition & Pulse ($\mu$s) & 5 turns (s) & RPM & Projected (mm)\\\midrule
+C01 & 1625 & 50.00 & 6.000 & 20.818\\
+C02 & 1650 & 35.00 & 8.571 & 2.467\\
+C03 & 1700 & 20.35 & 14.742 & 5.354\\\bottomrule
+\end{tabular}\end{table}
+
+The projected displacements were read from manually selected strip features with a dish-based pixel scale. C01 is strongly contaminated by camera motion; C02/C03 also lack a stationary camera reference and reliable phase registration. Oblique phone imaging and non-coplanar features introduce parallax. Consequently, these values are neither signed center-of-mass X travel nor precisely matched one-cycle distances. \textbf{Dividing them by the predicted $4.172\,\mathrm{mm}$ to report percent errors would compare different physical quantities and would be invalid.} Three actuation conditions were recorded, but the rubric's matched quantitative prediction-error requirement remains unmet.
+
+To complete a defensible validation, film the centerline with a fixed orthogonal camera and fiducials in the strip plane, record magnet phase, compare matching phases and center-of-mass coordinates, and assess uncertainty over repeated trials. Because the current model is quasi-static, any speed-dependent prediction must be justified by new dynamic terms rather than inferred from the present solver.
+
+\section{Obstacle Contact: Required $h\geq10t$ Study}\label{sec:obstacle}
+For $t=0.185\,\mathrm{mm}$, the target height is $h=1.850\,\mathrm{mm}$. A rigid step from $x=2.00$ to $2.35\,\mathrm{mm}$ was placed into the contact analysis. A geometric screen found 196/428 baseline configurations intersecting the introduced obstacle, ruling out a simple overlay of the flat-ground trajectory as a valid traversal demonstration.
+
+Versions v0.3--v0.7 progressed from independent constrained equilibria to sampled nonpenetration, support-candidate search, adaptive angular continuation, and logging of full centerline coordinates. The accepted $164.75^\circ$--$180^\circ$ branch had 306 saved poses (including the seed), with first sampled zero clearance near $164.90^\circ$. Its prescribed main support subsequently remained on the lower floor (node 3). No positive normal reaction, contact complementarity, or Coulomb friction was certified.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/me696_actual_v07_geometry_motion.png}
+\caption{Actual computed v0.7 strip positions near the step and associated motion diagnostics. Robot shapes are not a successful obstacle crossing.}\label{fig:obstacle}
+\end{figure}
+
+\begin{table}[t]\centering\caption{v0.7 motion screening, from saved node coordinates.}\label{tab:obstacle}
+\begin{tabular}{@{}lr@{}}\toprule
+Metric & Result\\\midrule
+Accepted increments & 305 \\
+COM $\Delta X$ & $+0.2192\,\mathrm{mm}$ \\
+COM $\Delta Z$ & $+0.0707\,\mathrm{mm}$ \\
+Maximum estimated upper surface & $1.85087\,\mathrm{mm}$ \\
+Rear margin beyond far edge & $-1.7973\,\mathrm{mm}$ \\
+Complete crossing & No \\\bottomrule
+\end{tabular}\end{table}
+
+The apparent maximum strip surface is only $0.00087\,\mathrm{mm}$ above the nominal step, below the confidence justified by the sampled circular-thickness proxy. The rear edge remains $1.7973\,\mathrm{mm}$ short of crossing the far step edge. Thus the numerical experiment establishes local obstacle engagement but \textbf{does not meet the required complete simulated step traversal}. A compliant contact model with determined reaction forces, free translation, top-surface support and checked inter-frame collision would be needed.
+
+\section{Website and Reproducibility}\label{sec:website}
+The local website at \texttt{05\_Website/site} has Design, Fabrication, Modeling \& Simulation, Experiments, and Comparison sections. Its browser controls replay 428 baseline configurations or 306 computed obstacle-contact configurations with animation, scrubbing, stepping and reset. The visualizations present saved solver results: they do \emph{not} recompute equilibrium for arbitrary physical parameters. Public deployment and a final URL have not yet been confirmed; \textbf{the submission must add the deployed URL}.
+
+The project archive separates frozen model code/results, three experimental condition videos and measurement screening tables, versioned obstacle solver scripts/geometry, website assets, servo firmware, and CAD/STL exports. A reproducibility checklist should verify the 428-state baseline audit, the 306-state v0.7 geometry file, the numerical summary in Table~\ref{tab:obstacle}, and working local website playback. Third-party numerical dependencies include Python, NumPy, SciPy and Matplotlib; the website uses a standard local HTTP server for preview. Final material and fabrication instructions must reference the as-built parts, not merely design visualizations.
+
+\section{AI Assistance, Limitations, and Conclusion}\label{sec:conclusion}
+Generative AI assisted with scripts, physical-model drafting, optimization diagnostics, Arduino command scaffolding, figure generation, website JavaScript, and writing. Verification consisted of locally rerunning scripts, comparing saved metrics, inspecting computed geometry, checking actual browser controls, and explicitly rejecting inaccurate interpretations. For example, initial video measurements were downgraded to preliminary after recognizing camera movement; computed obstacle configurations with large discontinuities were not called physically continuous; and an obstacle-contact branch was not mislabeled traversal. Design-rendered visuals should be labeled as such, and final student review is required.
+
+We demonstrated an operable magnetic-actuation platform, a reduced-order quasi-static numerical model, command-based speed calibration, and browser-based replays. The key graduate-level finding is that even a smooth continuation of constrained equilibrium poses does not establish self-consistent locomotion or complete step traversal. Outstanding rubric criteria include phase-matched quantitative model--experiment errors, a demonstrated crossing of the $10t$ obstacle, quantified improvement in \emph{measured} predictive accuracy after refinement, and a publicly verified predictive simulator. These limitations delimit the claimed contribution and motivate a calibrated magnet-field model, same-plane imaging, and contact-force-consistent simulation.
+
+\begin{thebibliography}{3}
+\bibitem{hu2018} W. Hu, G. Z. Lum, M. Mastrangeli, and M. Sitti, ``Small-scale soft-bodied robot with multimodal locomotion,'' \emph{Nature}, 2018, doi:10.1038/nature25443.
+\bibitem{course2026} T. Wang, ``ME 491/696 Miniature Mobile Bio-inspired Soft Robotics: Final Project Description and Grading Rubric,'' University of Hawai\textquoteleft i at M\=anoa, Fall 2026.
+\bibitem{records2026} ME 696 course project, ``Modeling v0.21--v0.24, experimental screening, and obstacle geometry v0.7,'' internal reproducibility records, December 2026.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility and Evidence Matrix}\label{app:evidence}
+\noindent\textbf{Scope.} This appendix gives a compact map from report claims to artifacts that should be available in the submission package. Exact command names and expected filenames should be verified against the final archived revisions; numerical values below derive from the documented December 2026 audit.
+
+\begin{table}[t]\centering\caption{Traceability matrix for the reported metrics.}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.34\linewidth}p{0.31\linewidth}@{}}\toprule
+Numerical result & Record family & Status\\\midrule
+428 poses; $+4.172$ mm & v0.21 full-cycle geometry & Prescribed-contact candidate\\
+Mesh and friction checks & v0.22--v0.24 audits & Diagnostics only\\
+Three pulse settings & Experimental trial videos & Not phase matched\\
+306 poses; $+0.219$ mm & v0.7 node geometry & No complete crossing\\
+Website visualization & Browser source and CSV & Replay, not live solver\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Minimum numerical acceptance checks}
+A reproduction of the flat-ground baseline should confirm the nominal strip geometry, 428 recorded configurations, and the versioned motion summary before plotting any quantities. A reproduction of the obstacle-study audit should confirm 306 saved configurations from $164.75^\circ$ to $180.00^\circ$, a step height of $1.850\,\mathrm{mm}$, and the rear-edge margin of $-1.7973\,\mathrm{mm}$. For each configuration, re-check finite-thickness obstacle clearance at a resolution finer than the current sampled segment proxy before treating the sequence as physically admissible. Any optimizer ``success'' field is only one component of validation; the computed equilibrium branch must also satisfy constraint residual, contact-mode consistency, and phase-to-phase continuity checks.
+
+\subsection{Measurements required for an accuracy comparison}
+The camera must remain fixed relative to the platform, and metric fiducials must lie in the strip's plane rather than on the acrylic cover at a different height. Independently calibrate magnet phase so that model and video are indexed by the same physical angle, not solely by nominal drive pulse width. Extract the same signed COM coordinate from simulation and video, estimate extraction uncertainty, and report, for example, $e_{j,k}=x^{\mathrm{pred}}_{j,k}-x^{\mathrm{meas}}_{j,k}$ for condition $j$ and phase sample $k$. A per-condition RMSE may then be defined as $\sqrt{K_j^{-1}\sum_k e_{j,k}^2}$. Neither this RMSE nor a percentage reduction between baseline and refined models is presently available from the three recordings.
+
+\subsection{Graduate-level modeling boundary}
+The horizontal-translation relaxation reduces a constrained static energy by approximately $0.319\%$, but an energy reduction is not an observed reduction in prediction error. The obstacle-support candidate formulation demonstrates nonpenetrating sampled poses while leaving reaction forces underdetermined. To meet the graduate refinement criterion rigorously, the same measured trials should be scored against both a frozen baseline and a physically justified updated model under identical calibration and evaluation rules. Until that experiment is performed, these are numerical model refinements with quantified \emph{simulation} effects, not validated improvements in predictive accuracy.
+

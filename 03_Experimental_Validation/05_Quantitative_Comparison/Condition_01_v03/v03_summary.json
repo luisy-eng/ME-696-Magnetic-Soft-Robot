@@ -1,0 +1,17 @@
+{
+  "method": "user-reviewed dark feature plus static reference, translation-only registration",
+  "n_accepted": 17,
+  "source_fps": 119.95022812111158,
+  "source_duration_s": 14.064166666666665,
+  "dish_outer_diameter_mm": 59.66,
+  "warning": "NO physical millimeter displacement certified. Camera may rotate/zoom, reference may not be coplanar, actual magnet phase is unknown.",
+  "reference_corrected_pixel_displacement": {
+    "dx_px": 165.36500000000018,
+    "dy_px": -82.19199999999978,
+    "magnitude_px": 184.66485342100165,
+    "start_s": 1.5,
+    "end_s": 9.5
+  },
+  "rough_major_axis_mm_per_px": 0.04205626499605498,
+  "rough_magnitude_mm_UNCERTIFIED": 7.766314010931295
+}

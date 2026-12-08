@@ -1,0 +1,4 @@
+condition,spin_us,rpm_calibrated,status,start_s,end_s,diameter_px,mm_per_px_approx,delta_image_x_mm_approx,delta_image_y_mm_approx,displacement_magnitude_mm_approx
+Condition_01,1625,6.0,incomplete,1.0,11.0,,,,,
+Condition_02,1650,8.571428571428571,preliminary_uncertified,1.0,8.0,1060.799,0.05624063,2.19338,-1.09669,2.45228
+Condition_03,1700,14.74201474201474,preliminary_uncertified,1.0,5.07,954.857,0.06248054,4.21744,-3.09279,5.22992

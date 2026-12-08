@@ -1,0 +1,4 @@
+condition,spin_us,rpm_calibrated,nominal_rev_period_s,start_s,end_s,status,mm_per_px_approx,camera_correction,delta_image_x_mm_approx,delta_image_y_mm_approx,displacement_magnitude_mm_approx,model_com_dx_mm,phase_verified
+Condition_01,1625,6.0,10.0,1.0,11.0,incomplete,,none,,,,4.172158692140321,False
+Condition_02,1650,8.571428571428571,7.0,1.0,8.0,invalid_rim,,none,,,,4.172158692140321,False
+Condition_03,1700,14.74201474201474,4.07,1.0,5.07,preliminary_uncertified,0.14182343,one-point translation (coplanarity user-supplied),5.85022,-18.4725,19.37675,4.172158692140321,False

@@ -1,30 +1,80 @@
-# ME 696 — Step 4B obstacle simulation add-on
+# ME 696 — Magnetic Soft Robot
 
-This add-on targets the **existing Step 4A / v0.4 simulator**. It does not include or replace `simulator/models/coupled_rolling.py` or your other Step 2A–2F source files.
+**Author:** Luis Hernandez  
+**Institution:** University of Hawaiʻi at Mānoa  
+**Semester:** Fall 2026  
+**Project:** Individual graduate engineering project
 
-Files in this patch:
+## Live Website
 
-- `web3d/index.html` — preserves v0.4 sidebar and themes; adds a mode selector, hypothetical gradient controls, crossing/failure results, trajectory charts, and mode-specific field/obstacle visualizations.
-- `web3d/server.py` — adds validated `study_mode` and gradients to the existing HTTP API, dispatching Step 4B without changing the default Step 2F solver.
-- `simulator/models/obstacle_exploration.py` — numerical translation, force and sampled collision solver.
-- `tests/test_obstacle.py` — nine tests; together with existing six tests, fifteen pass.
-- `docs/STEP_4B_OBSTACLE_STUDY.md` — full modeling assumptions, governing equations, feasibility and limitations.
-- `preview/` — rendered trajectory snapshots and MP4 from numerical frames.
+https://me696-magnetic-soft-robot.onrender.com
 
-## Installation
+## Project Overview
 
-Stop your simulator (`Ctrl+C` in the terminal), then:
+Design, fabrication, magnetoelastic modeling, experimental
+analysis, and interactive simulation of a miniature
+magnetically actuated soft robot.
 
-```bash
-cd ~/Documents/Masters/ME-696-Magnetic-Soft-Robot
-cp web3d/index.html web3d/index_v04_backup.html
-cp web3d/server.py web3d/server_v04_backup.py
-unzip -o ~/Downloads/ME696_Step4B_Obstacle_Patch.zip -d .
-python3 -m web3d.server
-```
+## Repository Structure
 
-Open `http://127.0.0.1:8765` and hard-refresh (`Cmd + Shift + R`). In Controls choose **Obstacle traversal · Step 4B**.
+| Directory | Description |
+|---|---|
+| 01_System | Hardware, CAD, firmware and assembly |
+| 02_Modeling | Magnetoelastic and locomotion models |
+| 03_Experimental_Validation | Experimental analysis |
+| 04_Obstacle_Traversal | Dynamic solver and simulator |
+| 05_Website | Project website |
+| 06_Final_Presentation | Presentation materials |
+| 07_Final_Report | Technical documentation |
+| 08_Final_Submission_Tools | Submission generation |
 
-If an older server is still running on port 8765, stop it before starting this version, or use `python3 -m web3d.server --port 8766` and open `http://127.0.0.1:8766`.
+## Local Installation
 
-**Scientific status:** Sim-only virtual programmable gradient, not achievable by directly commanding the supplied N52 cube and servos, not experimentally calibrated. Do not submit as physical actuator prediction or as evidence of physically demonstrated jumping.
+Python 3.11 is recommended.
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+## Launch Website
+
+    ME696_ENABLE_LIVE=1 python3 -m web3d.server
+
+Open http://127.0.0.1:8765
+
+## Interactive Simulation
+
+The simulator calculates planar magnetoelastic dynamics
+and provides a rotatable three-dimensional visualization.
+
+The public deployment supports interactive playback of
+reference trajectories. Local execution additionally
+supports custom numerical calculations.
+
+## Obstacle Traversal
+
+The reference dynamic simulation demonstrates sampled
+collision-free crossing of a 1.85 mm obstacle, equivalent
+to ten times the robot thickness, followed by far-side
+ground contact and near-zero final center-of-mass velocity.
+
+Three numerical resolutions demonstrate crossing success.
+
+## Scientific Limitations
+
+The model retains uncalibrated contact and damping
+parameters, high bending strains, imperfect self-contact,
+and incomplete quantitative numerical convergence.
+
+The ideal uniform-field switching sequence has not been
+physically demonstrated using the supplied permanent magnet.
+
+Raw experimental videos are preserved separately in the
+original research workspace and are not included here.
+
+## Academic Transparency
+
+AI assistance was used in software development,
+numerical analysis, troubleshooting and documentation.
+Simulation results are distinguished from physical
+experimental observations.

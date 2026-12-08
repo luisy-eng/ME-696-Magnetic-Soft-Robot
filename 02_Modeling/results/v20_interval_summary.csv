@@ -1,0 +1,2 @@
+start_deg,end_deg,start_com_x_mm,end_com_x_mm,delta_com_x_mm,delta_com_z_mm,accepted_states,full_90_to_450_available,physics_certified
+378.853515625,450.0,4.02802306452421,4.581812181288255,0.5537891167640447,-0.027834353422196534,75,False,False

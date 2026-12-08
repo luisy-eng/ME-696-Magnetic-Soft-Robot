@@ -1,0 +1,109 @@
+{
+  "model": "Hu S4A planar dynamic extension, uniform field",
+  "case": "rapid_switch",
+  "n": 12,
+  "dt_s": 3.999840006399744e-06,
+  "duration_s": 0.1,
+  "initial_seed": "C-1",
+  "initial_equilibrium": {
+    "optimizer_success": true,
+    "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "optimizer_iterations": 142,
+    "polish_success": true,
+    "polish_message": "`xtol` termination condition is satisfied.",
+    "energy_J": -7.798058642792988e-07,
+    "fixed_node0_x_m": 0.0,
+    "equilibrium_gradient_norm_scaled": 4.124549415071322e-11,
+    "max_free_coordinate_force_residual_N_or_Nm": 3.4321097396386446e-16,
+    "required_horizontal_stiction_N": 0.0,
+    "available_friction_bound_N": 6.554904604882624e-06,
+    "required_stiction_within_bound": true,
+    "max_penetration_mm": 9.364149435546606e-06,
+    "total_normal_reaction_N": 1.8728298871093212e-05,
+    "max_free_acceleration_unconstrained_m_s2_or_rad_s2": 1.2881139633833676e-05,
+    "max_hinge_angle_deg": 28.81732528262933,
+    "max_bending_outer_fiber_strain_proxy": 0.15088716234002614
+  },
+  "flight_intervals": [
+    {
+      "t_s": 0.0008839646414143435,
+      "vx_m_s": -4.8579491324414005e-05,
+      "vz_m_s": 0.060622586154385684,
+      "com_mm": [
+        0.04278603314914222,
+        0.7188700001917366
+      ],
+      "end_s": 0.0015399384024639016
+    },
+    {
+      "t_s": 0.0016039358425662975,
+      "vx_m_s": 0.043795385494857696,
+      "vz_m_s": 0.2552127692196903,
+      "com_mm": [
+        0.04434549183618173,
+        0.7678244844994236
+      ],
+      "end_s": 0.002831886724531019
+    },
+    {
+      "t_s": 0.002879884804607816,
+      "vx_m_s": 0.06518933796979826,
+      "vz_m_s": 0.33412631131798914,
+      "com_mm": [
+        0.10104944480174241,
+        1.0886214784218193
+      ],
+      "end_s": 0.0030758769649214036
+    },
+    {
+      "t_s": 0.003327866885324587,
+      "vx_m_s": 0.06704034355647548,
+      "vz_m_s": 0.3350209267288533,
+      "com_mm": [
+        0.13061051467670962,
+        1.2383413077044432
+      ],
+      "end_s": 0.07268109275628976
+    },
+    {
+      "t_s": 0.07618895244190232,
+      "vx_m_s": -0.044657491463665884,
+      "vz_m_s": 0.1618309248247449,
+      "com_mm": [
+        4.731212635950568,
+        0.6832765200669553
+      ],
+      "end_s": 0.07705691772329107
+    },
+    {
+      "t_s": 0.07729690812367505,
+      "vx_m_s": -0.04465749149266459,
+      "vz_m_s": 0.15096559121860229,
+      "com_mm": [
+        4.6817341145293865,
+        0.8565588586512463
+      ],
+      "end_s": null
+    }
+  ],
+  "peak_com_rise_mm": 6.272339446423716,
+  "final_dx_mm": 3.625132986934252,
+  "max_ground_penetration_mm": 0.006529226945901299,
+  "max_self_overlap_mm": 0.008143890809314124,
+  "peak_strain_proxy": 0.5411656805343033,
+  "ground_impulse_Ns": [
+    -5.899974563626543e-08,
+    1.7452818500054905e-06
+  ],
+  "momentum_balance_error_Ns": [
+    -2.628512203512701e-08,
+    -9.334960219684994e-09
+  ],
+  "obstacle_traversal": false,
+  "limitations": [
+    "Uncalibrated friction/contact/damping",
+    "No obstacle reaction in reference experiment",
+    "No experimental trajectory fit",
+    "Planar uniform field; not servo hardware"
+  ]
+}

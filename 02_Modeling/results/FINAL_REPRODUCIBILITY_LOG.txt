@@ -1,0 +1,100 @@
+
+=== test_model.py ===
+PASS: zero magnetization gives straight clamped strip
+PASS: baseline uniform field independent of spatial point
+PASS: dipole field finite in test geometry
+PASS: optimized energy <= initial straight energy
+PASS: finite-difference energy derivative finite: 3.568080780812535e-08
+MESH: 12 segments, tip z (mm): -1.34998 converged: True
+MESH: 20 segments, tip z (mm): -1.30447 converged: True
+MESH: 28 segments, tip z (mm): -1.28434 converged: True
+NOTE: mesh results must be reviewed for quantitative convergence; no acceptance implied
+
+Exit code: 0
+
+=== test_free_contact.py ===
+PASS: no floor penetration, at least one grounded node; link lengths preserved
+PASS: zero magnetic drive gives flat, zero-bending-energy equilibrium
+PASS: finite equilibrium energy, nonpenetration, energy lower than straight horizontal state
+PASS: uniform field is invariant to horizontal position
+PASS: nonuniform field responds to X displacement
+MESH: 10 success= True tip_z_mm= 0.0925
+MESH: 14 success= True tip_z_mm= 0.0925
+MESH: 18 success= True tip_z_mm= 0.0925
+NOTE: these are numerical sanity tests, NOT experimentally validated behavior.
+
+Exit code: 0
+
+=== test_free_translation.py ===
+PASS: uniform field cannot determine horizontal x
+PASS: optimized x bounded; no node-floor penetration; link lengths preserved
+DIAGNOSTIC: fixed E= -5.368261e-07 free E= -5.369152e-07
+DIAGNOSTIC: x= 0.32706 mm, boundary= False
+NOTE: numerical sanity checks are NOT validation; boundary positions depend on chosen window.
+
+Exit code: 0
+
+=== free_translation_strip.py ===
+fixed x=0 energy_j= -1.1036411e-06 success= True
+free x_mm= 1.51298 energy_j= -1.1071614e-06 success= True boundary_hit= False
+WARNING: Quasi-static predicted x within bounded window; not a dynamic rolling trajectory.
+
+Exit code: 0
+
+=== mesh_convergence_v03.py ===
+N=10 success=True bound=False x_ref=+1.37181 mm zmax=1.35457 mm E=-1.1081166e-06 J
+N=14 success=True bound=False x_ref=+1.58167 mm zmax=1.34593 mm E=-1.1047774e-06 J
+N=18 success=True bound=False x_ref=+1.42535 mm zmax=1.35674 mm E=-1.1034479e-06 J
+N=24 success=True bound=False x_ref=+1.49336 mm zmax=1.35408 mm E=-1.1023712e-06 J
+N=32 success=True bound=False x_ref=+1.49313 mm zmax=1.35270 mm E=-1.1018978e-06 J
+  N=10 full-shape RMS vs N=32: 0.120867 mm
+  N=14 full-shape RMS vs N=32: 0.083999 mm
+  N=18 full-shape RMS vs N=32: 0.066217 mm
+  N=24 full-shape RMS vs N=32: 0.001538 mm
+  N=32 full-shape RMS vs N=32: 0.000000 mm
+DONE: results/v03_mesh_convergence.csv and .png
+NOTE: inspect stable shapes and outcomes; passing optimization is not physical validation.
+
+Exit code: 0
+
+=== parameter_sensitivity_v03.py ===
+baseline             +1.000  x=+1.5130 mm  zmax=1.3385 mm  success=True  bound=False
+young_pa             +0.500  x=+1.3903 mm  zmax=1.2540 mm  success=True  bound=False
+young_pa             +2.000  x=+1.8721 mm  zmax=1.5920 mm  success=True  bound=False
+magnetization_a_m    +0.500  x=+1.8721 mm  zmax=1.5920 mm  success=True  bound=False
+magnetization_a_m    +2.000  x=+1.3897 mm  zmax=1.2541 mm  success=True  bound=False
+magnet_br_t          +0.900  x=+1.5556 mm  zmax=1.3685 mm  success=True  bound=False
+magnet_br_t          +1.100  x=+1.4813 mm  zmax=1.3239 mm  success=True  bound=False
+magnet_z_m           -2.000  x=+1.5774 mm  zmax=1.3800 mm  success=True  bound=False
+magnet_z_m           +2.000  x=+1.4655 mm  zmax=1.3152 mm  success=True  bound=False
+SAVED: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v03_parameter_sensitivity.csv and v03_parameter_sensitivity.png
+
+Exit code: 0
+
+=== check_strip_geometry_v03.py ===
+Solver success: True; boundary hit: False
+Free equilibrium x: 1.49313 mm; E: -1.10189783e-06 J
+Max link-length error: 0.0000 um
+Min centerline height: 0.09250 mm
+Min finite-thickness material height above floor: 0.00027 mm
+Nonadjacent centerline crossings: 0
+Nonadjacent pairs closer than thickness (0.185 mm): 30
+Closest nonadjacent pair: 14, 16; distance 0.11562 mm
+  WARNING: segments 14 and 16: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 17 and 19: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 0 and 2: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 2 and 4: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 6 and 8: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 16 and 18: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 23 and 25: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 12 and 14: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 11 and 13: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 7 and 9: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 20 and 22: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+  WARNING: segments 4 and 6: 0.11562 mm POSSIBLE_THICKNESS_OVERLAP
+NOTE: Proximity to nonadjacent segments flags possible ribbon overlap,
+      but exact finite-width contact requires a more complete geometry model.
+NOTE: This checks one solved shape, not all possible equilibria or dynamics.
+SAVED: /Users/luis_ceng/Documents/ME696_Final_Project/02_Modeling/results/v03_geometry_contact_diagnostics.csv
+
+Exit code: 0

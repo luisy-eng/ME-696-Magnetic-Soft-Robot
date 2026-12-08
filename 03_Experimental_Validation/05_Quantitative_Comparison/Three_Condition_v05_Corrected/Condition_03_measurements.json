@@ -1,0 +1,40 @@
+{
+  "condition": "Condition_03",
+  "spin_us": 1700,
+  "voltage_v": 5,
+  "rpm_calibrated": 14.74201474201474,
+  "nominal_rev_period_s": 4.07,
+  "start_s": 1.0,
+  "end_s": 5.07,
+  "video_duration_s": 20.65042,
+  "rim_diameter_mm": 59.66,
+  "rim_a_px": [
+    646.75,
+    1733.25
+  ],
+  "rim_b_px": [
+    645.5,
+    1750.75
+  ],
+  "strip_start_px": [
+    1019.25,
+    1954.25
+  ],
+  "strip_end_px": [
+    1086.75,
+    1904.75
+  ],
+  "reference_start_px": [
+    366.25,
+    2360.25
+  ],
+  "reference_end_px": [
+    399.75,
+    2367.75
+  ],
+  "camera_correction": "none",
+  "phase_verified": false,
+  "model_com_dx_mm": 4.172158692140321,
+  "measurement_type": "manual projected visible feature displacement, not verified COM",
+  "status": "invalid_rim"
+}

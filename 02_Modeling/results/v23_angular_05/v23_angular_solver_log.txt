@@ -1,0 +1,30 @@
+STAGE 1: v0.13 accepted branches, 90-326 degrees
+  records: 481 first= 90.0 last= 326.0
+STAGE 2: prescribed negative-X sliding and node-0 release
+  release at 339.587891°, jump=0.04286 µm
+STAGE: node 12 support to node 11
+  340.0° anchor=12
+  345.0° anchor=12
+  350.0° anchor=12
+  355.0° anchor=12
+  360.0° anchor=12
+EVENT 12->11 [360.585938, 360.589844] at 360.587891° incoming signedN12=+0.0214uN signedN11=+64.097uN signedres=1.38e-07
+TRANSFER 12->11 reset=3.64292e-11um jump=3.64292e-11um N11=+64.097uN cone=1.383e-07 candidate=True
+  transfer at 360.587891°, jump=0.00000 µm
+STAGE: node 11 support to node 10
+  365.0° anchor=11
+EVENT 11->10 [367.609375, 367.613281] at 367.611328° incoming signedN11=-0.0191uN signedN10=+66.302uN signedres=2.64e-06
+TRANSFER 11->10 reset=2.1684e-13um jump=0.0176904um N10=+66.283uN cone=2.881e-06 candidate=True
+  transfer at 367.611328°, jump=0.01769 µm
+STAGE: node 10 support to node 9
+  370.0° anchor=10
+  375.0° anchor=10
+EVENT 10->9 [378.851562, 378.855469] at 378.853516° incoming signedN10=-0.0062uN signedN9=+73.660uN signedres=1.16e-06
+TRANSFER 10->9 reset=8.94056e-13um jump=0.00440725um N9=+73.654uN cone=3.230e-07 candidate=True
+  transfer at 378.853516°, jump=0.00441 µm
+STAGE 6: join independent v0.20 geometry tail
+  nodewise seam difference = 0.003529 µm
+GEOMETRY: 664 states, 90°–450°; maximum sampled angle gap 1.000°
+FULL-CYCLE CANDIDATE COM DELTA: X=+4.172159 mm; Z=+0.013021 mm
+SAVED: results/v21_full_cycle_geometry.csv, v21_early_events.csv, v21_full_cycle_summary.csv
+LIMITATION: conditional contact-mode history, NOT validated physical rolling.

@@ -1,0 +1,29 @@
+{
+  "version": "2.2",
+  "segments": 24,
+  "hardening12": 1.0,
+  "obstacle_height_mm": 1.85,
+  "obstacle_width_mm": 1.0,
+  "thickness_mm": 0.185,
+  "states": 106,
+  "complete": true,
+  "quasistatic_traversal_pass": true,
+  "landed": true,
+  "min_sampled_gap_mm": 0.5562955729166669,
+  "interpolated_gap_lower_bound_mm": 0.5064613098509088,
+  "max_self_overlap_mm": 0.0,
+  "max_ground_penetration_mm": 2.710505431213761e-17,
+  "peak_strain_proxy": 0.0012760060285954991,
+  "peak_gradient_T_m": 0.28473418768121106,
+  "peak_B_mT": 20.03004190654493,
+  "max_scaled_residual": 2.746018881198853e-12,
+  "min_symmetric_closed_loop_stiffness": 1.8644596504729787,
+  "final_left_edge_mm": 1.5575000000000003,
+  "hardware_validated": false,
+  "limitations": [
+    "Quasi-static equilibrium sequence, not time-integrated",
+    "Redesigned uniform magnetization; ideal feedback bias and gradient, not cube magnet",
+    "Rigid floor complementarity; obstacle penalty contact; clearance bound applies only to interpolated nodes",
+    "Uncalibrated material; no dynamic stability proof"
+  ]
+}

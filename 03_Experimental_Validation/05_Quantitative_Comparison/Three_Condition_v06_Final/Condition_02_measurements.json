@@ -1,0 +1,41 @@
+{
+  "condition": "Condition_02",
+  "spin_us": 1650,
+  "voltage_v": 5,
+  "rpm_calibrated": 8.571428571428571,
+  "nominal_rev_period_s": 7.0,
+  "start_s": 1.0,
+  "end_s": 8.0,
+  "video_duration_s": 18.0825,
+  "rim_diameter_mm": 59.66,
+  "rim_a_px": [
+    1554.286,
+    1920.0
+  ],
+  "rim_b_px": [
+    501.029,
+    1872.457
+  ],
+  "strip_start_px": [
+    1068.75,
+    2037.75
+  ],
+  "strip_end_px": [
+    1107.75,
+    2018.25
+  ],
+  "reference_start_px": null,
+  "reference_end_px": null,
+  "camera_correction": "none (no coplanar reference available)",
+  "phase_verified": false,
+  "model_com_dx_mm": 4.172158692140321,
+  "measurement_type": "approximate same-feature projected displacement; not COM, no camera registration or phase verification",
+  "status": "preliminary_uncertified",
+  "diameter_px": 1054.329,
+  "mm_per_px_approx": 0.05658573,
+  "delta_image_x_px": 39.0,
+  "delta_image_y_px": -19.5,
+  "delta_image_x_mm_approx": 2.20684,
+  "delta_image_y_mm_approx": -1.10342,
+  "displacement_magnitude_mm_approx": 2.46733
+}

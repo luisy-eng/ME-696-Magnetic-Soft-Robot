@@ -1,4 +1,0 @@
-trial_id,date_time,servo_x_us,servo_y_us,servo_rotor_us,measured_magnet_x_mm,measured_magnet_y_mm,measured_magnet_z_mm,magnet_axis_angle_deg,rotor_direction,rotor_duration_s,robot_shape,tip_x_mm,tip_z_mm,travel_mm,video_file,notes
-T001,,,,,,,,,,,,,,,,
-T002,,,,,,,,,,,,,,,,
-T003,,,,,,,,,,,,,,,,

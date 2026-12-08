@@ -1,0 +1,1 @@
+Copy the report PDF to 03_Experimental_Validation/07_Reports/ or a dedicated 07_Final_Report/ in your project. Review/replace [PUBLIC WEBSITE URL REQUIRED], confirm team attribution, verify printed hardware/firmware/video inventory, and read documented unmet criteria before submission. Figures are bundled with markdown.
