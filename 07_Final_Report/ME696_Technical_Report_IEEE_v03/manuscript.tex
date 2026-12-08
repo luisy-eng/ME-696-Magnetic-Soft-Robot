@@ -1,0 +1,226 @@
+\begin{abstract}
+A motorized permanent-magnet stage was constructed to deform and move a miniature magnetic soft strip without an onboard motor. A planar quasi-static model was developed for flat-ground motion, and three physical actuation conditions were recorded at calibrated average rotor speeds of 6.00, 8.57, and 14.74 RPM. The baseline predicts a conditional signed center-of-mass (COM) displacement of 4.172 mm per nominal magnetic cycle, but the video-derived feature displacements are not phase-matched COM measurements. A subsequent dynamic magnetoelastic model incorporates inertia, magnetic torque, bending, gravity, ground and obstacle reactions, and approximate self-contact. Under ideal uniform-field switching, three tested discretizations achieve sampled collision-free crossing and far-side ground contact for a 1.85 mm high obstacle, ten times the reference strip thickness. The 200 ms reference simulation gives a 6.251 mm COM rise, a 0.649 mm minimum sampled clearance bound, and nearly stationary final COM beyond the obstacle. A deployed website integrates the models and an interactive viewer; local execution supports new physical calculations. The results demonstrate numerical obstacle traversal, not experimental jumping or complete model validation.
+
+\end{abstract}
+\begin{IEEEkeywords}Magnetic soft robots, magnetoelasticity, obstacle traversal, numerical modeling, experimental validation.\end{IEEEkeywords}
+\section{Introduction and objectives}
+Soft robots can bend and change shape instead of relying on rigid joints. Magnetic particles inside a flexible material allow a remote magnetic field to produce motion. Hu et al.~\cite{hu2018} demonstrated several locomotion modes with a millimeter-scale strip. This project studies a low-cost permanent-magnet apparatus and a reduced-order numerical model inspired by that work.
+
+The course requires a functional actuation system, deformation and rolling experiments, comparison under matching actuation conditions, and a complete simulated crossing of a step at least ten body thicknesses high~\cite{course}. Graduate work also requires a justified refinement and measurement-based assessment of prediction accuracy. The work therefore separates three questions: what the apparatus actually does, what the model predicts, and whether those predictions agree with measurements.
+
+\begin{table}[!t]
+\caption{Project contributions and evidence}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Contribution & Evidence and qualification\\\midrule
+Hardware & X--Y and rotating-magnet stage assembled; curling and motion observed.\\
+Modeling & Flat-ground equilibrium model and dynamic finite-thickness contact approximation.\\
+Obstacle study & Three numerical resolutions cross; no physical jumping experiment.\\
+Experiments & Three speed trials recorded; matched quantitative error remains unavailable.\\
+Software & Public project website; local parameter-driven solver and saved reference playback.\\\bottomrule
+\end{tabularx}
+\end{table}
+\reportbreak
+\section{Actuation system and fabrication}
+The specimen rests in a transparent dish on a stationary acrylic platform. A nominal 19.05 mm N52 permanent cube magnet moves underneath it. Two positional servos control the magnet's horizontal coordinates and a continuous-rotation servo rotates the magnet. No motor is attached to the soft strip. The student designed and assembled the actuator; the magnetic specimen was supplied by the course.
+\IfFileExists{figures/system_photo.jpg}{\begin{figure*}[!t]\centering\includegraphics[height=2.15in,width=.47\textwidth,keepaspectratio]{figures/system_photo.jpg}\hfill\includegraphics[height=2.15in,width=.47\textwidth,keepaspectratio]{figures/stage_cad.png}\caption{Actual assembled apparatus (left) and project CAD illustration (right).}\end{figure*}}{\widefig{apparatus.pdf}{.90}{AI-assisted conceptual apparatus diagram, not to scale. Actual assembly photos and CAD are in the repository under \texttt{01\_System}.}}
+
+\begin{table}[!t]
+\caption{Actuation hardware}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Component & Function or specification\\\midrule
+Arduino Uno R3 & D9 and D10: X/Y commands; D11: rotor command.\\
+2 DS3245SG servos & Position the magnet horizontally; pulse commands are not calibrated distances.\\
+INJORA INJS035-360 & Continuous-rotation servo, nominal 1500 $\mu$s stop command.\\
+N52 cube / power supply & 19.05 mm side; reported 5 V servo test supply.\\
+Acrylic and dish & Stationary sample support; dish diameter 59.66 mm measured.\\
+Printed parts & PLA supports, carriage components and magnet holder; Autodesk Fusion CAD.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The nominal vertical magnet-center-to-specimen separation is $34.73+5.37+0.92=41.02$ mm. The first term is the interpreted assembly distance, the second is acrylic thickness, and the last assumes the measured dish edge thickness equals the floor thickness. This is a provisional stack-up, not a measured field or verified total separation. The reported X/Y travel is approximately $\pm12.7$ mm from center; repeatability and command-to-position mapping have not been established.
+
+\subsection{Tools and assembly}
+Digital calipers, a Bambu Lab X1 Carbon printer, PLA filament, a laboratory supply, Arduino, servos, wiring and the permanent magnet supported construction. The stage was printed and assembled, the magnet secured in its holder, and the transparent platform aligned above it. The Arduino sketch provides neutral, calibration and rotation commands. Before operation, clearance, magnet retention, and external servo power must be checked. The CAD/STL files, firmware, photographs and hardware specification table are provided in the project repository. Software used includes Python, NumPy, SciPy, Matplotlib, OpenCV, Terminal, Git/GitHub, LaTeX, web technologies, Render and ChatGPT.
+\reportbreak
+\section{Material and governing physics}
+\subsection{Published fabrication and magnetic programming}
+Hu et al.\ mix Ecoflex 00-10 silicone and NdFeB microparticles in a 1:1 mass ratio, cast the mixture on a PMMA plate to 185 $\mu$m thickness, thermally cure it, and laser-cut the strip. They wrap the strip around a glass rod of circumference 3.7 mm and apply a uniform 1.65 T magnetizing field. The rod orientation sets the magnetic phase. Releasing the strip leaves a stored direction of magnetization that varies along its length~\cite{hu2018}. This describes the published reference process, not fabrication performed by the student. The supplied strip's exact material properties and programmed magnetization were not independently measured.
+
+\widefig{fabrication.pdf}{.98}{AI-assisted schematic of the published fabrication and magnetization procedure (Hu et al., S1A). Not to scale.}
+
+
+\begin{table}[!t]
+\caption{Material and reference model parameters}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Symbol & Meaning and adopted value\\\midrule
+$L,w,t$ & Reference length 3.7 mm, width 1.5 mm, thickness 0.185 mm.\\
+$E$ & Young's modulus, resistance to elastic deformation: 84.5 kPa (literature).\\
+$M$ & Magnetization magnitude: 62 kA/m (literature).\\
+$\rho$ & Density: 1860 kg/m$^3$ in the dynamic model (literature). Earlier model: 1800.\\
+$\beta_0$ & Initial programmed phase: $45^\circ$ in directional jump.\\
+$\mu$ & Assumed friction coefficient 0.35; not experimentally fitted.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Planar elastic strip}
+The strip is represented by $N$ rigid links of length $\ell=L/N$, joined by compliant hinges. For node positions $\mathbf r_i=(x_i,z_i)$ and link angles $\theta_i$,
+\begin{equation}
+\mathbf r_{i+1}=\mathbf r_i+\ell(\cos\theta_i,\sin\theta_i)^T.
+\end{equation}
+This preserves link length exactly while allowing the strip to bend. The bending energy is
+\begin{equation}
+I=\frac{wt^3}{12},\qquad U_b=\frac{EI}{2\ell}\sum_{i=1}^{N-1}(\theta_{i+1}-\theta_i)^2.
+\end{equation}
+Here $I$ is the second moment of area (m$^4$), $EI$ is bending rigidity (N m$^2$), and $U_b$ is stored elastic energy (J). The reference rigidity is approximately $6.69\times10^{-11}$ N m$^2$. The quadratic bending law is a small-strain material approximation even though the geometry permits large rotations.
+
+\subsection{Magnetic programming and torque}
+\begin{equation}
+\beta(s)=2\pi s/L+\beta_0,\qquad \boldsymbol\tau_i=\mathbf m_i\times\mathbf B_i.
+\end{equation}
+The coordinate $s$ is distance along the undeformed strip (m); $\beta$ is the programmed local angle; $\mathbf m_i$ is the magnetic moment (A m$^2$) of a link; $\mathbf B_i$ is the applied field (T); and $\boldsymbol\tau_i$ is its twisting moment (N m). With $V_i=wt\ell$ and $\mathbf u(\phi)=(\cos\phi,\sin\phi)^T$, the magnetic potential is $U_m=-\sum_i MV_i\mathbf u(\theta_i+\beta_i)\cdot\mathbf B_i$. A field that varies along the strip can produce both forces and torques; a spatially uniform field produces torque but no net direct magnetic translation.
+\reportbreak
+\section{Modeling progression and numerical methods}
+\subsection{Flat-ground baseline}
+The permanent cube is approximated by a point dipole:
+\begin{equation}
+\begin{aligned}\mathbf B(\mathbf R)={}&\frac{\mu_0}{4\pi\|\mathbf R\|^3}\\&\times\left[3(\mathbf m\cdot\hat{\mathbf R})\hat{\mathbf R}-\mathbf m\right].\end{aligned}
+\end{equation}
+$\mathbf R$ is the magnet-to-evaluation-point vector (m), $\hat{\mathbf R}$ its unit direction, $\mathbf m$ the cube's magnetic dipole moment (A m$^2$), and $\mu_0$ the permeability of free space. The model minimizes energy under geometry and prescribed support constraints. The v0.21 baseline contains 428 configurations over $90^\circ$--$450^\circ$ and predicts a conditional signed horizontal COM change of +4.172 mm. Because support switches and sliding modes are prescribed and inertia is absent, this is not a force-certified rolling trajectory and cannot predict rotor-speed effects.
+
+Static benchmarks include a 24-to-32-link RMS shape difference of 0.001538 mm and a relative energy difference of approximately 0.043\%. Allowing horizontal equilibrium translation instead of imposing $x=0$ produced an offset of +1.513 mm and reduced static energy by approximately $3.52\times10^{-9}$ J (0.319\% of the fixed-position energy magnitude). These are numerical sensitivity results, not improvements in measured accuracy. The v0.24 friction audit is a post-fit diagnostic, not coupled dynamic contact. Versioned project records provide the numerical and experimental data used here~\cite{records}.
+
+\subsection{Dynamic extension}
+The generalized coordinates $\mathbf q=(x_0,z_0,\theta_1,\ldots,\theta_N)^T$ describe position and shape. With velocities $\dot{\mathbf q}$, the model evolves
+\begin{equation}
+\begin{aligned}\mathbf M_q(\mathbf q)\ddot{\mathbf q}={}&\mathbf Q_m+\mathbf Q_b+\mathbf Q_g+\mathbf Q_c\\&+\mathbf Q_s+\mathbf Q_d+\mathbf Q_{\rm inertial}.\end{aligned}
+\end{equation}
+$\mathbf M_q$ is the configuration-dependent generalized mass matrix, derived from link translational and rotational inertia. The right-hand terms represent magnetic, elastic, gravitational, external-contact, self-contact, damping and velocity-dependent inertial effects. Generalized force components have units of N for translation and N m for angles. The initial C-shaped equilibrium is computed by energy minimization with zero initial velocity; it is not prescribed as a trajectory. Fourth-order Runge--Kutta integrates the first-order position/velocity equations with fixed microsecond steps.
+
+\subsection{Contact and friction}
+The strip is represented by centerline segments with radius $r=t/2$. A penalty reaction uses $F_n=\max(0,k_n\delta-c_nv_n)$, where $\delta$ is penetration (m), $k_n$ contact stiffness (N/m), $c_n$ normal damping (N s/m), and $v_n$ normal velocity (m/s). Tangential friction is smoothed using $-\mu F_n\tanh(v_t/v_*)$; $v_t$ is slip velocity and $v_*$ its smoothing scale. Forces map into generalized coordinates using point Jacobians. Floor and nonlocal self-contact are approximate, with finite overlap possible. Obstacle forces use 17 samples per link and a rectangle signed-distance function. The obstacle clearance bound subtracts the radius and half the sample spacing ($\ell/32$) from the minimum sampled distance. This spatial bound is evaluated at integration times; it is not a proof of continuous-time collision freedom.
+\reportbreak
+\section{Physical experiments and comparison}
+The rotor was calibrated by manually timing five turns. If $t_5$ is the measured time in seconds, average speed is $RPM=300/t_5$ and the nominal single-turn period is $t_5/5$. Three conditions were recorded at approximately 120 frames/s using a phone, at nominal X/Y-neutral commands and reported 5 V. No encoder or direct magnet phase measurement was available.
+\widefig{calibration.pdf}{.83}{Average rotor speed from the recorded five-turn timing calibration. Lines connect measured command settings; they do not establish a continuous motor calibration.}
+
+\begin{table*}[!t]
+\caption{Three physical actuation conditions}\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrrrX@{}}\toprule
+Trial & Pulse ($\mu$s) & 5 turns (s) & RPM & Period (s) & Feature motion (mm)\\\midrule
+C01 &1625&50.00&6.000&10.00&20.818 (unreliable)\\
+C02 &1650&35.00&8.571&7.00&2.467 (preliminary)\\
+C03 &1700&20.35&14.742&4.07&5.354 (preliminary)\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+A dark strip feature was selected in initial and final video frames. Pixel motion was converted to approximate millimeters using the dish diameter. C01 experienced substantial camera motion and unsuccessful registration; its displacement must not be interpreted as robot travel. C02 and C03 differ by 2.887 mm in projected feature magnitude, but camera perspective, initial configuration, point selection and unknown magnet phase prevent attributing this difference to speed. Repeatability uncertainty is unavailable.
+
+The flat-ground model predicts signed COM X travel, whereas the observations are projected feature displacement magnitudes. A percentage error between these quantities would not be defensible. The experiments demonstrate observed deformation and motion, but complete controlled steering and matched shape/rolling prediction errors have not been established by the available records. The model is also quasi-static, so the same nominal angle-dependent prediction is not a prediction of three different speed-dependent responses.
+
+\textbf{Required validation improvement:} use a stationary, orthogonal camera with scale markers in the specimen plane, record the magnet pole angle, extract centerline or COM coordinates at matching angles, and repeat each condition. Define $e_{j,k}=x^{\rm pred}_{j,k}-x^{\rm meas}_{j,k}$ for condition $j$ and matched sample $k$, and $\mathrm{RMSE}_j=\sqrt{K_j^{-1}\sum_{k=1}^{K_j} e_{j,k}^2}$. The error is in mm; $K_j$ is the number of matched samples. Neither this RMSE nor a measured accuracy improvement from refinement is available. No error table is fabricated.
+\reportbreak
+\section{Obstacle traversal: from static contact to jumping}\label{sec:obstacle}
+The required simulated obstacle height is $h\geq10t$. For the reference $t=0.185$ mm, $h=1.85$ mm. The original v0.7 study used a 0.35 mm wide step and obtained 306 constrained poses (305 increments). It produced only 0.219 mm COM X change and a final rear-edge margin of $-1.7973$ mm; it did not cross. This showed why a set of feasible static poses is not a dynamic traversal solution.
+
+\subsection{Analytical energy reference and directional jump}
+Hu et al.'s Supplementary Section S4B estimates vertical jump height from magnetic work and bending energy: $\Delta K=W_m-\Delta U_b$ and $H_{\rm ideal}=\Delta K/(mg)$, neglecting losses and assuming kinetic energy contributes to vertical motion. Here $W_m$ is magnetic work (J), $\Delta U_b$ is the change in stored bending energy (J), $m$ is body mass (kg), $g$ gravitational acceleration (m/s$^2$), and $H_{\rm ideal}$ is an ideal height (m). The v2.3 implementation uses a manually traced takeoff geometry from the published vertical-jump video at 18.9 mT. It gives 385.13 nJ magnetic work, 22.07 nJ bending energy and 363.06 nJ ideal kinetic energy, corresponding to 19.38 mm ideal height. This is a fixed-shape, lossless estimate, not a directional trajectory or exact reproduction of the paper's curve.
+
+The v2.4/v2.5 dynamic model instead follows the directional sequence in S4A: 16.5 mT uniform field, phase $45^\circ$, and a 162-degree direction switch. In the solver's counterclockwise convention the initial angle is $+90^\circ$ and the final angle is $-72^\circ$. Field is removed at 37 ms in the reference experiment, an adopted simulation setting, not an independently verified timing from the paper. The sudden switch creates bending and rigid rotation; ground contact produces translational impulse. The model does not apply a fictitious forward propulsion force or prescribe the COM path. Its early takeoff differs from the paper's major impact at approximately 13.5 ms, so the dynamic reference is inspired by, not validated against, the published experiment.
+
+\subsection{Reference obstacle geometry and actuation}
+\begin{table}[!t]
+\caption{Reference obstacle geometry and actuation}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Input & Reference value\\\midrule
+Obstacle & Rigid rectangular step, 1.85 mm high, 1.00 mm wide.\\
+Location & Left edge 2.542804 mm, right edge 3.542804 mm (N=12).\\
+Initial gap & 1.80 mm measured from initial strip surface proxy to obstacle.\\
+Field & 16.5 mT ideal uniform field; instantaneous switch at time zero; off at 37 ms.\\
+Material/profile & Harmonic magnetization, 45-degree phase; $E=84.5$ kPa; $M=62$ kA/m.\\
+Integration & 12 links; 4 $\mu$s step; 200 ms for settling case.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+With a 1.1 mm gap, the robot interacts with the obstacle and loses forward momentum. Reducing width to 0.3 mm permits a collision-assisted crossing but fails the positive-clearance criterion. Increasing the initial gap to 1.8 mm preserves sufficient room for deformation and takeoff. This is a design parameter, not a prescribed motion; the obstacle contact is retained in the solver throughout.
+
+\IfFileExists{figures/traversal_actual.png}{\widefig{traversal_actual.png}{.95}{Full-body shapes and time histories from the actual saved v2.5 settling simulation. Curves are sampled computed states, not experimental images.}}{\textbf{Full-body evidence:} the \href{https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot/blob/main/04_Obstacle_Traversal/figures/v25_final_settling/v25_traversal.png}{saved solver figure} and \href{https://me696-magnetic-soft-robot.onrender.com/simulator/}{interactive simulator} show the computed strip shapes throughout flight and landing.}
+\reportbreak
+\section{Dynamic results and sensitivity}
+\widefig{trajectory.pdf}{.95}{Calculated COM coordinates from the 200 ms reference run, using logged 20 ms samples. Connecting lines are illustrative; full-body clearance is checked separately at the integration steps.}
+
+\begin{table*}[!t]
+\caption{Dynamic numerical sensitivity}\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Metric & $N=12$, 4 $\mu$s & $N=12$, 2 $\mu$s & $N=24$, 1 $\mu$s\\\midrule
+Duration (ms) &200&100&100\\
+Peak COM rise (mm)&6.251&6.407&6.162\\
+Min. sampled clearance bound (mm)&0.649&0.145&0.610\\
+Peak obstacle penetration (mm)&0&0&0\\
+Peak ground penetration ($\mu$m)&8.98&6.86&10.75\\
+First full crossing (ms)&68.476&59.020&39.958\\
+Far-side ground contact (ms)&69.436&70.838&71.702\\
+Peak strain proxy (\%)&54.09&53.53&53.24\\
+Peak self-overlap ($\mu$m)&7.18&4.98&25.39\\
+Sampled crossing and landing &Pass&Pass&Pass\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+The solver marks full crossing when the leftmost centerline coordinate minus the thickness radius exceeds the obstacle's right edge. Far-side contact is detected after airborne motion when a ground reaction occurs with the whole strip beyond the obstacle. The 200 ms run ends with COM height 0.0925 mm and speed $4.51\times10^{-14}$ m/s, consistent with a flat stationary COM. Total horizontal displacement is 17.188 mm, including post-landing rebounds; full angular settling is not independently checked.
+\widefig{clearance.pdf}{.96}{Left: design screening of the three obstacle configurations (negative means penetration or inadequate bound). Right: resolution sensitivity of the successful 1.8 mm-gap case.}
+All three discretizations retain positive sampled obstacle clearance. Peak rise changes by at most 2.49\% and landing time by 3.27\% relative to the reference; however, crossing time and minimum clearance vary substantially. This supports qualitative robustness of sampled crossing, not full mesh/time convergence. High strain and increased self-overlap on the finer mesh limit material/contact accuracy.
+\reportbreak
+\section{Alternative strategy, hardware feasibility and delivery}
+\subsection{Alternative magnetization and actuation}
+The v2.2 alternative uses a redesigned strip with uniform tangent-aligned magnetization and an ideal feedback-controlled magnetic bias and gradient. A planar symmetric traceless gradient is used with a bias field of 20 mT. It solves quasi-static force equilibria along lift, translation and lowering targets; it does not integrate flight. The 24-link case reaches 106 equilibrium states, lands beyond the 1.85 mm obstacle, and reports a 0.556 mm sampled gap (0.506 mm lower bound for interpolated nodes), peak field 20.030 mT and peak gradient 0.285 T/m. It is an idealized transport comparison, not the same jumping mechanism or a hardware-validated design. Independent bias/gradient control and dynamic stability against gravity are not established.
+
+\subsection{Can the supplied hardware perform the jump?}
+The fastest measured rotor speed is 14.742 RPM. At that average speed the time required for a 162-degree rotor turn would be
+\begin{equation}
+T=\frac{162}{360}\frac{60}{14.742}\approx1.83\ \mathrm{s}.
+\end{equation}
+This is far slower than the modeled millisecond jump. Rotor angle and the local field direction are not necessarily identical, and the finite cube produces a spatially nonuniform field. The current servo-driven magnet has not demonstrated the rapid uniform-field switch or the independently controlled gradient strategy. Therefore the obstacle study is a simulation-only exploration, as permitted by the assignment, not a claim of achievable jumping with the built apparatus.
+
+\subsection{Interactive website and reproducibility}
+The public website retains the original Render URL and contains the five project sections. The flat-ground and historical obstacle-contact replays are kept distinct from the dynamic reference cases. The v3.0 local simulator accepts magnetic field magnitude, switching angle, phase, magnetization profile, obstacle geometry, friction, duration and numerical resolution, and calls the parameterized Python solver. The rotatable 3D rendering depicts a planar mechanical solution; out-of-plane deformation is not solved. Hosted reference playback is available; public custom calculations were disabled by default to protect the free hosting service. Thus the full public parameter-driven prediction requirement remains a potential gap. The latest website content was prepared through v3.3; final public endpoint and media checks remain necessary.
+
+\begin{table*}[!t]
+\caption{Reproducibility resources}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Repository directory & Evidence\\\midrule
+\texttt{01\_System} & Photos, CAD/STL, Arduino sketch, specifications.\\
+\texttt{02\_Modeling} & Flat-ground model, parameter provenance, static audits.\\
+\texttt{03\_Experimental\_Validation} & Calibration, processing scripts, preliminary measurements.\\
+\texttt{04\_Obstacle\_Traversal} & v2.2--v2.5 solvers, numerical records and v3.0 interface.\\
+\texttt{05\_Website} & Site source; project resources and demonstrations.\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Reproduce the reference case:} install the pinned Python requirements, run the v2.5 obstacle unit test, and execute the v2.5 solver using the reference configuration in Section~\ref{sec:obstacle}. The full command is in the accompanying report README. The saved reference is \texttt{v25\_final\_settling}. Launch the local website using \texttt{python3 -m web3d.server}; enable live calculations with the documented environment variable.
+
+Raw videos remain in the original research workspace; compressed copies support the website. The full submission package should retain original experimental data and final report files separately from the public repository.
+\reportbreak
+\section{AI assistance, limitations and conclusions}
+\subsection{AI acknowledgment and verification}
+This was an individual project. OpenAI ChatGPT assisted with literature interpretation, mechanical design discussion, numerical formulation, code generation/debugging, image-analysis workflows, simulator and website development, and technical communication. The author performed physical assembly, experiments, local execution and deployment, and remains responsible for interpretation. AI-generated diagrams are labeled; calculated figures are distinguished from photographs and measurements.
+
+\begin{table*}[!t]
+\caption{AI interactions and verification}\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}XX@{}}\toprule
+Selected interaction (prompt summary) & Problem with initial output or approach & Check and revision\\\midrule
+Analyze motion from experimental recordings & Moving camera made feature tracking unreliable. & Compared registration and calibration results; retained preliminary values only.\\
+Develop full obstacle traversal & Static poses reached obstacle height but did not cross. & Checked rear-edge clearance and introduced time-dependent mechanics.\\
+Follow the paper's jump method & Lossless energy estimate did not predict directional flight. & Separated the v2.3 energy calculation from the dynamic v2.4/v2.5 solver.\\
+Test robustness of successful crossing & One resolution could hide numerical artifacts. & Halved time step, doubled link count, and extended settling duration.\\
+Deploy the interactive website & Older files and startup assumptions differed from new model. & Preserved dependencies; tested local server and reference APIs before migration.\\\bottomrule
+\end{tabularx}
+\end{table*}
+The key lesson is that plausible AI-generated explanations, optimizer success flags, and convincing animations do not establish physical accuracy. Numerical tests, source-paper checks, explicit geometry criteria and experimental evidence are necessary. AI assistance is not independent validation.
+
+\subsection{Conclusion and future work}
+The principal contribution is a complete design-to-simulation workflow: a constructed actuation stage, physical speed calibration and motion observations, a flat-ground equilibrium model, and a dynamic model that achieves sampled obstacle crossing without prescribed robot-position waypoints. Three discretizations cross a 10-thickness step with positive sampled clearance and far-side ground contact; one extended case reaches nearly stationary COM. The numerical result is meaningful but not a verified physical prediction. The linear material law at 53--54\% bending strain proxy, imperfect self-contact, uncalibrated dissipation/friction, sensitivity of exact crossing times, and discrepancy with published takeoff timing require further study. The strongest next improvements are a calibrated finite-magnet field model, matched fixed-camera measurements, nonlinear material/contact refinement and quantitative baseline-versus-refined error assessment. Public custom solver execution also needs resource-controlled deployment. These outstanding criteria are not claimed complete.
+
+\begin{thebibliography}{9}
+\bibitem{hu2018} W. Hu, G. Z. Lum, M. Mastrangeli, and M. Sitti, ``Small-scale soft-bodied robot with multimodal locomotion,'' \emph{Nature}, vol. 554, pp. 81--85, 2018. \href{https://doi.org/10.1038/nature25443}{doi:10.1038/nature25443}. Supplementary Information, S1, S3, S4, S13 and S15.
+\bibitem{course} T. Wang, \emph{ME 491/696 Fall 2026 Final Project Description}, v1.0, University of Hawai\textquoteleft i at M\=anoa, 2026.
+\bibitem{records} L. Hernandez, ME696 project repository, model and experiment records, December 2026. \href{\repo}{GitHub source and data}.\newline \url{https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot}.\newline Public website: \url{https://me696-magnetic-soft-robot.onrender.com}.
+\end{thebibliography}
