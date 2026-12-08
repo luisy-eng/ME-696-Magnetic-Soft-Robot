@@ -4,10 +4,119 @@
 </style></head><body><header><div class="wrap"><p class="eyebrow">University of Hawaiʻi at Mānoa · ME 696 · Fall 2026</p><h1>A tiny robot moved by magnets</h1><p>Can a soft strip bend, move and jump over a wall without carrying a motor? This project explores how magnetic forces and flexible materials make that possible.</p><p><strong>Luis Hernandez</strong> · Individual graduate engineering project</p><nav><a href="#design">01 Design</a><a href="#fabrication">02 Fabrication</a><a href="#model">03 Modeling</a><a href="#experiments">04 Experiments</a><a href="#comparison">05 Comparison</a></nav></div></header>
 <main class="wrap"><section class="card"><p class="tag">Project at a glance</p><div class="metric-grid"><div><strong>3.7 mm</strong><small>Reference robot length</small></div><div><strong>1.85 mm</strong><small>Obstacle cleared in simulation</small></div><div><strong>3</strong><small>Physical motor-speed trials</small></div></div><p>The real strip bends and moves under a rotating magnet. A separate computer model predicts a jump across an obstacle ten times the strip's thickness. The jump is a numerical result, not a physical demonstration.</p></section>
 <section id="design"><h2>01 · Design — how does it work?</h2><div class="cols"><article class="card"><h3>The robot</h3><p>A flexible magnetic strip contains tiny magnetic particles. A magnetic field can twist different parts of the strip, making it curl or straighten without wires attached to the robot.</p><dl><dt>Reference length</dt><dd>3.7 mm</dd><dt>Reference width</dt><dd>1.5 mm</dd><dt>Reference thickness</dt><dd>0.185 mm</dd><dt>External magnet</dt><dd>N52 cube, 19.05 mm</dd><dt>Center-to-strip distance</dt><dd>41.02 mm (estimate)</dd></dl><p class="hint">Strip dimensions are from Hu et al., not independent measurements of the supplied strip. The distance assumes the dish floor equals the measured edge thickness.</p></article><article class="card"><h3>The machine</h3><p>Two servos (small controlled motors) move the magnet sideways. A third spins the magnet beneath a fixed clear platform. The changing field makes the strip move.</p><figure><img src="assets/system-top.jpg" alt="Complete experimental system, top view" loading="lazy"><figcaption>Actual assembled apparatus.</figcaption></figure></article></div><div class="card"><div class="gallery"><figure><img src="assets/strip-flat.jpg" alt="Extended magnetic strip" loading="lazy"><figcaption>Extended strip.</figcaption></figure><figure><img src="assets/strip-curled.jpg" alt="Curled magnetic strip" loading="lazy"><figcaption>Curled strip under magnetic actuation.</figcaption></figure></div></div></section>
-<section id="fabrication"><h2>02 · Fabrication — building the machine</h2><div class="card"><p>The magnetic sheet was supplied by the course. I designed and assembled the actuator system around it; I do not claim to have manufactured the magnetic material.</p><ol class="steps"><li>Print the X–Y stage and magnet holder.</li><li>Assemble the two positioning servos and the continuous-rotation motor.</li><li>Mount the magnet below the fixed acrylic platform and clear dish.</li><li>Wire the Arduino and external motor supply, then test the motion and calibrate motor speed.</li></ol><div class="gallery"><figure><img src="assets/cad-exploded.png" alt="Exploded CAD assembly" loading="lazy"><figcaption>CAD (computer-aided design): separated parts.</figcaption></figure><figure><img src="assets/cad-assembled.png" alt="Assembled CAD stage" loading="lazy"><figcaption>CAD: assembled stage.</figcaption></figure><figure><img src="assets/stage-front.jpg" alt="Real XY stage from front" loading="lazy"><figcaption>Built X–Y stage.</figcaption></figure><figure><img src="assets/wiring.jpg" alt="Arduino wiring" loading="lazy"><figcaption>Arduino control wiring.</figcaption></figure></div><p><strong>Control:</strong> D9 = X servo; D10 = Y servo; D11 = rotation servo. A 1500 µs command is nominal neutral, not a measured position or angle.</p><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot/tree/main/01_System">CAD files, hardware specifications, assembly records and Arduino firmware</a></p></div></section>
+<section id="fabrication"><h2>02 · Fabrication — building the machine</h2><div class="card"><p>The magnetic sheet was supplied by the course. I designed and assembled the actuator system around it; I do not claim to have manufactured the magnetic material.</p><ol class="steps"><li>Print the X–Y stage and magnet holder.</li><li>Assemble the two positioning servos and the continuous-rotation motor.</li><li>Mount the magnet below the fixed acrylic platform and clear dish.</li><li>Wire the Arduino and external motor supply, then test the motion and calibrate motor speed.</li></ol><div class="gallery"><figure><img src="assets/cad-exploded.png" alt="Exploded CAD assembly" loading="lazy"><figcaption>CAD (computer-aided design): separated parts.</figcaption></figure><figure><img src="assets/cad-assembled.png" alt="Assembled CAD stage" loading="lazy"><figcaption>CAD: assembled stage.</figcaption></figure><figure><img src="assets/stage-front.jpg" alt="Real XY stage from front" loading="lazy"><figcaption>Built X–Y stage.</figcaption></figure><figure><img src="assets/wiring.jpg" alt="Arduino wiring" loading="lazy"><figcaption>Arduino control wiring.</figcaption></figure></div><p><strong>Control:</strong> D9 = X servo; D10 = Y servo; D11 = rotation servo. A 1500 µs command is nominal neutral, not a measured position or angle.</p><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot/tree/main/01_System">CAD files, hardware specifications, assembly records and Arduino firmware</a></p></div>
+<div class="card" id="tools-materials">
+<h3>Tools, Materials &amp; Software</h3>
+<p>Equipment and software used to build, test,
+model and document the robot.</p>
+
+<div class="cols">
+
+<article>
+<h4>Fabrication &amp; Measurement</h4>
+<ul>
+<li>Digital calipers</li>
+<li>Bambu Lab X1 Carbon 3D printer</li>
+<li>PLA filament</li>
+<li>Acrylic platform and sample holder</li>
+<li>3D-printed mechanical components</li>
+<li>iPhone camera for experiments</li>
+</ul>
+</article>
+
+<article>
+<h4>Electronics &amp; Actuation</h4>
+<ul>
+<li>Arduino Uno R3</li>
+<li>2 × DS3245SG servos</li>
+<li>1 × INJORA INJS035-360 servo</li>
+<li>N52 permanent cube magnet</li>
+<li>Laboratory DC power supply</li>
+<li>Breadboard and connecting wires</li>
+<li>Course-provided magnetic soft strip</li>
+</ul>
+</article>
+
+<article>
+<h4>Design &amp; Scientific Computing</h4>
+<ul>
+<li>Autodesk Fusion — mechanical design</li>
+<li>Bambu Studio — print preparation</li>
+<li>Arduino IDE — motor programming</li>
+<li>Python — simulation and analysis</li>
+<li>NumPy — numerical calculations</li>
+<li>SciPy — mathematical solvers</li>
+<li>Matplotlib — scientific plots</li>
+<li>OpenCV — experimental image analysis</li>
+</ul>
+</article>
+
+<article>
+<h4>Development &amp; Documentation</h4>
+<ul>
+<li>macOS Terminal — development</li>
+<li>LaTeX — technical writing</li>
+<li>Git — version control</li>
+<li>GitHub — source code repository</li>
+<li>HTML, CSS and JavaScript — website</li>
+<li>Render — website hosting</li>
+<li>FFmpeg — video compression</li>
+<li>ChatGPT — AI-assisted development</li>
+</ul>
+</article>
+
+</div>
+</div>
+</section>
 <section id="model"><h2>03 · Modeling — turning physics into motion</h2><p>The computer splits the strip into small connected pieces. It calculates how each piece bends, rotates and pushes against the ground. A center of mass (COM) is the average position of the robot's mass.</p><div class="cols"><article class="card"><h3>1. Magnetic twisting</h3><p>A magnetic field tries to turn each tiny magnetic moment toward itself.</p><div class="formula">τ = m × B</div><dl class="vars"><dt>τ</dt><dd>Torque — twisting effect (N·m).</dd><dt>m</dt><dd>Magnetic moment of a piece (A·m²).</dd><dt>B</dt><dd>Applied magnetic field (T).</dd><dt>×</dt><dd>Cross product: twisting depends on the angle between the two vectors.</dd></dl></article><article class="card"><h3>2. Resistance to bending</h3><p>A thicker or stiffer strip is harder to bend.</p><div class="formula">EI = Ewt³ / 12</div><dl class="vars"><dt>E</dt><dd>Young's modulus — material stiffness (Pa).</dd><dt>I</dt><dd>Area moment of inertia — cross-section's resistance to bending (m⁴).</dd><dt>w</dt><dd>Strip width (m).</dd><dt>t</dt><dd>Strip thickness (m).</dd><dt>EI</dt><dd>Bending stiffness (N·m²).</dd></dl></article><article class="card"><h3>3. Programmed magnetization</h3><p>The magnetic direction makes one full turn along the strip in the harmonic pattern.</p><div class="formula">β(s) = 2πs/L + β₀</div><dl class="vars"><dt>β(s)</dt><dd>Local magnetic direction in the undeformed strip (rad).</dd><dt>s</dt><dd>Distance along the strip (m).</dd><dt>L</dt><dd>Total strip length (m).</dd><dt>β₀</dt><dd>Starting magnetic direction (45° in reference jump).</dd><dt>π</dt><dd>Approximately 3.14159.</dd></dl></article><article class="card"><h3>4. Calculating motion</h3><p>For every tiny time step, the solver combines all effects to calculate acceleration.</p><div class="formula">M(q)q̈ = Q<sub>total</sub></div><dl class="vars"><dt>q</dt><dd>Positions and segment angles.</dd><dt>q̈</dt><dd>Linear and angular accelerations.</dd><dt>M(q)</dt><dd>Mass and inertia matrix, which changes with shape.</dd><dt>Q<sub>total</sub></dt><dd>Magnetic, elastic, gravity, contact, damping and motion-dependent inertial terms.</dd></dl><p class="hint">This is a compact form of the model equations; the source code implements the individual terms.</p></article></div><div class="card"><h3>Model inputs</h3><div class="scroll"><table><thead><tr><th>Quantity</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td>E</td><td>84.5 kPa</td><td>Material stiffness</td></tr><tr><td>M</td><td>62 kA/m</td><td>Magnetization strength (not the mass matrix)</td></tr><tr><td>ρ</td><td>1,860 kg/m³</td><td>Density in the dynamic jump model</td></tr><tr><td>μ</td><td>0.35</td><td>Assumed ground friction coefficient</td></tr></tbody></table></div><p class="hint">Literature material values and assumed friction; not independently calibrated for this specimen.</p></div>
 <article class="card" id="dynamic-traversal"><p class="tag">Main simulation · Dynamic jump v2.5</p><h3>Can the robot jump over a wall?</h3><p>The wall is 1.85 mm high and 1 mm wide. The model starts the curled robot 1.8 mm away. A 16.5 mT uniform field switches by 162° and turns off at 37 ms. The resulting deformation and ground reaction launch the robot; no path is prescribed.</p><div class="formula">H = 10t = 10 × 0.185 = 1.85 mm</div><dl class="vars"><dt>H</dt><dd>Obstacle height (mm).</dd><dt>t</dt><dd>Strip thickness (mm).</dd></dl><div class="metric-grid"><div><strong>6.251 mm</strong><small>COM rise</small></div><div><strong>0.649 mm</strong><small>Minimum sampled clearance bound</small></div><div><strong>69.436 ms</strong><small>First far-side ground contact</small></div></div><p><strong>Try it:</strong> choose a saved experiment, press Play, drag to rotate the view, or move the timeline. Reload the page to restore the default 200 ms settling case.</p><p><a href="/simulator/" target="_blank" rel="noopener">Open full-screen simulator</a> · Public site replays computed cases; new physics calculations run locally.</p><iframe title="Dynamic magnetoelastic simulator" src="/simulator/" loading="lazy"></iframe><p class="note">Three numerical resolutions cross without detected obstacle penetration. The final COM is nearly stationary in the extended case. This is a planar calculation shown in 3D; exact clearance and crossing time are not converged. Rapid uniform-field switching is not proven feasible with the supplied rotating magnet.</p></article>
 <details class="card"><summary>Explore the earlier flat-ground and obstacle-contact models</summary><div class="card"><div class="controls"><label>Magnet angle <strong id="angle-val">90°</strong><input id="angle" type="range" min="90" max="450" step="1" value="90"></label><label>Camera azimuth <strong id="az-val">35°</strong><input id="az" type="range" min="-180" max="180" value="35"></label><label>Camera elevation <strong id="el-val">24°</strong><input id="el" type="range" min="0" max="85" value="24"></label><label>View<select id="scene"><option value="flat">Flat-ground baseline</option><option value="obstacle">Obstacle contact study — v0.7 computed shapes</option></select></label></div><div class="sim-status"><strong id="mode-head">Loading simulation data…</strong><span id="mode-sub">Two separate numerical datasets · mm and degrees</span></div><canvas id="viewer" width="1000" height="460" aria-label="Rotatable robot geometry viewer"></canvas><div class="controls"><button id="play" type="button">▶ Play</button><button id="prev" type="button">◀ Step</button><button id="next" type="button">Step ▶</button><button id="reset" type="button">Reset view</button><label class="upload">Load model CSV<input id="file" type="file" accept=".csv"></label><span id="source" role="status">Loading bundled 428-state model trajectory…</span></div><div class="sim-metrics" aria-live="polite"><div><small>COM ΔX</small><strong id="metric-dx">—</strong></div><div><small>COM ΔZ</small><strong id="metric-dz">—</strong></div><div><small>Max estimated surface</small><strong id="metric-upper">—</strong></div><div><small>Rear edge versus step</small><strong id="metric-rear">—</strong></div></div><p id="result-note" class="note">Select a mode to inspect its verified numerical geometry.</p><p class="hint">Press Play or use the angle slider to inspect saved poses. The obstacle-contact study displays the actual v0.7 computed shapes, not the flat-ground poses with an obstacle overlaid. Clearances are geometric proxies; contact forces, Coulomb friction, continuous inter-step collision freedom, and complete obstacle traversal are not certified. CSV upload is available for the flat-ground mode.</p></div><p>These saved shapes use a quasi-static model: motion is approximated as a sequence of balanced poses. The earlier obstacle study did not complete traversal. It is retained to show why a dynamic model was needed.</p></details></section>
 <section id="experiments"><h2>04 · Experiments — what happened in real life?</h2><div class="card"><p>Real footage shows curling and movement under magnetic actuation. The trials do not establish a physical jump over the obstacle. The videos below are compressed viewing copies; measurements use the original recordings.</p><div class="gallery"><figure><video controls preload="none" playsinline src="assets/calibration.mp4"></video><figcaption>System calibration.</figcaption></figure><figure><video controls preload="none" playsinline src="assets/curling.mp4"></video><figcaption>Magnetic curling.</figcaption></figure><figure><video controls preload="none" playsinline src="assets/rolling.mp4"></video><figcaption>Movement / rolling trial; full rotations and steering not independently quantified.</figcaption></figure></div></div><div class="card"><h3>Motor speed calibration</h3><p>I timed five turns of the magnet. RPM means revolutions per minute.</p><div class="formula">RPM = 300 / t₅</div><dl class="vars"><dt>RPM</dt><dd>Turns per minute.</dd><dt>t₅</dt><dd>Seconds required for five turns.</dd><dt>300</dt><dd>5 turns × 60 seconds per minute.</dd></dl><div class="scroll"><table><thead><tr><th>Command (µs)</th><th>Five turns (s)</th><th>RPM</th><th>Seconds per turn</th></tr></thead><tbody><tr><td>1625</td><td>50.00</td><td>6.00</td><td>10.00</td></tr><tr><td>1650</td><td>35.00</td><td>8.57</td><td>7.00</td></tr><tr><td>1675</td><td>25.50</td><td>11.76</td><td>5.10</td></tr><tr><td>1700</td><td>20.35</td><td>14.74</td><td>4.07</td></tr></tbody></table></div><p class="hint">One timing measurement per setting. The 1625, 1650 and 1700 µs settings were used in the three comparison trials.</p><figure><img src="assets/speed-calibration.png" alt="Measured servo speed calibration plot" loading="lazy"><figcaption>Recorded speed calibration.</figcaption></figure></div><div class="card"><h3>Three recorded conditions</h3><div class="gallery"><figure><video controls preload="none" playsinline src="assets/c01.mp4"></video><figcaption>Condition 01 — 6.00 RPM.</figcaption></figure><figure><video controls preload="none" playsinline src="assets/c02.mp4"></video><figcaption>Condition 02 — 8.57 RPM.</figcaption></figure><figure><video controls preload="none" playsinline src="assets/c03.mp4"></video><figcaption>Condition 03 — 14.74 RPM.</figcaption></figure></div></div></section>
 <section id="comparison"><h2>05 · Comparison — does the model match reality?</h2><div class="card"><h3>Physical measurements versus flat-ground prediction</h3><p>The flat-ground model predicts +4.172 mm of signed COM movement in one nominal turn. The camera tracks a visible dark feature instead. These are different measurements, so a model error percentage would be misleading.</p><div class="scroll"><table><thead><tr><th>Condition</th><th>RPM</th><th>Projected feature movement</th><th>Confidence</th></tr></thead><tbody><tr><td>01</td><td>6.00</td><td>20.818 mm</td><td>Low — camera moved</td></tr><tr><td>02</td><td>8.57</td><td>2.467 mm</td><td>Preliminary projection</td></tr><tr><td>03</td><td>14.74</td><td>5.354 mm</td><td>Preliminary projection</td></tr></tbody></table></div><p>Conditions 02 and 03 differ by 2.887 mm. Camera angle, phase (magnet orientation), and starting shape can affect this difference. No matched-condition error or speed effect is established.</p><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot/blob/main/03_Experimental_Validation/07_Reports/Experimental_Validation_Report.md">Read the experimental analysis and measurement limitations</a></p></div><div class="card"><h3>Which obstacle strategy worked?</h3><div class="scroll"><table><thead><tr><th>Strategy</th><th>Outcome</th><th>Meaning</th></tr></thead><tbody><tr><td>Harmonic jump, 1.1 mm gap</td><td>Failed, 1 mm wall width</td><td>Early collision reduces forward motion.</td></tr><tr><td>Harmonic jump, 1.1 mm gap, 0.3 mm wall width</td><td>Crossed with collision</td><td>Narrowing alone did not avoid early contact.</td></tr><tr><td>Harmonic jump, 1.8 mm gap</td><td>Collision-free at sampled times</td><td>More room for launch.</td></tr><tr><td>Uniform magnetization + field gradient (v2.2)</td><td>106 balanced poses complete crossing</td><td>Alternative ideal lift-and-translate strategy; not a timed jump or demonstrated hardware actuation.</td></tr></tbody></table></div><p>A field gradient means the magnetic field changes from place to place, allowing a net magnetic pulling force. The alternative model uses a controlled gradient of about 0.285 T/m and a 20 mT bias field.</p></div><div class="card"><h3>Numerical sensitivity — does finer calculation change the result?</h3><div class="scroll"><table><thead><tr><th>Segments</th><th>Time step</th><th>COM rise</th><th>Clearance bound</th><th>Far-side contact</th></tr></thead><tbody><tr><td>12</td><td>4 µs</td><td>6.251 mm</td><td>0.649 mm</td><td>69.436 ms</td></tr><tr><td>12</td><td>2 µs</td><td>6.407 mm</td><td>0.145 mm</td><td>70.838 ms</td></tr><tr><td>24</td><td>1 µs</td><td>6.162 mm</td><td>0.610 mm</td><td>71.702 ms</td></tr></tbody></table></div><p>All three cross. Clearance and exact crossing time change, so this is evidence of qualitative success, not full numerical convergence. The bending strain proxy reaches about 53–54%; linear elasticity and self-contact need improvement.</p><figure><img src="assets/traversal.png" alt="Computed trajectory and obstacle diagnostics" loading="lazy"><figcaption>Calculated reference traversal and diagnostics.</figcaption></figure><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot/tree/main/04_Obstacle_Traversal/results">Explore saved results and source data</a></p></div></section>
-<section><h2>References and reproducibility</h2><div class="card"><p>Hu, W., Lum, G. Z., Mastrangeli, M. &amp; Sitti, M. Small-scale soft-bodied robot with multimodal locomotion. <em>Nature</em> 554, 81–85 (2018). <a href="https://doi.org/10.1038/nature25443">doi:10.1038/nature25443</a>. Material values and magnetic actuation draw on the article and its supplementary information.</p><p>Course assignment: ME 491/696 Fall 2026 Final Project Description, Topic 1, magnetic soft robot.</p><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot">Project repository: source code, CAD, experimental analysis and reproduction instructions</a> · <a href="https://me696-magnetic-soft-robot.onrender.com">Public website</a></p><p><strong>Individual contributions:</strong> Luis Hernandez — actuator design and assembly, firmware, experiments, modeling, analysis, simulation interface and documentation. AI assistance was used for coding, numerical analysis, troubleshooting and technical communication; generated results were reviewed and tested. Simulations and physical observations are identified separately.</p></div></section></main><footer><div class="wrap">ME 696 · Fall 2026 · Luis Hernandez · Individual project</div></footer><script src="sim.js?v=03"></script></body></html>
+<section><h2>References and reproducibility</h2><div class="card"><p>Hu, W., Lum, G. Z., Mastrangeli, M. &amp; Sitti, M. Small-scale soft-bodied robot with multimodal locomotion. <em>Nature</em> 554, 81–85 (2018). <a href="https://doi.org/10.1038/nature25443">doi:10.1038/nature25443</a>. Material values and magnetic actuation draw on the article and its supplementary information.</p><p>Course assignment: ME 491/696 Fall 2026 Final Project Description, Topic 1, magnetic soft robot.</p><p><a href="https://github.com/luisy-eng/ME-696-Magnetic-Soft-Robot">Project repository: source code, CAD, experimental analysis and reproduction instructions</a> · <a href="https://me696-magnetic-soft-robot.onrender.com">Public website</a></p><p><strong>Individual contributions:</strong> Luis Hernandez — actuator design and assembly, firmware, experiments, modeling, analysis, simulation interface and documentation. Simulations and physical observations are identified separately.</p></div></section>
+<section id="acknowledgments">
+<h2>Acknowledgments &amp; AI Disclosure</h2>
+
+<div class="card">
+<p>This project was completed individually by
+<strong>Luis Hernandez</strong> at the University
+of Hawaiʻi at Mānoa.</p>
+
+<h3>Artificial Intelligence Assistance</h3>
+
+<p>OpenAI's ChatGPT was used as an engineering
+and development assistant throughout this project.</p>
+
+<p>AI assistance included:</p>
+
+<ul>
+<li>Mathematical modeling and equation development.</li>
+<li>Simulation programming and debugging.</li>
+<li>Mechanical design and experimental planning.</li>
+<li>Experimental data processing and interpretation.</li>
+<li>Interactive simulator and website development.</li>
+<li>Technical writing and documentation.</li>
+</ul>
+
+<h3>Verification &amp; Responsibility</h3>
+
+<p>AI-generated outputs were reviewed, tested and
+revised using numerical checks, published research
+and physical observations.</p>
+
+<p>The author performed the physical assembly,
+experiments, local simulation execution and deployment,
+and retains responsibility for the engineering decisions,
+interpretation and conclusions.</p>
+
+<p class="note">AI assistance does not constitute
+independent scientific validation. Calculated results
+and physical experimental observations are presented
+separately throughout this website.</p>
+
+<p><strong>AI tool:</strong>
+<a href="https://chatgpt.com/">OpenAI ChatGPT</a></p>
+
+</div>
+</section>
+</main><footer><div class="wrap">ME 696 · Fall 2026 · Luis Hernandez · Individual project</div></footer><script src="sim.js?v=03"></script></body></html>
